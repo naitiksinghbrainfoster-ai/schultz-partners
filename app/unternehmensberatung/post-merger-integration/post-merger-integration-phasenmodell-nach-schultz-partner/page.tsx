@@ -5,13 +5,14 @@ import Header from "@/components/sections/Header";
 import PageInteractions from "@/app/page-interactions";
 import PmiContactForm from "../PmiContactForm";
 import PmiPhaseExplorer from "./PmiPhaseExplorer";
+import { contactFormHref } from "@/lib/contact";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title:
-    "Post-Merger-Integration Phasenmodell | Schultz & Partner",
-  description:
-    "Das Schultz & Partner PMI-Phasenmodell: strukturierte Planung, operative Integration, Synergierealisierung und nachhaltige Optimierung in sechs Phasen.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata(
+    "/unternehmensberatung/post-merger-integration/post-merger-integration-phasenmodell-nach-schultz-partner",
+  );
+}
 
 const valueAnchors = [
   {
@@ -617,7 +618,7 @@ export default function PmiPhaseModelPage() {
                       E-Mail:{" "}
                       <a
                         className="hover:text-[#775a19]"
-                        href="mailto:hamburg@schultz-partners.de"
+                        href={contactFormHref("hamburg@schultz-partners.de")}
                       >
                         hamburg@schultz-partners.de
                       </a>
@@ -640,7 +641,7 @@ export default function PmiPhaseModelPage() {
                       E-Mail:{" "}
                       <a
                         className="hover:text-[#775a19]"
-                        href="mailto:bremen@schultz-partners.de"
+                        href={contactFormHref("bremen@schultz-partners.de")}
                       >
                         bremen@schultz-partners.de
                       </a>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const phases = [
@@ -68,7 +69,7 @@ export default function PmiPhaseExplorer() {
               Ablaufmodell &amp; Meilensteine
             </span>
             <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-[#191c1e] sm:text-3xl">
-              Das 6-Phasen-Ablaufmodell
+              Das Schultz &amp; Partner 6-Phasen-Ablaufmodell
             </h2>
           </div>
           <div
@@ -104,6 +105,22 @@ export default function PmiPhaseExplorer() {
             </button>
           </div>
         </div>
+
+        <figure className="mb-10 overflow-hidden rounded-xl border border-[#e0e3e5] bg-[#f7f9fb] p-3 sm:p-5">
+          <Image
+            alt="Infografik des PMI-Ablaufmodells mit sechs aufeinanderfolgenden Phasen"
+            className="h-auto w-full rounded-lg"
+            height={1024}
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            src="/img/Post-Merger-Integration-Ablaufmodell%20%281%29%20%281%29.png"
+            width={1536}
+          />
+          <figcaption className="mt-3 text-sm leading-relaxed text-[#44474c]">
+            Das Modell zeigt die zentralen Aktivitäten und Ergebnisse je Phase,
+            die phasenübergreifenden Aufgaben sowie die zeitliche Orientierung
+            der PMI.
+          </figcaption>
+        </figure>
 
         <div
           aria-label="Die sechs Phasen als Karten"

@@ -12,7 +12,7 @@ export default function PageInteractions({
     if (!root) return;
 
     const formsToPrevent = root.querySelectorAll<HTMLFormElement>(
-      "form:not([data-mailto-form])",
+      "form:not([data-server-action])",
     );
 
     const preventFormSubmit = (event: SubmitEvent) => event.preventDefault();
@@ -49,11 +49,19 @@ export default function PageInteractions({
     const startCounting = () => {
       if (countersStarted) return;
       countersStarted = true;
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       counters.forEach((counter) => {
         const target = Number.parseInt(counter.dataset.target ?? "", 10);
+        if (!Number.isFinite(target)) return;
+        if (reducedMotion) {
+          counter.textContent = String(target);
+          return;
+        }
         const startTime = performance.now();
         const updateCount = (currentTime: number) => {
-          const progress = Math.min((currentTime - startTime) / 1800, 1);
+          const progress = Math.min((currentTime - startTime) / 1400, 1);
           counter.textContent = String(
             progress < 1
               ? Math.floor((1 - Math.pow(1 - progress, 3)) * target)

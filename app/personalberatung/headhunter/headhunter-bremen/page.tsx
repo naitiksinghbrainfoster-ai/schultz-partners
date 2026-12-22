@@ -3,12 +3,15 @@ import Image from "next/image";
 import PageInteractions from "@/app/page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
+import HeadhunterSectors from "../HeadhunterSectors";
+import { contactFormHref } from "@/lib/contact";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Headhunter Bremen | Executive Search | Schultz & Partner",
-  description:
-    "Diskrete Executive Search und Headhunting für Führungskräfte und Spezialisten in Bremen und der Metropolregion Nordwest.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata(
+    "/personalberatung/headhunter/headhunter-bremen",
+  );
+}
 
 const strengths = [
   {
@@ -51,10 +54,12 @@ const services = [
     label: "Expert Recruiting",
     title: "Spezialistensuche für Schlüsselfunktionen",
     text:
-      "Neben Organpositionen identifizieren wir exzellente Fachexperten für Aerospace, Automotive, Lean Management, IT und Supply Chain.",
+      "Neben Organpositionen identifizieren wir kaufmännische Fachkräfte und Spezialisten für Schlüsselpositionen – von Bremens Kernbranchen bis zu weiteren Bereichen unserer Referenzen.",
     points: [
       "Entwicklungsingenieure und Technische Führungskräfte",
+      "Engineering: Führungspositionen und Fachkräfte",
       "Lean Manager, IT-Architekten und Supply-Chain-Strategen",
+      "Marketing: Marketingleiter, Head of Marketing, CMO und Head of Digital Marketing.",
       "Diskrete Direktansprache erfolgreicher Passive Candidates",
     ],
     image: "/img/Collaborative%20Office%20Document%20Review.png",
@@ -62,13 +67,14 @@ const services = [
   },
   {
     number: "03",
-    label: "Industrie & Cluster",
-    title: "Branchenfokus: Von Aerospace bis Logistik",
+    label: "Regionale Branchenkenntnis",
+    title: "Branchenkompetenz in Bremen",
     text:
-      "Schultz & Partner verfügt über gewachsene Kontakte in Bremens Kernwirtschaftsbereichen, von Luft- und Raumfahrt bis zur maritimen Wirtschaft.",
+      "Schultz & Partner verfügt über gewachsene Kontakte in Bremens Kernwirtschaftsbereichen. Unsere Headhunting-Mandate umfassen darüber hinaus alle Branchen aus unseren Referenzen und weitere Bereiche.",
     points: [
       "Luft- und Raumfahrt",
       "Automotive und Zulieferer",
+      "Handel und E-Commerce",
       "Logistik und Hafenwirtschaft",
       "Wind und Maritime Wirtschaft",
     ],
@@ -78,14 +84,16 @@ const services = [
 ];
 
 const positions = [
-  ["corporate_fare", "Geschäftsführung & C-Level", "CEO, CFO, COO, CTO und Managing Directors", "Top-Management"],
+  ["corporate_fare", "Führungspositionen & C-Level", "CEO, CFO, COO, CTO und Managing Directors", "Top-Management"],
   ["precision_manufacturing", "Werks- & Produktionsleiter", "Produktion, Instandhaltung und Lean-Transformation", "Operations"],
-  ["engineering", "Technische Direktoren & F&E", "Entwicklung, Luft- und Raumfahrt sowie Fahrzeugbau", "Engineering"],
+  ["engineering", "Engineering / Führungspositionen und Fachkräfte", "Entwicklungsingenieure, technische Direktoren, Forschung & Entwicklung, Luft- und Raumfahrt sowie Fahrzeugbau", "Engineering"],
   ["local_shipping", "Supply Chain & Logistik", "Logistikleitung und multimodale Distribution", "Logistiknetzwerk"],
   ["high_quality", "Qualität & Prozesse", "Qualitätsmanagement und Continuous Improvement", "Qualitätsmanagement"],
   ["trending_up", "Vertrieb & Key Account", "Vertriebsleitung und globale Industriekunden", "Commercial"],
+  ["campaign", "Marketing & Digital Marketing", "Marketingleiter, Head of Marketing, CMO und Head of Digital Marketing.", "Marketing"],
   ["terminal", "IT & Digitalisierung", "CIO, IT-Leitung und Cloud-Infrastruktur", "Digital & Tech"],
   ["account_tree", "Projektleitung & PMO", "Großprojekte im Anlagen-, Schienen- und Marinetechnikbereich", "Projekte"],
+  ["business_center", "Kaufmännische Fachkräfte und Spezialisten", "Buchhaltung, Steuern, Finanzen, Marketing, Vertrieb und Innendienst sowie Legal und weitere kaufmännische Schlüsselpositionen.", "Commercial & Expert"],
 ];
 
 const principles = [
@@ -271,6 +279,8 @@ export default function HeadhunterBremenPage() {
             </div>
           </section>
 
+          <HeadhunterSectors additionalSectors={["Handel / E-Commerce"]} />
+
           <section className="bg-[#0e1c2f] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8">
             <div className="mx-auto max-w-7xl">
               <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -398,7 +408,7 @@ export default function HeadhunterBremenPage() {
                       <p className="mt-1 text-xs font-semibold text-[#775a19]">{role}</p>
                       <p className="mt-2 text-sm leading-relaxed text-brand-muted">{text}</p>
                       <a className="mt-3 flex items-center gap-2 text-xs font-semibold text-brand-navy" href={phoneHref}>{phone}</a>
-                      <a className="mt-1 flex items-center gap-2 text-xs text-brand-navy" href={`mailto:${email}`}>{email}</a>
+                      <a className="mt-1 flex items-center gap-2 text-xs text-brand-navy" href={contactFormHref(email)}>{email}</a>
                     </div>
                   </article>
                 ))}

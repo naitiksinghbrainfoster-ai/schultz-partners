@@ -4,12 +4,11 @@ import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
 import PageInteractions from "@/app/page-interactions";
 import PmiContactForm from "./PmiContactForm";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Post Merger Integration Beratung | Schultz & Partner",
-  description:
-    "Strukturierte Post Merger Integration: von der strategischen Planung über Projektmanagement und Change Management bis zur nachhaltigen Realisierung von Synergien.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/unternehmensberatung/post-merger-integration");
+}
 
 const milestones = [
   {

@@ -1,9 +1,27 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
+  devIndicators: false,
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "6mb",
+    },
+  },
+  trailingSlash: true,
   images: {
     unoptimized: true,
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/en/",
+        destination: "/",
+      },
+      {
+        source: "/en/:path*/",
+        destination: "/:path*/",
+      },
+    ];
   },
 };
 

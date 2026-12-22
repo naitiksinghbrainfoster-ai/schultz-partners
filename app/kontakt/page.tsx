@@ -4,70 +4,16 @@ import ContactInquiry from "./ContactInquiry";
 import PageInteractions from "../page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
+import {
+  defaultContactRecipient,
+  isContactRecipient,
+} from "@/lib/contact";
+import { contactOffices, contactPartners } from "@/lib/contact-data";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Kontakt & Mandatsdialog | Schultz & Partner",
-  description:
-    "Souveräner Dialog auf Augenhöhe. Kontaktieren Sie die geschäftsführenden Partner von Schultz & Partner in Hamburg und Bremen.",
-};
-
-const partners = [
-  {
-    name: "Sabine Schultz",
-    role: "Geschäftsführende Partnerin",
-    focus: "Karriereberatung, Executive Search, Personalberatung",
-    description:
-      "Begleitet Unternehmen bei der Besetzung von Schlüsselpositionen sowie Führungskräfte in anspruchsvollen beruflichen Wechselsituationen.",
-    image: "/img/Professional%20Portrait%20by%20a%20Bright%20Window.png",
-    imageAlt: "Sabine Schultz, geschäftsführende Partnerin",
-    email: "s.schultz@schultz-partners.de",
-    phone: "040 - 85 37 22 26",
-    phoneHref: "tel:+494085372226",
-    office: "Hamburg",
-  },
-  {
-    name: "Jörg Schultz",
-    role: "Geschäftsführender Partner",
-    focus: "Unternehmensberatung, Restrukturierung, M&A, Personalberatung",
-    description:
-      "Fokussiert auf mittelständische Neuausrichtungen, Transaktionsbegleitung sowie operative Restrukturierung und Krisenmanagement.",
-    image: "/img/cd1ed529-ce3b-4060-94db-76a69ade86b9.png",
-    imageAlt: "Jörg Schultz, geschäftsführender Partner",
-    email: "j.schultz@schultz-partners.de",
-    phone: "0421 - 24 43 039",
-    phoneHref: "tel:+494212443039",
-    office: "Bremen",
-  },
-];
-
-const offices = [
-  {
-    name: "Unser Büro in Hamburg",
-    locationNote: "Neuer Wall · Hamburg",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCHgJgpuSL1K6No3CaZw64g77PbcCYrNsh0dl1LPpnD0B0ixq8bsDP9NYrQBK6u2TCf0FpSbp03i-TiqVfxUwpjdfHGxOeIfHb_qWIxn_C3gJvx3-IFVbN81nhgsGLyV50RI_LxmlY0E1rd7BDb8LKmGNf5MdksEGv1JKVqhm4zfKOR5qMSyNrj3MSo3TOoj9jpawi34rViLK4Exoyk46RwPnB_OvgTgTWvoA-fpsQ",
-    imageAlt: "Hamburg, Standort am Neuen Wall",
-    address: ["Neuer Wall 50", "20354 Hamburg"],
-    phone: "040 - 85 37 22 26",
-    phoneHref: "tel:+494085372226",
-    fax: "040 - 85 37 20 77",
-    email: "hamburg@schultz-partners.de",
-    mapUrl: "https://maps.google.com/?q=Neuer+Wall+50+20354+Hamburg",
-  },
-  {
-    name: "Unser Büro in Bremen",
-    locationNote: "Neidenburger Straße · Bremen",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuA-pC-QvdpTo4YaKUjNWiuO5SVLzbrSNuhooEeaghi2A8BR5cf6af2bAUeVMkl7_cT6apNaZc9ZwbPDfRV6DpVf0R0HZQJVywc-EbBJ6O33f5oHuHbkPhzbKSZJBzy9CTsqICdlzyek9X4nRsR0Y7_fcw9oR5VTbhEn1sQbH5qz3XlNkLpHZZhwPzZrr2cO1Jhu_3dEXFfKRxjpCL1BRzjvszSMXeJ4HlkVfNzCAow",
-    imageAlt: "Bremen, Standort in der Neidenburger Straße",
-    address: ["Neidenburger Straße 12", "28207 Bremen"],
-    phone: "0421 - 24 43 039",
-    phoneHref: "tel:+494212443039",
-    fax: "0421 - 24 43 040",
-    email: "bremen@schultz-partners.de",
-    mapUrl: "https://maps.google.com/?q=Neidenburger+Straße+12+28207+Bremen",
-  },
-];
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/kontakt");
+}
 
 const faqs = [
   {
@@ -116,7 +62,17 @@ function SectionHeading({
   );
 }
 
-export default function KontaktPage() {
+export default async function KontaktPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ to?: string | string[] }>;
+}) {
+  const { to } = await searchParams;
+  const requestedRecipient = Array.isArray(to) ? to[0] : to;
+  const recipient = isContactRecipient(requestedRecipient)
+    ? requestedRecipient
+    : defaultContactRecipient;
+
   return (
     <PageInteractions>
       <div id="page-content">
@@ -160,7 +116,7 @@ export default function KontaktPage() {
                 title="Die geschäftsführenden Partner"
               />
               <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 lg:gap-7">
-                {partners.map((partner) => (
+                {contactPartners.map((partner) => (
                   <article
                     className="group flex h-full flex-col overflow-hidden rounded-md border border-brand-border bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg"
                     key={partner.name}
@@ -221,7 +177,7 @@ export default function KontaktPage() {
                 title="Unsere Standorte Hamburg & Bremen"
               />
               <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2 lg:gap-12">
-                {offices.map((office) => (
+                {contactOffices.map((office) => (
                   <article
                     className="flex flex-col overflow-hidden border border-brand-border bg-white shadow-sm transition-colors hover:bg-white"
                     key={office.name}
@@ -296,11 +252,11 @@ export default function KontaktPage() {
           >
             <div className="mx-auto max-w-5xl">
               <SectionHeading
-                description="Wählen Sie Ihren bevorzugten Kommunikationsweg. Beim Absenden wird eine E-Mail in Ihrem E-Mail-Programm vorbereitet; bitte übermitteln Sie keine vertraulichen Unterlagen unaufgefordert per E-Mail."
+                description="Senden Sie Ihre Nachricht direkt über das Formular an den gewünschten Ansprechpartner. Bitte übermitteln Sie keine vertraulichen Unterlagen unaufgefordert."
                 eyebrow="Vertrauliche Mandatsaufnahme"
                 title="Ihre Nachricht oder Rückrufbitte"
               />
-              <ContactInquiry />
+              <ContactInquiry recipient={recipient} />
               <div className="mt-8 grid gap-4 text-center sm:grid-cols-3 sm:text-left">
                 {[
                   {

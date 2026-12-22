@@ -3,12 +3,11 @@ import PageInteractions from "../page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
 import Image from "next/image";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Unternehmensberatung | Schultz & Partner",
-  description:
-    "Maßgeschneiderte Unternehmensberatung in Strategie, Neuausrichtung, Restrukturierung sowie Unternehmenskauf und -verkauf. Schultz & Partner in Hamburg und Bremen.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/unternehmensberatung");
+}
 
 const services = [
   {

@@ -3,12 +3,11 @@ import Image from "next/image";
 import PageInteractions from "../page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Personalberatung | Schultz & Partner",
-  description:
-    "Personalberatung, Executive Search und Headhunting in Hamburg und Bremen. Schultz & Partner begleitet Unternehmen und Führungskräfte persönlich und diskret.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/personalberatung");
+}
 
 const faqs = [
   {

@@ -3,12 +3,13 @@ import Image from "next/image";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
 import PageInteractions from "@/app/page-interactions";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Restrukturierungsberatung | Schultz & Partner",
-  description:
-    "Restrukturierungsberatung für Unternehmen: frühzeitige Neuausrichtung, Liquiditätssicherung, Sanierung und operative Umsetzung in Hamburg und Bremen.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata(
+    "/unternehmensberatung/restrukturierungsberatung",
+  );
+}
 
 const caseStudies = [
   {
@@ -249,7 +250,9 @@ export default function RestrukturierungsberatungPage() {
                     Unternehmens-, Markt- und Situationsanalyse. Gemeinsam
                     entwickeln wir maßgeschneiderte Lösungen – von der
                     strategischen und operativen Ausrichtung über
-                    Personalmaßnahmen bis zur professionellen Umsetzung.
+                    Personalmaßnahmen bis zur professionellen Umsetzung zur
+                    Sicherung Ihres Unternehmenserfolgs. Ihr Erfolg ist unser
+                    Auftrag!
                   </p>
                 </div>
                 <a
@@ -386,6 +389,11 @@ export default function RestrukturierungsberatungPage() {
                     Unsere industrieerfahrenen Berater unterstützen beratend
                     oder temporär als Interimmanager als Teil Ihres
                     Unternehmens.
+                  </p>
+                  <p>
+                    Auch bei weiteren Fragestellungen stehen Ihnen unsere
+                    Partner und Mitarbeitenden als Interimmanager zur
+                    Verfügung.
                   </p>
                 </div>
                 <div className="mt-7 flex flex-col gap-4 bg-[#f3f1eb] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">

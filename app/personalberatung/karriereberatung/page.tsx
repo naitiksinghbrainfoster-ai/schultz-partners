@@ -3,44 +3,17 @@ import Image from "next/image";
 import PageInteractions from "@/app/page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
+import CareerTestimonialsCarousel from "@/components/sections/CareerTestimonialsCarousel";
+import { careerServices } from "@/lib/career-services";
+import { getPublishedCareerTestimonials } from "@/lib/career-testimonials";
 import KarriereInquiry from "./KarriereInquiry";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Karriereberatung Hamburg & Bremen | Schultz & Partner",
-  description:
-    "Diskrete Karriereberatung und Karrierecoaching für Fach- und Führungskräfte in Hamburg und Bremen.",
-};
+export const dynamic = "force-dynamic";
 
-const services = [
-  {
-    number: "01",
-    title: "Karrierecoaching on the Job",
-    text:
-      "Sie sind mitten im Berufsleben, aber das Gefühl, am richtigen Platz zu sein, fehlt. Oder Sie merken, dass Reaktionsmuster in Führungssituationen Sie bremsen. Wir schärfen Ihre Führungsrolle und entwickeln konkrete Handlungsstrategien.",
-    label: "Führungssouveränität & Konfliktlösung",
-  },
-  {
-    number: "02",
-    title: "Berufliche Neuorientierung",
-    text:
-      "Manchmal ist nicht klar, was als Nächstes kommen soll – nur dass etwas nicht mehr stimmt. Unsere Beratung schafft Klarheit über Ihre Stärken, Motive, Werte und passenden beruflichen Richtungen.",
-    label: "Standortanalyse & Zukunftsplan",
-  },
-  {
-    number: "03",
-    title: "Bewerbungsberatung & Bewerbungstraining",
-    text:
-      "Wir transformieren Ihren Lebenslauf, schärfen Ihr digitales Executive-Profil und machen Ihre tatsächliche Wertschöpfung sichtbar. Bewerbung und Marktpositionierung werden klar und überzeugend.",
-    label: "Executive-Dossier & Marktpositionierung",
-  },
-  {
-    number: "04",
-    title: "Interview Training & Vorstellungsgespräch",
-    text:
-      "Gute Vorstellungsgespräche sind trainierbar. Wir führen realistische Probeinterviews durch, analysieren Ihre Antworten und zeigen konkret, wie Sie sich besser positionieren.",
-    label: "Simulation, Gehaltsverhandlung & Pitch",
-  },
-];
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/personalberatung/karriereberatung");
+}
 
 const faqs = [
   {
@@ -71,7 +44,9 @@ const faqs = [
   },
 ];
 
-export default function KarriereberatungPage() {
+export default async function KarriereberatungPage() {
+  const testimonials = await getPublishedCareerTestimonials();
+
   return (
     <PageInteractions>
       <div id="page-content">
@@ -109,12 +84,12 @@ export default function KarriereberatungPage() {
             <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="relative min-h-[420px] overflow-hidden rounded shadow-xl lg:col-span-5 lg:min-h-[520px]">
                 <Image
-                  alt="Erfahrener Führungskraft reflektiert seinen nächsten Karriereschritt"
+                  alt="Führungskraft im Beratungsgespräch"
                   className="object-cover"
                   fill
                   priority
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Professional%20Portrait%20by%20a%20Bright%20Window.png"
+                  src="/img/csm_seite_karriereberatung_wann-suchen_AdobeStock_563024265_bc23940b33.webp"
                 />
                 <div className="absolute bottom-5 right-5 hidden max-w-[220px] rounded bg-brand-navy p-5 text-white shadow-xl sm:block">
                   <span className="font-serif text-5xl text-[#e9c176]">25+</span>
@@ -150,7 +125,7 @@ export default function KarriereberatungPage() {
                         "Kündigung oder drohende Stellenstreichung",
                         "Beförderung und neue Anforderungen",
                         "Wechsel von Branche oder Funktion",
-                        "Neuorientierung ab 40 oder 50",
+                        "Neuorientierung zu allen Zeitpunkten der Karriere",
                         "Burnout, Erschöpfung oder Elternzeit",
                       ].map((item) => (
                         <li className="flex gap-2" key={item}>
@@ -169,7 +144,6 @@ export default function KarriereberatungPage() {
                     </h3>
                     <ul className="mt-3 space-y-2 text-sm text-brand-muted">
                       {[
-                        "5–30 Jahre Berufserfahrung",
                         "Ernsthaften Veränderungswillen",
                         "Bereitschaft zur ehrlichen Selbstreflexion",
                         "Wunsch nach einem geschützten Sparringsraum",
@@ -244,93 +218,161 @@ export default function KarriereberatungPage() {
             </div>
           </section>
 
-          <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <section className="bg-[#f2f4f6] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
             <div className="mx-auto max-w-7xl">
-              <div className="mx-auto max-w-2xl text-center">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#775a19]">
-                  Systematisch &amp; praxisnah
-                </p>
-                <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl">
-                  Unsere 4 Kernleistungen in der Karriereberatung
+              <div className="mx-auto max-w-4xl text-center">
+                <h2 className="font-serif text-3xl font-semibold leading-tight text-brand-navy sm:text-4xl">
+                  Unsere Leistungen in der Karriereberatung
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-brand-muted">
-                  Persönlich in Hamburg oder Bremen – oder vertraulich per
-                  Teams oder Zoom.
+                <p className="mt-2 text-xs leading-relaxed text-brand-muted">
+                  Alle Beratungen finden persönlich in unseren Büros in Hamburg
+                  oder Bremen statt — oder auf Wunsch im Online-Format via Teams
+                  oder Zoom. Jede Beratung beginnt mit einem kostenlosen
+                  Vorgespräch.
                 </p>
               </div>
               <div className="mt-10 grid gap-5 md:grid-cols-2">
-                {services.map((service) => (
-                  <article className="bg-[#f7f9fb] p-6 shadow-sm" key={service.number}>
-                    <div className="flex h-10 w-10 items-center justify-center rounded bg-brand-navy font-serif text-lg text-[#e9c176]">
-                      {service.number}
+                {careerServices.map((service) => (
+                  <article
+                    className="border border-brand-border border-t-2 border-t-brand-gold bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6"
+                    key={service.number}
+                  >
+                    <div className="mb-4 flex items-center gap-3">
+                      <span className="font-serif text-sm font-semibold tracking-wider text-[#775a19]">
+                        {service.number}
+                      </span>
+                      <span aria-hidden="true" className="h-px flex-1 bg-brand-border" />
                     </div>
-                    <h3 className="mt-5 font-serif text-xl font-semibold text-brand-navy">
-                      {service.title}
+                    <h3 className="font-serif text-xl font-semibold leading-tight text-brand-navy sm:text-2xl">
+                      {service.number === "02"
+                        ? "Berufliche Neuorientierung"
+                        : service.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-brand-muted">
                       {service.text}
                     </p>
-                    <p className="mt-5 flex items-center gap-2 text-xs font-bold text-[#775a19]">
-                      {service.label}
-                      <span aria-hidden="true" className="material-symbols-outlined text-base">
-                        arrow_forward
-                      </span>
-                    </p>
+                    {service.details.map((detail) => (
+                      <p
+                        className="mt-3 border-l border-brand-border pl-3 text-sm leading-relaxed text-brand-muted"
+                        key={detail}
+                      >
+                        {detail}
+                      </p>
+                    ))}
                   </article>
                 ))}
               </div>
             </div>
           </section>
 
-          <section className="bg-[#f2f4f6] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <CareerTestimonialsCarousel testimonials={testimonials} />
+
+          <section className="bg-[#0e1c2f] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8">
+            <div className="mx-auto max-w-7xl">
+              <h2 className="text-center font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+                Use Case – Coaching
+              </h2>
+              <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+                <article className="border-t border-white/20 pt-5">
+                  <h3 className="font-serif text-2xl font-semibold">Auftrag</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-200">
+                    Coaching-Begleitung für einen angestellten Geschäftsführer
+                    in den Bereichen Führung, Kommunikation und Organisation.
+                    Die Beauftragung erfolgte durch die Gesellschafter.
+                  </p>
+                </article>
+                <article className="border-t border-white/20 pt-5">
+                  <h3 className="font-serif text-2xl font-semibold">Ablauf</h3>
+                  <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-200">
+                    {[
+                      "Analyse der Ist-Situation im Unternehmen",
+                      "Eigen- und Fremdbildanalyse des Geschäftsführers",
+                      "Hintergrundgespräche mit Gesellschaftern und leitenden Mitarbeitenden",
+                      "Wöchentliche oder monatliche Begleitung vor Ort und über Teams",
+                      "Vermittlung geeigneter Werkzeuge und Herangehensweisen",
+                    ].map((item) => (
+                      <li className="flex items-start gap-2" key={item}>
+                        <span aria-hidden="true" className="mt-1 text-[#e9c176]">
+                          ›
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+                <article className="border-t border-[#e9c176] pt-5">
+                  <h3 className="font-serif text-2xl font-semibold">Ergebnis</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-200">
+                    Über vier Monate verbesserten sich die HR-KPIs des
+                    Unternehmens messbar, während zugleich die
+                    Mitarbeitendenzufriedenheit stieg. Die Geschäftsführung
+                    gewann mehr produktive Zeit für Strategie und
+                    Entscheidungen. Auch nach Abschluss des Coachings kommt
+                    der Coachee bei neuen Problemstellungen mit klar umrissenen
+                    Coaching-Fragen auf uns zurück – bei Bedarf auch für das
+                    Managementteam.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-6">
+              <div className="relative min-h-[360px] overflow-hidden rounded shadow-md lg:col-span-5 lg:min-h-[520px]">
+                <Image
+                  alt="Beratungsgespräch zu Stärken, Motiven und beruflichen Rollen"
+                  className="object-cover"
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 42vw"
+                  src="/img/Focused%20Office%20Discussion.png"
+                />
+              </div>
+              <div className="lg:col-span-7">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#775a19]">
                   Diagnostik nach den Big Five
                 </p>
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl">
-                  Der LINC Personality Profiler
+                  Unsere Methode: Der LINC Personality Profiler
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-brand-muted sm:text-base">
-                  Der LPP ist ein wissenschaftlich fundiertes
-                  Persönlichkeitsanalyse-Instrument nach dem Fünf-Faktoren-Modell.
-                  Es liefert kein starres Typenbild, sondern ein differenziertes
-                  Profil individueller Stärken, Motive und Arbeitsstile.
+                  Der LINC Personality Profiler (LPP) ist ein wissenschaftlich
+                  fundiertes Persönlichkeitsanalyse-Instrument auf Basis des
+                  international anerkannten Fünf-Faktoren-Modells (Big Five).
+                  Statt Menschen in feste Typen einzuordnen, zeigt er ein
+                  differenziertes Profil ihrer Stärken, Motive, Führungsstile
+                  und Entwicklungsfelder.
                 </p>
-                <div className="mt-6 space-y-3">
-                  {[
-                    ["psychology", "Charaktereigenschaften", "Reaktion unter Druck, Entscheidungen und Kommunikation"],
-                    ["explore", "Innere Antreiber & Motive", "Aufgaben mit Sinn und tragfähiger Energie"],
-                    ["workspace_premium", "Führungskompetenzen", "Passende Rollen und Unternehmenskulturen"],
-                  ].map(([icon, title, text]) => (
-                    <div className="flex items-start gap-3 rounded bg-white p-4" key={title}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[#775a19]">
-                        {icon}
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-bold text-brand-navy">{title}</h3>
-                        <p className="mt-1 text-sm text-brand-muted">{text}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="rounded bg-brand-navy p-7 text-white shadow-xl lg:col-span-6">
-                <div className="flex items-center justify-between text-[#ffdea5]">
-                  <p className="text-xs font-bold uppercase tracking-wider">
-                    Wissenschaftliche Fundierung
-                  </p>
-                  <span aria-hidden="true" className="material-symbols-outlined">
-                    auto_graph
-                  </span>
-                </div>
-                <h3 className="mt-5 font-serif text-2xl font-semibold">
-                  Klarheit statt Bauchgefühl
+                <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-brand-navy">
+                  Was das Profil zeigt
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                  Das Profil schafft eine objektive Gesprächsbasis und löst
-                  blinde Flecken auf. Jörg und Sabine Schultz sind zertifizierte
-                  LPP-Coaches.
+                <ul className="mt-3 grid gap-x-6 gap-y-2 text-sm leading-relaxed text-brand-muted sm:grid-cols-2">
+                  {[
+                    "Wie Sie unter Druck reagieren und was Sie wirklich motiviert",
+                    "Welche Führungsrollen Ihnen liegen – und welche Energie kosten",
+                    "Wie Sie in Teams wahrgenommen werden und warum",
+                    "Welche Berufsfelder und Rollen zu Ihrer Persönlichkeit passen",
+                  ].map((item) => (
+                    <li className="flex items-start gap-2" key={item}>
+                      <span aria-hidden="true" className="mt-0.5 text-[#775a19]">
+                        ›
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <h3 className="mt-6 text-xs font-bold uppercase tracking-wider text-brand-navy">
+                  Wie es in der Beratung eingesetzt wird
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+                  Das Profil bildet in vielen unserer Karriereberatungen die
+                  Grundlage des ersten oder zweiten Gesprächs. Es schafft eine
+                  objektive Gesprächsbasis und macht blinde Flecken sichtbar,
+                  die im Alltag oft schwer zu erkennen sind.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-brand-muted">
+                  Jörg Schultz und Sabine Schultz sind beide zertifizierte
+                  LINC Personality Profiler Coaches.
                 </p>
               </div>
             </div>
@@ -345,29 +387,39 @@ export default function KarriereberatungPage() {
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl">
                   Outplacement – professionelle Begleitung nach einer Kündigung
                 </h2>
+                <p className="mt-4 text-sm leading-relaxed text-brand-muted sm:text-base">
+                  Die Trennung von einem Unternehmen ist für beide Seiten eine
+                  Herausforderung. Unser Outplacement-Programm begleitet
+                  Mitarbeitende nach einer Kündigung professionell auf dem Weg
+                  in eine neue Position – und gibt dem Trennungsprozess für das
+                  Unternehmen eine faire, menschliche Form.
+                </p>
               </div>
               <div className="mt-10 grid gap-5 md:grid-cols-2">
                 {[
                   {
                     icon: "corporate_fare",
                     title: "Für Unternehmen",
+                    description:
+                      "Wir stimmen Umfang und Format auf Ihre Situation ab – von der individuellen Begleitung einzelner Mitarbeitender bis zum Gruppen-Outplacement bei Restrukturierungen. So unterstützen wir einen strukturierten und wertschätzenden Übergang.",
                     items: [
-                      "Individuelles Outplacement",
+                      "Individuelles Outplacement für einzelne Mitarbeitende",
                       "Gruppen-Outplacement bei Restrukturierungen",
-                      "Fairer Trennungsprozess",
-                      "Begleitung in Hamburg und Bremen",
-                      "Aktive Vermarktung über unser Netzwerk",
+                      "Fairer Trennungsprozess, der das Unternehmensimage schützt",
+                      "Begleitung durch unser Outplacement Center in Bremen",
+                      "Bis zu sechs Monate Begleitung inklusive aktiver Vermarktung",
                     ],
                   },
                   {
                     icon: "badge",
                     title: "Für betroffene Mitarbeitende",
+                    description:
+                      "Betroffene Mitarbeitende erhalten einen vertraulichen Rahmen, um die Trennung zu verarbeiten, Orientierung zu gewinnen und die Suche nach einer passenden Anschlussposition aktiv anzugehen.",
                     items: [
-                      "Emotionale Verarbeitung der Trennung",
-                      "Moderne, zielgerichtete Bewerbungsunterlagen",
+                      "Bewerbungsunterlagen, Positionierung und Suchstrategie",
                       "Direkter Marktzugang über unser Netzwerk",
                       "Vorbereitung auf Interviews und Assessment Center",
-                      "Begleitung bis zum Onboarding",
+                      "Begleitung bis in die ersten 100 Tage im neuen Job",
                     ],
                   },
                 ].map((card) => (
@@ -378,6 +430,9 @@ export default function KarriereberatungPage() {
                       </span>
                       <h3 className="font-serif text-xl font-semibold text-brand-navy">{card.title}</h3>
                     </div>
+                    <p className="mt-4 text-sm leading-relaxed text-brand-muted">
+                      {card.description}
+                    </p>
                     <ul className="mt-5 space-y-2 text-sm text-brand-muted">
                       {card.items.map((item) => (
                         <li className="flex gap-2" key={item}>
@@ -390,6 +445,73 @@ export default function KarriereberatungPage() {
                     </ul>
                   </article>
                 ))}
+              </div>
+              <div className="mt-12">
+                <div className="mx-auto max-w-2xl text-center">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#775a19]">
+                    Vom ersten Gespräch bis zum nächsten Schritt
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-semibold text-brand-navy sm:text-3xl">
+                    Ein klarer und individueller Begleitungsprozess
+                  </h3>
+                </div>
+                <div className="mt-7 grid gap-4 md:grid-cols-3">
+                  {[
+                    {
+                      number: "01",
+                      title: "Standort bestimmen",
+                      text:
+                        "Berufliche Erfahrungen, Kompetenzen und persönliche Ziele werden gemeinsam eingeordnet. Daraus entsteht eine realistische Perspektive für die nächsten Schritte.",
+                    },
+                    {
+                      number: "02",
+                      title: "Profil schärfen",
+                      text:
+                        "Bewerbungsunterlagen und Selbstpräsentation werden auf die angestrebten Rollen ausgerichtet. Passende Suchwege und Kontakte werden gezielt geprüft.",
+                    },
+                    {
+                      number: "03",
+                      title: "Übergang gestalten",
+                      text:
+                        "Gespräche und Auswahlverfahren werden vorbereitet. Bei Bedarf begleiten wir auch die weiteren Schritte bis zum Start in der neuen Position.",
+                    },
+                  ].map((step) => (
+                    <article className="border-t-2 border-[#c7a45c] bg-[#f7f9fb] p-5" key={step.number}>
+                      <p className="font-serif text-xl text-[#775a19]">{step.number}</p>
+                      <h4 className="mt-2 font-serif text-lg font-semibold text-brand-navy">
+                        {step.title}
+                      </h4>
+                      <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+                        {step.text}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded bg-brand-navy p-6 text-white sm:flex-row sm:items-center sm:p-7">
+                <div>
+                  <h3 className="font-serif text-xl font-semibold">
+                    Sie planen einen Trennungsprozess oder stehen vor einem beruflichen Neustart?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                    In einem vertraulichen Erstgespräch klären wir, welche
+                    Unterstützung zu Ihrer Situation passt.
+                  </p>
+                </div>
+                <a
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-brand-navy transition-colors hover:bg-[#ffdea5]"
+                  href="/kontakt/#anfrageformular"
+                >
+                  Outplacement besprechen
+                </a>
+              </div>
+              <div className="mt-8 flex justify-center">
+                <a
+                  className="inline-flex min-h-11 items-center justify-center border border-brand-navy px-5 py-3 text-[10px] font-bold uppercase tracking-wider text-brand-navy transition-colors hover:bg-brand-navy hover:text-white"
+                  href="/personalberatung/headhunter"
+                >
+                  Zur Headhunter-Seite
+                </a>
               </div>
             </div>
           </section>

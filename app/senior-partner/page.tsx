@@ -3,43 +3,11 @@ import Image from "next/image";
 import Header from "@/components/sections/Header";
 import Footer from "@/components/sections/Footer";
 import PageInteractions from "@/app/page-interactions";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Senior Partner | Schultz & Partner",
-  description:
-    "Lernen Sie die Senior Partner Sabine Schultz und Jörg Schultz kennen und erfahren Sie mehr über unsere Kooperationspartner.",
-};
-
-const partners = [
-  {
-    name: "Szesny – Training, Coaching",
-    company: "Bernd Schneider",
-    website: "www.szesny.net",
-    phone: "+49 (0)8232 9098 74",
-    email: "info@szesny.net",
-  },
-  {
-    name: "KaCe Consulting – Supply Chain Solutions",
-    company: "www.kace-consulting.de",
-    website: "Katrin und Claudio Schröder",
-    phone: "+49 (0)4255 98 38 987",
-    email: "klaudia.langer@kace-consulting.de",
-  },
-  {
-    name: "AMMERTHALER INSTITUT",
-    company: "Persönlichkeits- & Organisationsentwicklung",
-    website: "www.ammerthaler-institut.de",
-    phone: "026 24 – 51 48 80",
-    email: "info@ammerthaler-institut.de",
-  },
-  {
-    name: "Sudmann & Company",
-    company: "Consulting, Coaching & Keynote-Speaker",
-    website: "www.sudmann-juco.com",
-    phone: "",
-    email: "www.sudmann-juco.com",
-  },
-];
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/senior-partner");
+}
 
 export default function SeniorPartnerPage() {
   return (
@@ -220,49 +188,6 @@ export default function SeniorPartnerPage() {
             </div>
           </section>
 
-          <section className="bg-[#0e1c2f] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8">
-            <div className="mx-auto max-w-5xl">
-              <div className="text-center">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffdea5]">
-                  Netzwerke &amp; Expertise
-                </p>
-                <h2 className="mt-2 font-serif text-3xl font-semibold sm:text-4xl">
-                  Kooperationspartner
-                </h2>
-                <span
-                  aria-hidden="true"
-                  className="mx-auto mt-4 block h-px w-16 bg-brand-gold"
-                />
-              </div>
-              <div className="mt-10 grid gap-6 md:grid-cols-2">
-                {partners.map((partner) => (
-                  <article
-                    className="border border-brand-border bg-white p-6 text-brand-navy shadow-sm"
-                    key={partner.name}
-                  >
-                    <h3 className="font-serif text-xl font-semibold">
-                      {partner.name}
-                    </h3>
-                    <p className="mt-2 text-sm text-brand-muted">{partner.company}</p>
-                    {partner.phone && (
-                      <p className="mt-4 flex items-center gap-2 text-sm">
-                        <span aria-hidden="true" className="material-symbols-outlined text-lg text-[#775a19]">
-                          call
-                        </span>
-                        {partner.phone}
-                      </p>
-                    )}
-                    <p className="mt-2 flex items-center gap-2 text-sm break-all">
-                      <span aria-hidden="true" className="material-symbols-outlined text-lg text-[#775a19]">
-                        mail
-                      </span>
-                      {partner.email}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
         </main>
         <Footer />
       </div>

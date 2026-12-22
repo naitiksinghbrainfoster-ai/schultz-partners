@@ -3,106 +3,178 @@ import Image from "next/image";
 import PageInteractions from "@/app/page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
+import { contactOffices } from "@/lib/contact-data";
 import ExecutiveSearchInquiry from "./ExecutiveSearchInquiry";
+import { contactFormHref } from "@/lib/contact";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Executive Search | Schultz & Partner",
-  description:
-    "Diskrete Executive Search für C-Level, Vorstände, Geschäftsführer und Schlüsselpositionen in Hamburg, Bremen und Norddeutschland.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/personalberatung/executive-search");
+}
 
 const faqs = [
   {
     question: "Was ist Executive Search?",
     answer:
-      "Executive Search ist die hochgradig individualisierte und diskrete Direktsuche nach Führungskräften auf Geschäftsführungs-, Vorstands- und C-Level-Ebene. Potenzielle Kandidaten werden systematisch identifiziert und diskret direkt angesprochen.",
+      "Executive Search ist die gezielte Suche und Auswahl von Fach- und Führungskräften für Schlüsselpositionen, häufig per Direktansprache. Anders als bei der reinen Anzeigensuche werden auch Kandidaten erreicht, die nicht aktiv suchen. Schultz & Partner kombiniert dafür Direktansprache, anzeigengestützte Suche, Social-Media-Recherche und die eigene Kandidatendatenbank.",
   },
   {
-    question:
-      "Worin unterscheiden sich Executive Search und generische Personalberatung?",
+    question: "Worin unterscheiden sich Executive Search und Personalberatung?",
     answer:
-      "Die klassische Personalberatung stützt sich häufig auf Ausschreibungen und Lebenslaufdatenbanken. Executive Search fokussiert auf passive Führungskräfte und erfordert profunde Management-Erfahrung, um auf Augenhöhe zu verhandeln und kulturelle Passung fundiert zu analysieren.",
+      "Executive Search konzentriert sich auf die Besetzung von Führungs- und Spezialistenpositionen, vor allem über Direktansprache. Personalberatung umfasst darüber hinaus weitere Felder wie anzeigengestützte Suche, Gehaltsbenchmarking, Mitarbeiterbefragungen und operative HR-Unterstützung. Schultz & Partner bietet beides aus einer Hand.",
   },
   {
     question: "Wie stellt Schultz & Partner den richtigen Fit sicher?",
     answer:
-      "Neben Tiefeninterviews und Referenzprüfungen nutzen wir strukturierte Eignungsdiagnostik. Zudem analysieren wir Unternehmenskultur, Werthaltungen und Führungsanforderungen, bevor wir eine Shortlist erstellen.",
+      "Wir bewerten Kandidaten ganzheitlich – fachlich, kulturell und persönlich. Grundsätzlich führen wir zwei Interviews pro Kandidat mit industrieerfahrenen Beratern und stellen Ihnen nur Kandidaten vor, die wirklich auf die Position passen. So sichern wir langfristig erfolgreiche Besetzungen.",
   },
   {
     question: "Gibt es eine Garantie auf die Besetzung?",
     answer:
-      "Ja. Schultz & Partner gewährt auf jede Executive-Search-Besetzung eine 6-monatige Besetzungsgarantie. Sollte das Arbeitsverhältnis in dieser Zeit gelöst werden, führen wir die Nachbesetzung ohne zusätzliches Beratungshonorar durch.",
+      "Ja. Auf jede Besetzung gewähren wir eine 6-Monatsgarantie. Unsere Besetzungsquote in der Personalberatung liegt bei 98 %.",
   },
   {
     question: "In welchen Regionen ist Schultz & Partner aktiv?",
     answer:
-      "Mit festen Büros in Hamburg und Bremen sind wir tief im norddeutschen Raum verankert. Darüber hinaus betreuen wir bundesweite und internationale Suchprozesse.",
+      "Wir beraten aus unseren Büros in Hamburg und Bremen und unterstützen Unternehmen in ganz Norddeutschland sowie deutschlandweit. Das Angebot richtet sich ausschließlich an Unternehmen.",
   },
 ];
 
 const processCards = [
   {
-    icon: "analytics",
-    title: "Klare Honorarvereinbarungen",
-    text:
-      "Feste, transparente Konditionen ohne versteckte Nebenkosten oder unangekündigte Spesen.",
+    icon: "fact_check",
+    title: "Klare und übersichtliche Vereinbarung zu den Konditionen",
+    text: "Leistungen und Konditionen stimmen wir transparent mit Ihnen ab.",
   },
   {
     icon: "query_stats",
-    title: "Regelmäßige Fortschrittsberichte",
-    text:
-      "Wöchentliches oder zweiwöchentliches Mandats-Reporting mit Pipeline und Marktresonanz.",
+    title: "Regelmäßige Fortschrittsreviews mit unseren Klienten",
+    text: "Sie erhalten Einblick in Suchfortschritt, Kandidatenpipeline und Marktresonanz.",
   },
   {
-    icon: "badge",
-    title: "Fundierte Kandidatendossiers",
-    text:
-      "Vorqualifizierte Kandidaten mit Branchenexpertise und vollständigem Profilabgleich.",
+    icon: "forum",
+    title: "Offene und transparente Vorgehensweise mit den Kandidaten",
+    text: "Wir kommunizieren Erwartungen, Prozessschritte und Rückmeldungen klar.",
   },
   {
-    icon: "person_celebrate",
-    title: "Direkter Senior-Partner-Kontakt",
-    text:
-      "Ihr Mandat wird persönlich geführt – vom Erstgespräch bis zur Vertragsunterzeichnung.",
+    icon: "person_search",
+    title: "Vorstellung nur von Kandidaten, die wirklich auf die Position passen",
+    text: "Wir prüfen die fachliche und persönliche Eignung sorgfältig, bevor wir Kandidaten vorstellen.",
   },
   {
-    icon: "security",
-    title: "6 Monate Besetzungsgarantie",
-    text:
-      "Sollte das Arbeitsverhältnis in dieser Phase enden, suchen wir kostenfrei nach.",
+    icon: "groups",
+    title: "Grundsätzlich zwei Interviews pro Kandidat",
+    text: "Die Gespräche führen industrieerfahrene Berater.",
+  },
+  {
+    icon: "support_agent",
+    title: "Kundenkontakt immer mit einem erfahrenen Senior Partner",
+    text: "Ihr Ansprechpartner begleitet das Mandat durchgängig und persönlich.",
+  },
+  {
+    icon: "verified",
+    title: "6-Monatsgarantie auf jede Besetzung",
+    text: "Sollte das Arbeitsverhältnis in dieser Zeit enden, suchen wir kostenfrei nach.",
   },
 ];
 
 const referenceClusters = [
   {
-    icon: "shopping_bag",
-    title: "Konsumgüter & Luxusgüter",
-    text: "Geschäftsleitung, Marketingdirektorat und Supply-Chain-Führung.",
-    names: ["P&G", "Tchibo", "Punica", "Pepsi", "Louis Vuitton", "Montblanc", "Citizen", "EDEKA"],
+    title: "Konsumgüter / Luxusgüter",
+    clients: [
+      { name: "P&G", src: "https://www.schultz-partners.de/fileadmin/_processed_/d/a/csm_PG_23c529a9b1.jpg" },
+      { name: "Tchibo", src: "https://www.schultz-partners.de/fileadmin/_processed_/8/1/csm_tschibo_a29a54e574.png" },
+      { name: "Punica", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/1/csm_Punica_03b4373cfc.jpg" },
+      { name: "Pepsi", src: "https://www.schultz-partners.de/fileadmin/_processed_/d/4/csm_Pepsi_be9acb3033.jpg" },
+      { name: "Louis Vuitton", src: "https://www.schultz-partners.de/fileadmin/_processed_/5/c/csm_Louis_Vuitton_a2dd1b75c8.jpg" },
+      { name: "Rufin Cosmetic", src: "https://www.schultz-partners.de/fileadmin/_processed_/d/5/csm_rufin_9257272384.jpg" },
+      { name: "Montblanc", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/5/csm_montblanc_26bf33e139.png" },
+      { name: "Citizen", src: "https://www.schultz-partners.de/fileadmin/_processed_/2/5/csm_citizen_9c1ffac4da.png" },
+      { name: "EDEKA", src: "https://www.schultz-partners.de/fileadmin/_processed_/a/1/csm_edeka-logo_fea91adf0f.jpg" },
+      { name: "Forellen Abel", src: "https://www.schultz-partners.de/fileadmin/_processed_/d/5/csm_forellen_abel_2876603cb7.jpg" },
+    ],
   },
   {
-    icon: "apartment",
-    title: "Soziale Dienstleistungen & Kommunales",
-    text: "Gesundheitswesen, Verbände, Körperschaften und kommunale Organisationen.",
-    names: ["Diakonie", "DRK", "UKSH", "ADAC", "Studentenwerk", "VDR", "BVL", "Cuxhaven"],
+    title: "Soziale Dienstleistungen, Kommunales & Verbände",
+    clients: [
+      { name: "Diakonie", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/9/csm_diakonie-logo_51fab8dd73.jpg" },
+      { name: "Deutsches Rotes Kreuz", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/8/csm_drk2_d9b9258dcd.png" },
+      { name: "Studentenwerk Rostock", src: "https://www.schultz-partners.de/fileadmin/_processed_/a/a/csm_Studentenwerk_Rostock_db58895cd0.jpg" },
+      { name: "Stadt Neukloster", src: "https://www.schultz-partners.de/fileadmin/_processed_/5/e/csm_Stadt_Neukloster_c679292d67.jpg" },
+      { name: "Zweckverband Wismar", src: "https://www.schultz-partners.de/fileadmin/_processed_/1/1/csm_Zweckverband_Wismar_10cb5236a0.jpg" },
+      { name: "Universität Göttingen", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/e/csm_uni_goettingen_a0554a7af7.jpg" },
+      { name: "HNE Eberswalde", src: "https://www.schultz-partners.de/fileadmin/_processed_/b/a/csm_hne_eberswalde_281ab7a2d3.jpg" },
+      { name: "Verband Deutscher Reeder", src: "https://www.schultz-partners.de/fileadmin/_processed_/8/0/csm_verband_deutscher_reeder_ffcf1b90de.jpg" },
+      { name: "BVL", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/0/csm_bvl_261627b8d4.png" },
+      { name: "Zahnärzte EFK", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/d/csm_zahnaerzte-efk_322ef67079.png" },
+      { name: "UKSH", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/f/csm_uksh_5d4aa57f73.png" },
+      { name: "Studierendenwerk", src: "https://www.schultz-partners.de/fileadmin/_processed_/a/4/csm_studierendenwerk_6ec19eb6f0.png" },
+      { name: "Hamburger Friedhöfe", src: "https://www.schultz-partners.de/fileadmin/_processed_/b/1/csm_logo-hamburger-friedhoefe_3be5862228.jpg" },
+      { name: "ADAC", src: "https://www.schultz-partners.de/fileadmin/_processed_/e/d/csm_adac_3151171c30.png" },
+      { name: "Cuxhaven", src: "https://www.schultz-partners.de/fileadmin/_processed_/7/4/csm_cuxhaven-logo_4849f8cf3c.png" },
+    ],
   },
   {
-    icon: "terminal",
-    title: "IT & Telekommunikation",
-    text: "C-Level, Digitalisierung, Architektur und technische Führung.",
-    names: ["Telefónica", "Naviga", "Antares", "Provis", "IDS"],
+    title: "Informationstechnologie",
+    clients: [
+      { name: "Antares", src: "https://www.schultz-partners.de/fileadmin/_processed_/e/1/csm_antares-logo_6ae13c6bd0.jpg" },
+      { name: "Naviga", src: "https://www.schultz-partners.de/fileadmin/_processed_/4/d/csm_naviga_b0849e2dc8.jpg" },
+      { name: "Provis", src: "https://www.schultz-partners.de/fileadmin/_processed_/f/0/csm_provis_4d8c01bd85.jpg" },
+      { name: "IDS", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/4/csm_IDS_065731bfe5.jpg" },
+      { name: "Coalition Marketing UK Ltd.", src: "https://www.schultz-partners.de/fileadmin/_processed_/d/2/csm_Coalition_MarketingUK_4d4d622b41.jpg" },
+      { name: "JW Childs Associates", src: "https://www.schultz-partners.de/fileadmin/_processed_/b/d/csm_JW_Childs_Associates_561e58e531.jpg" },
+      { name: "Telefónica", src: "https://www.schultz-partners.de/fileadmin/_processed_/e/d/csm_Telefonica_Logo_8c34187d02.png" },
+    ],
   },
   {
-    icon: "science",
-    title: "Chemie & Bauwesen",
-    text: "Werksleitung, Engineering, Produktion, Vertrieb und General Management.",
-    names: ["Shell", "Evonik", "Cytec", "Viebrockhaus", "Adolf Weber", "Stanze Stahl"],
+    title: "Chemische Industrie & Bauwesen",
+    clients: [
+      { name: "Shell", src: "https://www.schultz-partners.de/fileadmin/_processed_/c/e/csm_shell-logo_f0ad24290b.jpg" },
+      { name: "Evonik", src: "https://www.schultz-partners.de/fileadmin/_processed_/1/1/csm_evonik_8eaed12974.png" },
+      { name: "Cytec", src: "https://www.schultz-partners.de/fileadmin/_processed_/6/6/csm_cytec_8b521dabc2.png" },
+      { name: "Viebrockhaus", src: "https://www.schultz-partners.de/fileadmin/_processed_/4/1/csm_viebrockhaus_38fd843378.png" },
+      { name: "iBau", src: "https://www.schultz-partners.de/fileadmin/_processed_/c/d/csm_ibau_dbf5d18957.jpg" },
+      { name: "Kaiser & Kühne", src: "https://www.schultz-partners.de/fileadmin/_processed_/c/d/csm_kaiser_d2883d2565.png" },
+      { name: "Thies & Co.", src: "https://www.schultz-partners.de/fileadmin/_processed_/5/0/csm_thies_co_3eade49eea.jpg" },
+      { name: "Adolf Weber", src: "https://www.schultz-partners.de/fileadmin/_processed_/8/a/csm_adolf_weber_24516c865b.jpg" },
+      { name: "Ohly", src: "https://www.schultz-partners.de/fileadmin/_processed_/f/4/csm_ohly-logo_242639c69e.jpg" },
+      { name: "Stanze Stahl", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/c/csm_stanze_logo_ca7ed4fc4a.png" },
+    ],
   },
   {
-    icon: "directions_boat",
-    title: "Dienstleistungen & Schifffahrt",
-    text: "Reedereien, maritime Dienstleister, Audit und internationale Logistik.",
-    names: ["Fair Audit", "Glamox", "Gefo", "Maersk Line", "Evac"],
+    title: "Dienstleistungen",
+    clients: [
+      { name: "Clausen & Reitsma", src: "https://www.schultz-partners.de/fileadmin/_processed_/e/9/csm_Clausen_Reitsma_9186009bca.jpg" },
+      { name: "Fair Audit", src: "https://www.schultz-partners.de/fileadmin/_processed_/6/c/csm_Fair_audit_39b28ed9b5.jpg" },
+      { name: "Foodservice Rewards", src: "https://www.schultz-partners.de/fileadmin/_processed_/c/6/csm_Foodservice_Rewards_ab6d3e8322.jpg" },
+      { name: "CHD", src: "https://www.schultz-partners.de/fileadmin/_processed_/b/d/csm_CHD_8b726ee250.jpg" },
+      { name: "BI Worldwide", src: "https://www.schultz-partners.de/fileadmin/_processed_/4/5/csm_bi_7cdfd7fd31.png" },
+      { name: "KaCe Consulting", src: "https://www.schultz-partners.de/fileadmin/_processed_/f/3/csm_KaCe_181a1afef2.jpg" },
+      { name: "Riedemann, Reichert & Partner", src: "https://www.schultz-partners.de/fileadmin/_processed_/6/0/csm_riedemann_reichert_6f79e1a2ce.jpg" },
+    ],
+  },
+  {
+    title: "Schiffsbau und Schifffahrt",
+    clients: [
+      { name: "Glamox", src: "https://www.schultz-partners.de/fileadmin/_processed_/2/7/csm_glamox_93e3aba8ad.png" },
+      { name: "Gefo", src: "https://www.schultz-partners.de/fileadmin/_processed_/2/3/csm_Gefo_6613f0168e.jpg" },
+      { name: "Linksrechts", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/4/csm_linksrechts_d20f3aa9e6.png" },
+      { name: "Maersk Line", src: "https://www.schultz-partners.de/fileadmin/_processed_/7/e/csm_maersk_808673fb8a.png" },
+      { name: "Evac", src: "https://www.schultz-partners.de/fileadmin/_processed_/4/7/csm_evac_logo-left_1eafc1d4d6.png" },
+    ],
+  },
+  {
+    title: "Weitere Referenzen",
+    clients: [
+      { name: "Deutsche Grammophon", src: "https://www.schultz-partners.de/fileadmin/_processed_/d/2/csm_deutsche-grammaphon_5eee1e0ee2.png" },
+      { name: "Gulzad", src: "https://www.schultz-partners.de/fileadmin/_processed_/4/5/csm_gulzad_33c4eb9734.png" },
+      { name: "Fernakademie Touristik", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/5/csm_fernakademie_touristik_c9b4f79db5.jpg" },
+      { name: "Lotto Hamburg", src: "https://www.schultz-partners.de/fileadmin/_processed_/f/9/csm_lotto-hh-logo_bcb0b82486.jpg" },
+      { name: "C. Woermann", src: "https://www.schultz-partners.de/fileadmin/_processed_/a/1/csm_cwoermann_45adbeffd2.png" },
+      { name: "Interlock", src: "https://www.schultz-partners.de/fileadmin/_processed_/e/e/csm_interlock-medizintechnik_2_f01de207a0.png" },
+      { name: "Clinipak", src: "https://www.schultz-partners.de/fileadmin/_processed_/b/e/csm_clinipak-logo_c15cba39fe.png" },
+      { name: "Horizon", src: "https://www.schultz-partners.de/fileadmin/_processed_/8/a/csm_horizon_logo_6ac2c4636c.png" },
+    ],
   },
 ];
 
@@ -132,7 +204,7 @@ export default function ExecutiveSearchPage() {
                 <div className="mt-7 space-y-3">
                   {[
                     "98 % Besetzungsquote in der diskreten Personalberatung",
-                    "6 Monate Besetzungsgarantie auf jede Vermittlung",
+                    "6 Monate Besetzungsgarantie auf jede Besetzung",
                     "Persönliche Begleitung durch erfahrene Senior Partner",
                   ].map((item) => (
                     <div className="flex items-center gap-3" key={item}>
@@ -190,10 +262,10 @@ export default function ExecutiveSearchPage() {
           <section className="bg-white px-4 py-10 sm:px-6 lg:px-8">
             <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 md:grid-cols-4">
               {[
-                ["20+", "Jahre Erfahrung", "Senior Managementpraxis"],
-                ["98 %", "Besetzungsquote", "Führungs- und Vorstandsmandate"],
-                ["6 Mon.", "Besetzungsgarantie", "Nachbesetzungsgarantie"],
-                ["BVMW", "Offizieller Partner", "Bundesverband der MittelstandsWirtschaft"],
+                ["20+", "Jahre Erfahrung", "der Senior Partner"],
+                ["98 %", "Besetzungsquote", "in der Personalberatung"],
+                ["6 Monate", "Besetzungsgarantie", "auf jede Besetzung"],
+                ["BVMW", "Mitglied im BVMW", "Bundesverband der Mittelständischen Wirtschaft"],
               ].map(([counter, title, text]) => (
                 <article className="border-l border-brand-border px-4 py-2" key={title}>
                   <span className="font-serif text-4xl text-[#775a19]">{counter}</span>
@@ -218,19 +290,19 @@ export default function ExecutiveSearchPage() {
                 {[
                   {
                     icon: "target",
-                    title: "Zielführende Direktansprache auf C-Level",
+                    title: "Gezielte Suche und Auswahl",
                     text:
-                      "Executive Search bezeichnet die systematische Identifikation, Ansprache und Auswahl von Spitzenkräften für geschäftskritische Positionen.",
+                      "Executive Search bezeichnet die gezielte Suche und Auswahl von Fach- und Führungskräften für geschäftskritische Schlüsselpositionen – häufig auch Headhunting oder Direktansprache genannt.",
                     extra:
-                      "Im Gegensatz zu generischen Stellenanzeigen treten wir direkt und hochgradig diskret an passive Spitzenkandidaten heran.",
+                      "Im Gegensatz zur rein anzeigengetriebenen Personalsuche erreichen wir auch Kandidaten, die nicht aktiv auf Stellensuche sind, aber für die richtige Aufgabe offen wären.",
                   },
                   {
                     icon: "hub",
-                    title: "Der individuelle Multi-Channel-Ansatz",
+                    title: "Individuell kombinierte Suchwege",
                     text:
-                      "Wir verbinden bewährte Advisory-Werte mit moderner Direkt- und Digital-Suche über ein über 20 Jahre gewachsenes Netzwerk.",
+                      "Bei Schultz & Partner verstehen wir Executive Search als individuell zusammengesetzten Suchprozess: Aus klassischer Direktansprache, anzeigengestützter Suche, Social-Media-Recherche und der Suche in unseren vernetzten Datenbanken wählen wir die Wege, die für Ihre Vakanz am besten passen.",
                     extra:
-                      "Fachliche Exzellenz wird mit kultureller Passung, Persönlichkeit, Werthaltung und Führungsanspruch synchronisiert.",
+                      "Entscheidend ist nicht nur die fachliche Qualifikation, sondern der „Fit“ zwischen Kandidat und Unternehmen – also Kultur, Werte und Persönlichkeit.",
                   },
                 ].map((item) => (
                   <article className="bg-[#f2f4f6] p-7" key={item.title}>
@@ -279,25 +351,52 @@ export default function ExecutiveSearchPage() {
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl">
                   Executive Search durch Schultz &amp; Partner – der richtige Fit entscheidet
                 </h2>
-                <p className="mt-5 text-base leading-relaxed text-brand-slate">
-                  Fachliche Exzellenz ist Grundvoraussetzung – erst die Passung
-                  zu Wertekultur und Führungsanspruch sichert nachhaltigen Erfolg.
+                <p className="mt-5 text-sm leading-relaxed text-brand-muted sm:text-base">
+                  Einer der entscheidenden Faktoren für den Unternehmenserfolg
+                  ist das Personal. Nur mit den richtigen Mitarbeitern, die
+                  fachlich, technisch und charakterlich zum Unternehmen passen,
+                  lässt sich Erfolg nachhaltig sichern. Dabei ist der „Fit“
+                  zwischen Kandidat und Unternehmen entscheidend: Auch ein
+                  brillanter Lebenslauf garantiert keine Bewährung, wenn
+                  Unternehmenskultur, Prägung und Interessenlage nicht
+                  zusammenpassen.
                 </p>
-                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <p className="mt-4 text-sm leading-relaxed text-brand-muted sm:text-base">
+                  Unsere langjährige Industrie- und Dienstleistungserfahrung
+                  erlaubt es uns, gerade die weichen und kulturellen Faktoren
+                  früh und sicher zu erkennen. Wir sind auf schwierige Fälle
+                  spezialisiert und präsentieren Ihnen ausschließlich
+                  Kandidaten, die sowohl die fachlichen als auch die
+                  kulturellen Anforderungen erfüllen – und damit den Fit
+                  mitbringen, um langfristig erfolgreich zu sein.
+                </p>
+                <h3 className="mt-6 font-serif text-xl font-semibold text-brand-navy">
+                  Unsere Suchwege – individuell kombiniert
+                </h3>
+                <ul className="mt-3 space-y-2">
                   {[
-                    ["assessment", "Detailliertes Anforderungsprofil"],
-                    ["group", "Exklusive Kandidatenidentifikation"],
-                    ["badge", "Fundierte Kandidatendossiers"],
-                    ["handshake", "Begleitung bis zum Onboarding"],
-                  ].map(([icon, text]) => (
-                    <div className="flex items-center gap-3 border border-brand-border bg-[#f7f9fb] p-4" key={text}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[#775a19]">
-                        {icon}
+                    "Klassisches Executive Search (Direktansprache / Headhunting)",
+                    "Anzeigengestützte Suche mit größter relevanter Reichweite",
+                    "Social-Media-Suche",
+                    "Suche in unserer umfangreichen, vernetzten Kandidatendatenbank",
+                  ].map((searchPath) => (
+                    <li
+                      className="flex items-start gap-2 text-sm leading-relaxed text-brand-muted sm:text-base"
+                      key={searchPath}
+                    >
+                      <span aria-hidden="true" className="material-symbols-outlined mt-0.5 text-sm text-[#775a19]">
+                        chevron_right
                       </span>
-                      <span className="text-sm font-semibold text-brand-navy">{text}</span>
-                    </div>
+                      {searchPath}
+                    </li>
                   ))}
-                </div>
+                </ul>
+                <p className="mt-5 text-sm leading-relaxed text-brand-muted sm:text-base">
+                  Durch unser weitreichendes Netzwerk von Personalberatungen im
+                  In- und Ausland können wir auch anspruchsvolle Vakanzen mit
+                  qualifizierten Führungskräften besetzen. Unsere
+                  Besetzungsquote liegt mit 98 % auf einem sehr hohen Niveau.
+                </p>
               </div>
             </div>
           </section>
@@ -347,66 +446,184 @@ export default function ExecutiveSearchPage() {
             </div>
           </section>
 
-          <section className="bg-brand-navy px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8">
+          <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
             <div className="mx-auto max-w-7xl">
-              <div className="max-w-3xl">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ffdea5]">
-                  Management Mandate
+              <div className="mx-auto max-w-4xl text-center">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#775a19]">
+                  Persönliche Verantwortung
                 </p>
-                <h2 className="mt-2 font-serif text-3xl font-semibold sm:text-4xl">
-                  Executive Search mit persönlicher Verantwortung
+                <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl">
+                  Executive Search mit persönlicher Verantwortung – Ihre Senior Partner
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-300">
-                  Jedes Suchmandat wird von erfahrenen Senior Partnern geführt,
-                  die selbst über langjährige Führungserfahrung verfügen.
+                <p className="mt-4 text-sm leading-relaxed text-brand-muted sm:text-base">
+                  Bei Schultz &amp; Partner liegt jedes Executive-Search-Mandat
+                  in den Händen erfahrener Senior Partner – Berater, die selbst
+                  jahrelang in Top-Positionen der Wirtschaft Verantwortung
+                  getragen haben. Ihr Kundenkontakt läuft immer über einen
+                  Senior Partner, nicht über wechselnde Junior-Kräfte.
                 </p>
               </div>
-              <div className="mt-10 space-y-6">
+              <article className="mx-auto mt-10 grid max-w-6xl gap-8 text-sm leading-relaxed text-brand-muted sm:text-base lg:grid-cols-2">
+                <div>
+                  <h3 className="font-semibold text-brand-navy">
+                    Jörg Schultz – Inhaber &amp; Senior Partner
+                  </h3>
+                  <p className="mt-4">
+                    Als erfahrener CFO, Personalvorstand, kaufmännischer
+                    Geschäftsführer und Geschäftsführer von Unternehmen der
+                    Konsumgüterindustrie und der Reederei hat Jörg Schultz
+                    seine Kompetenzen in inhabergeführten, konzernverbundenen
+                    und Private-Equity-geführten Unternehmen aufgebaut. Zuvor
+                    bekleidete er leitende Positionen im Finanzbereich bei
+                    Procter &amp; Gamble Europe.
+                  </p>
+                </div>
+                <div>
+                  <p>
+                    Zu seinen Spezialgebieten zählen strategisches Management,
+                    M&amp;A und Controlling, Post Merger Integration sowie
+                    Restrukturierung und Change Management. Seine
+                    Praxiserfahrung gibt er als Gastdozent an Universitäten und
+                    Fachhochschulen weiter; zudem ist er zertifizierter LINC
+                    Personality Profiler Coach.
+                  </p>
+                  <p className="mt-4">
+                    Bei Schultz &amp; Partner verantwortet er gemeinsam mit
+                    seinem Team die Bereiche Unternehmensberatung und
+                    Personalberatung.
+                  </p>
+                </div>
+              </article>
+              <div className="mt-8 text-center">
+                <a
+                  className="inline-flex min-h-11 items-center justify-center border border-brand-navy px-5 py-3 text-xs font-bold uppercase tracking-wider text-brand-navy transition-colors hover:bg-brand-navy hover:text-white"
+                  href="/senior-partner/"
+                >
+                  Mehr über unsere Senior-Partner
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="mx-auto max-w-7xl">
+              <div className="mx-auto max-w-4xl text-center">
+                <h2 className="font-serif text-3xl font-semibold text-brand-navy sm:text-4xl">
+                  Executive Search mit Branchenerfahrung – unsere Referenzen
+                </h2>
+              </div>
+              <div className="mx-auto mt-8 grid max-w-6xl gap-6 text-sm leading-relaxed text-brand-muted sm:text-base lg:grid-cols-2">
+                <p>
+                  Unsere Erfahrung reicht über zahlreiche Branchen – von
+                  Konsum- und Luxusgütern über IT, Chemie und Bauwesen,
+                  Schiffbau und Schifffahrt bis zu sozialen Dienstleistungen,
+                  Kommunen und Verbänden. Diese Bandbreite erlaubt es uns, die
+                  Sprache Ihrer Kandidaten zu sprechen und auch spezialisierte
+                  Positionen passgenau zu besetzen.
+                </p>
+                <p>
+                  Zu unseren Referenzen zählen Unternehmen und Organisationen
+                  wie Procter &amp; Gamble, Tchibo, Louis Vuitton, Montblanc,
+                  EDEKA, ADAC, Shell, Evonik, Maersk und das UKSH. Schultz
+                  &amp; Partner ist zudem Mitglied im Bundesverband der
+                  Mittelständischen Wirtschaft (BVMW).
+                </p>
+              </div>
+              <div className="mt-12 space-y-8">
                 {referenceClusters.map((cluster) => (
-                  <article key={cluster.title}>
-                    <div className="mb-3 flex items-center gap-3 border-b border-white/15 pb-3">
-                      <span aria-hidden="true" className="material-symbols-outlined text-[#e9c176]">
-                        {cluster.icon}
-                      </span>
-                      <h3 className="text-xs font-bold uppercase tracking-wider">{cluster.title}</h3>
-                    </div>
-                    <p className="mb-3 text-sm text-slate-300">{cluster.text}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {cluster.names.map((name) => (
-                        <span className="bg-white px-3 py-2 text-sm font-semibold text-brand-navy" key={name}>
-                          {name}
-                        </span>
+                  <article className="overflow-hidden bg-white shadow-sm" key={cluster.title}>
+                    <h3 className="bg-brand-navy px-4 py-3 text-center font-serif text-base font-semibold text-white">
+                      {cluster.title}
+                    </h3>
+                    <ul className="grid grid-cols-2 gap-3 p-5 sm:grid-cols-3 sm:gap-4 sm:p-8 md:grid-cols-4 lg:grid-cols-5">
+                      {cluster.clients.map((client) => (
+                        <li
+                          className="flex min-h-24 items-center justify-center p-2"
+                          key={client.name}
+                        >
+                          <div className="relative h-16 w-full">
+                            <Image
+                              alt={client.name}
+                              className="object-contain"
+                              fill
+                              sizes="(max-width: 639px) 40vw, (max-width: 1023px) 22vw, 16vw"
+                              src={client.src}
+                              unoptimized
+                            />
+                          </div>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </article>
                 ))}
+              </div>
+              <p className="mt-10 text-center text-sm font-semibold text-brand-navy">
+                Wir sind Mitglied im Bundesverband der Mittelständischen
+                Wirtschaft (BVMW).
+              </p>
+              <div className="mt-5 text-center">
+                <a
+                  className="inline-flex min-h-11 items-center justify-center bg-brand-navy px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-slate"
+                  href="#kontakt-formular"
+                >
+                  Wir freuen uns von Ihnen zu hören
+                </a>
               </div>
             </div>
           </section>
 
           <section className="bg-[#f2f4f6] px-4 py-14 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-7xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#775a19]">
-                Präsenz vor Ort
-              </p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl">
+              <h2 className="mx-auto max-w-3xl text-center font-serif text-3xl font-semibold text-brand-navy sm:text-4xl">
                 Executive Search Consultants in Hamburg und Bremen
               </h2>
+              <p className="mx-auto mt-5 max-w-4xl text-sm leading-relaxed text-brand-muted sm:text-base">
+                Unsere Executive Search Consultants beraten Sie aus zwei
+                Standorten in Norddeutschland und unterstützen Unternehmen
+                deutschlandweit. Vertraulichkeit ist dabei garantiert.
+              </p>
               <div className="mt-8 grid gap-6 md:grid-cols-2">
-                {[
-                  ["Standort Hamburg", "Büro Hamburg", "Neuer Wall 50", "20354 Hamburg", "040 - 85 37 22 26", "tel:+494085372226", "hamburg@schultz-partner.de"],
-                  ["Standort Bremen", "Büro Bremen", "Neidenburger Straße 12", "28207 Bremen", "0421 - 24 43 039", "tel:+494212443039", "bremen@schultz-partner.de"],
-                ].map(([location, title, street, postal, phone, phoneHref, email]) => (
-                  <article className="bg-white p-6 shadow-sm" key={location}>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#775a19]">{location}</p>
-                    <h3 className="mt-3 font-serif text-xl font-semibold text-brand-navy">{title}</h3>
-                    <p className="mt-2 text-sm text-brand-muted">{street}<br />{postal}</p>
-                    <div className="mt-5 flex flex-col gap-2 text-sm">
-                      <a className="font-semibold text-brand-navy" href={phoneHref}>{phone}</a>
-                      <a className="text-brand-muted" href={`mailto:${email}`}>{email}</a>
-                    </div>
-                  </article>
-                ))}
+                {contactOffices.map((office) => {
+                  const city = office.name.replace("Unser Büro in ", "");
+
+                  return (
+                    <article className="bg-white p-6 shadow-sm" key={office.name}>
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#775a19]">
+                        Standort {city}
+                      </p>
+                      <h3 className="mt-3 font-serif text-xl font-semibold text-brand-navy">
+                        Büro {city}
+                      </h3>
+                      <p className="mt-2 text-sm text-brand-muted">
+                        {office.address[0]}
+                        <br />
+                        {office.address[1]}
+                      </p>
+                      <div className="mt-5 flex flex-col gap-2 text-sm">
+                        <p>
+                          <span className="font-semibold text-brand-navy">
+                            Telefon:{" "}
+                          </span>
+                          <a
+                            className="font-semibold text-brand-navy"
+                            href={office.phoneHref}
+                          >
+                            {office.phone}
+                          </a>
+                        </p>
+                        <p className="font-semibold text-brand-navy">
+                          Fax: {office.fax}
+                        </p>
+                        <a
+                          className="text-brand-muted"
+                          href={contactFormHref(office.email)}
+                        >
+                          {office.email}
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </section>

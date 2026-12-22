@@ -1,20 +1,21 @@
 "use client";
 
-import type { FormEvent } from "react";
-import { buildMailtoDraft } from "@/lib/contact";
+import { useActionState } from "react";
+import { sendContactEmail } from "@/app/kontakt/actions";
+import {
+  defaultContactRecipient,
+  initialContactActionState,
+} from "@/lib/contact";
 
 const fieldClassName =
   "h-11 w-full rounded border border-brand-border bg-white px-3 text-sm text-brand-slate placeholder:text-slate-400 focus:border-brand-navy focus:outline-none focus:ring-1 focus:ring-brand-navy";
 
-function prepareCallbackEmail(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  window.location.href = buildMailtoDraft(
-    new FormData(event.currentTarget),
-    "Bitte um vertraulichen Rückruf zur Strategieberatung",
-  );
-}
-
 export default function StrategicCallbackForm() {
+  const [state, formAction, pending] = useActionState(
+    sendContactEmail,
+    initialContactActionState,
+  );
+
   return (
     <div className="flex flex-col gap-3 rounded-xl bg-[#f2f4f6] p-5 sm:p-6">
       <span className="text-xs font-bold uppercase tracking-wider text-brand-navy">
@@ -24,10 +25,25 @@ export default function StrategicCallbackForm() {
         Wir rufen Sie diskret zum vereinbarten Wunschzeitpunkt zurück.
       </p>
       <form
+        action={formAction}
         className="mt-1 flex flex-col gap-3"
-        data-mailto-form
-        onSubmit={prepareCallbackEmail}
+        data-server-action
       >
+        <input
+          name="recipient"
+          type="hidden"
+          value={defaultContactRecipient}
+        />
+        <input name="formType" type="hidden" value="strategy_callback" />
+        <div aria-hidden="true" className="hidden">
+          <label htmlFor="strategy-callback-website">Website</label>
+          <input
+            autoComplete="off"
+            id="strategy-callback-website"
+            name="website"
+            tabIndex={-1}
+          />
+        </div>
         <div>
           <label
             className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-brand-muted"
@@ -95,9 +111,7 @@ export default function StrategicCallbackForm() {
             Ich akzeptiere die{" "}
             <a
               className="font-medium text-brand-navy underline hover:text-brand-gold"
-              href="https://www.schultz-partners.de/kontakt/datenschutz/"
-              rel="noreferrer"
-              target="_blank"
+              href="/kontakt/datenschutz/"
             >
               Datenschutzerklärung
             </a>
@@ -106,16 +120,25 @@ export default function StrategicCallbackForm() {
         </div>
         <button
           className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded bg-brand-navy text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-brand-slate"
+          disabled={pending}
           type="submit"
         >
-          <span>Rückruf per E-Mail anfragen</span>
+          <span>{pending ? "Wird gesendet ..." : "Rückruf direkt anfragen"}</span>
           <span aria-hidden="true" className="material-symbols-outlined text-lg">
             send
           </span>
         </button>
-        <p className="text-center text-xs text-brand-muted">
-          Ihr E-Mail-Programm wird zum Versand geöffnet.
-        </p>
+        {state.message && (
+          <p
+            aria-live="polite"
+            className={`text-center text-xs ${
+              state.status === "error" ? "text-red-700" : "text-emerald-700"
+            }`}
+            role={state.status === "error" ? "alert" : "status"}
+          >
+            {state.message}
+          </p>
+        )}
       </form>
     </div>
   );
