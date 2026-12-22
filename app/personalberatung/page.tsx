@@ -3,12 +3,11 @@ import Image from "next/image";
 import PageInteractions from "../page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Personalberatung | Schultz & Partner",
-  description:
-    "Personalberatung, Executive Search und Headhunting in Hamburg und Bremen. Schultz & Partner begleitet Unternehmen und Führungskräfte persönlich und diskret.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/personalberatung");
+}
 
 const faqs = [
   {
@@ -155,7 +154,7 @@ export default function PersonalberatungPage() {
                   className="object-cover"
                   fill
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Focused Office Discussion.png"
+                  src="/img/focused-office-discussion.png"
                 />
               </div>
             </div>
@@ -172,7 +171,7 @@ export default function PersonalberatungPage() {
                   className="object-cover"
                   fill
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Waterfront Office Meeting Dialogue.png"
+                  src="/img/waterfront-office-meeting-dialogue.png"
                 />
               </div>
               <div className="lg:col-span-6 lg:col-start-7">
@@ -286,7 +285,7 @@ export default function PersonalberatungPage() {
                   className="object-cover"
                   fill
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Warm Minimalist Consultation Around Table.png"
+                  src="/img/warm-minimalist-consultation-around-table.png"
                 />
               </div>
             </div>

@@ -1,16 +1,30 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { buildMailtoDraft } from "@/lib/contact";
+import { useActionState, useState } from "react";
+import { sendContactEmail } from "./actions";
+import {
+  defaultContactRecipient,
+  initialContactActionState,
+  type ContactActionState,
+  type ContactRecipient,
+} from "@/lib/contact";
 
 const fieldClassName =
   "w-full rounded-sm border border-brand-border bg-brand-cream px-3.5 py-2.5 text-sm text-brand-slate placeholder:text-brand-muted/70 focus:border-brand-navy focus:outline-none focus:ring-1 focus:ring-brand-navy";
 
-function openEmailDraft(event: FormEvent<HTMLFormElement>, subject: string) {
-  event.preventDefault();
-  window.location.href = buildMailtoDraft(
-    new FormData(event.currentTarget),
-    subject,
+function FormFeedback({ state }: { state: ContactActionState }) {
+  if (!state.message) return null;
+
+  return (
+    <p
+      aria-live="polite"
+      className={`text-sm ${
+        state.status === "error" ? "text-red-700" : "text-emerald-700"
+      }`}
+      role={state.status === "error" ? "alert" : "status"}
+    >
+      {state.message}
+    </p>
   );
 }
 
@@ -65,9 +79,7 @@ function PrivacyConsent({ id }: { id: string }) {
         Ich akzeptiere die{" "}
         <a
           className="font-medium text-brand-navy underline hover:text-brand-gold"
-          href="https://www.schultz-partners.de/kontakt/datenschutz/"
-          rel="noreferrer"
-          target="_blank"
+          href="/kontakt/datenschutz/"
         >
           Datenschutzerklärung
         </a>
@@ -77,13 +89,24 @@ function PrivacyConsent({ id }: { id: string }) {
   );
 }
 
-function MessageForm() {
+function MessageForm({ recipient }: { recipient: ContactRecipient }) {
+  const [state, formAction, pending] = useActionState(
+    sendContactEmail,
+    initialContactActionState,
+  );
+
   return (
     <form
+      action={formAction}
       className="space-y-6"
-      data-mailto-form
-      onSubmit={(event) => openEmailDraft(event, "Vertrauliche Kontaktanfrage")}
+      data-server-action
     >
+      <input name="recipient" type="hidden" value={recipient} />
+      <input name="formType" type="hidden" value="contact_message" />
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="inquiry-website">Website</label>
+        <input autoComplete="off" id="inquiry-website" name="website" tabIndex={-1} />
+      </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <Field
           id="inquiry-name"
@@ -154,31 +177,44 @@ function MessageForm() {
         />
       </div>
       <PrivacyConsent id="inquiry-privacy" />
+      <FormFeedback state={state} />
       <div className="flex flex-col items-center justify-between gap-4 border-t border-brand-border pt-5 sm:flex-row">
         <button
           className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-sm bg-brand-navy px-8 py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-brand-slate sm:w-auto"
+          disabled={pending}
           type="submit"
         >
-          <span>Nachricht per E-Mail vorbereiten</span>
+          <span>{pending ? "Wird gesendet ..." : "Nachricht direkt senden"}</span>
           <span aria-hidden="true" className="material-symbols-outlined text-base text-brand-goldlight">
             send
           </span>
         </button>
         <span className="text-xs text-brand-muted">
-          Ihr E-Mail-Programm wird zum Versand geöffnet.
+          Ihre Anfrage wird direkt an den ausgewählten Ansprechpartner gesendet.
         </span>
       </div>
     </form>
   );
 }
 
-function CallbackForm() {
+function CallbackForm({ recipient }: { recipient: ContactRecipient }) {
+  const [state, formAction, pending] = useActionState(
+    sendContactEmail,
+    initialContactActionState,
+  );
+
   return (
     <form
+      action={formAction}
       className="space-y-6"
-      data-mailto-form
-      onSubmit={(event) => openEmailDraft(event, "Bitte um Rückruf")}
+      data-server-action
     >
+      <input name="recipient" type="hidden" value={recipient} />
+      <input name="formType" type="hidden" value="contact_callback" />
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="callback-website">Website</label>
+        <input autoComplete="off" id="callback-website" name="website" tabIndex={-1} />
+      </div>
       <div className="rounded border border-brand-border bg-brand-cream p-4 text-xs leading-relaxed text-brand-muted">
         Hinterlassen Sie Ihre Kontaktdaten und Ihr gewünschtes Zeitfenster. Wir
         stimmen den Rückruf anschließend persönlich mit Ihnen ab.
@@ -223,25 +259,31 @@ function CallbackForm() {
         placeholder="z. B. Personalberatung oder Restrukturierung"
       />
       <PrivacyConsent id="callback-privacy" />
+      <FormFeedback state={state} />
       <div className="flex flex-col items-center justify-between gap-4 border-t border-brand-border pt-5 sm:flex-row">
         <button
           className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-sm bg-brand-navy px-8 py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-brand-slate sm:w-auto"
+          disabled={pending}
           type="submit"
         >
-          <span>Rückruf per E-Mail anfragen</span>
+          <span>{pending ? "Wird gesendet ..." : "Rückruf anfragen"}</span>
           <span aria-hidden="true" className="material-symbols-outlined text-base text-brand-goldlight">
             call
           </span>
         </button>
         <span className="text-xs text-brand-muted">
-          Ihr E-Mail-Programm wird zum Versand geöffnet.
+          Ihre Anfrage wird direkt an den ausgewählten Ansprechpartner gesendet.
         </span>
       </div>
     </form>
   );
 }
 
-export default function ContactInquiry() {
+export default function ContactInquiry({
+  recipient = defaultContactRecipient,
+}: {
+  recipient?: ContactRecipient;
+}) {
   const [activeTab, setActiveTab] = useState<"message" | "callback">("message");
 
   return (
@@ -292,7 +334,7 @@ export default function ContactInquiry() {
           role="tabpanel"
           tabIndex={0}
         >
-          <MessageForm />
+          <MessageForm recipient={recipient} />
         </div>
         <div
           aria-labelledby="contact-callback-tab"
@@ -301,7 +343,7 @@ export default function ContactInquiry() {
           role="tabpanel"
           tabIndex={0}
         >
-          <CallbackForm />
+          <CallbackForm recipient={recipient} />
         </div>
       </div>
     </div>

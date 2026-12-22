@@ -21,9 +21,14 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["Newsreader", "Playfair Display", "Georgia", "serif"],
+        serif: [
+          "var(--font-newsreader)",
+          "var(--font-playfair-display)",
+          "Georgia",
+          "serif",
+        ],
         sans: [
-          "Plus Jakarta Sans",
+          "var(--font-plus-jakarta-sans)",
           "-apple-system",
           "BlinkMacSystemFont",
           "sans-serif",

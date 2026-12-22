@@ -3,12 +3,11 @@ import Image from "next/image";
 import PageInteractions from "@/app/page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "HR-Management | Schultz & Partner",
-  description:
-    "Operatives und strategisches HR-Management, HR-Projekte und Interim Management in Hamburg, Bremen und Norddeutschland.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/personalberatung/hr-management");
+}
 
 export default function HrManagementPage() {
   return (
@@ -32,7 +31,7 @@ export default function HrManagementPage() {
                 </p>
                 <a
                   className="mt-7 inline-flex min-h-12 items-center justify-center rounded bg-[#ffdea5] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#261900] transition-colors hover:bg-white"
-                  href="#kontakt-rueckruf"
+                  href="/kontakt/#anfrageformular"
                 >
                   HR-Management anfragen
                 </a>
@@ -90,7 +89,7 @@ export default function HrManagementPage() {
                   className="object-cover"
                   fill
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Waterfront%20Office%20Meeting%20Dialogue.png"
+                  src="/img/waterfront-office-meeting-dialogue.png"
                 />
               </div>
             </div>
@@ -104,7 +103,7 @@ export default function HrManagementPage() {
                   className="object-cover"
                   fill
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Executive%20Boardroom%20Discussion.png"
+                  src="/img/executive-boardroom-discussion.png"
                 />
               </div>
               <div className="lg:col-span-7 lg:order-2">
@@ -158,7 +157,7 @@ export default function HrManagementPage() {
                   Interim Management
                 </h2>
                 <p className="mt-6 max-w-2xl text-sm leading-relaxed text-brand-muted sm:text-base">
-                  Interims Management ist essenziell, um in Übergangsphasen
+                  Interim Management ist essenziell, um in Übergangsphasen
                   sicherzustellen, dass alltägliche Arbeitsprozesse
                   kontinuierlich weitergeführt werden. Damit vermeiden Sie
                   negative Auswirkungen durch offene Schlüsselstellen. Wir
@@ -166,7 +165,7 @@ export default function HrManagementPage() {
                 </p>
                 <a
                   className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded bg-[#f2f4f6] px-6 py-3 text-xs font-bold uppercase tracking-wider text-brand-navy shadow-sm transition-colors hover:bg-brand-navy hover:text-white"
-                  href="/unternehmensberatung/strategieberatung-operative-umsetzung"
+                  href="/unternehmensberatung/strategieberatung-operative-umsetzung/interimmanagement-ausgewaehlte-projekte/"
                 >
                   Mehr zum Interim Management
                   <span aria-hidden="true" className="material-symbols-outlined text-lg">
@@ -180,7 +179,7 @@ export default function HrManagementPage() {
                   className="object-cover"
                   fill
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Warm%20Minimalist%20Consultation%20Around%20Table.png"
+                  src="/img/warm-minimalist-consultation-around-table.png"
                 />
               </div>
             </div>

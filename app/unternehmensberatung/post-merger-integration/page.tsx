@@ -4,12 +4,11 @@ import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
 import PageInteractions from "@/app/page-interactions";
 import PmiContactForm from "./PmiContactForm";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Post Merger Integration Beratung | Schultz & Partner",
-  description:
-    "Strukturierte Post Merger Integration: von der strategischen Planung über Projektmanagement und Change Management bis zur nachhaltigen Realisierung von Synergien.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/unternehmensberatung/post-merger-integration");
+}
 
 const milestones = [
   {
@@ -73,7 +72,7 @@ const changeApproach = [
 const specialties = [
   {
     tone: "dark",
-    image: "/img/Focused%20Office%20Discussion.png",
+    image: "/img/focused-office-discussion.png",
     imageAlt: "Berater diskutieren die Herauslösung eines Unternehmensteils",
     badge: "Spezialdisziplin",
     title: "Carve-Out-Beratung",
@@ -84,7 +83,7 @@ const specialties = [
   },
   {
     tone: "light",
-    image: "/img/Waterfront%20Office%20Meeting%20Dialogue2.png",
+    image: "/img/waterfront-office-meeting-dialogue-2.png",
     imageAlt: "Führungskräfte stimmen unterschiedliche Unternehmenskulturen ab",
     badge: "Präventive Analyse",
     title: "Cultural Due Diligence",
@@ -108,7 +107,7 @@ export default function PostMergerIntegrationPage() {
               fill
               priority
               sizes="100vw"
-              src="/img/Dusk%20Waterfront%20Executive%20Meeting.png"
+              src="/img/dusk-waterfront-executive-meeting.png"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b192c]/75 via-[#0b192c]/45 to-[#0b192c]/25" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071321]/45 via-transparent to-[#071321]/5" />
@@ -185,7 +184,7 @@ export default function PostMergerIntegrationPage() {
                     className="object-cover"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    src="/img/Modern%20Office%20Presentation%20Around%20the%20Table%20(1).png"
+                    src="/img/modern-office-presentation-around-the-table-1.png"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/95 via-[#0e1c2f]/20 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
@@ -281,7 +280,7 @@ export default function PostMergerIntegrationPage() {
                     className="object-cover"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    src="/img/Corporate%20Strategy%20Meeting%20and%20Action%20Plan%20(1).png"
+                    src="/img/corporate-strategy-meeting-and-action-plan-1.png"
                   />
                   <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#0e1c2f]/80 via-transparent to-transparent p-4 sm:p-6">
                     <div className="w-full rounded-lg bg-white/90 p-4 shadow backdrop-blur-sm">
@@ -401,7 +400,7 @@ export default function PostMergerIntegrationPage() {
                     className="object-cover"
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    src="/img/Waterfront%20Office%20Meeting%20Dialogue.png"
+                    src="/img/waterfront-office-meeting-dialogue.png"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0e1c2f]/90 via-[#0e1c2f]/10 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">

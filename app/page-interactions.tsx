@@ -12,7 +12,7 @@ export default function PageInteractions({
     if (!root) return;
 
     const formsToPrevent = root.querySelectorAll<HTMLFormElement>(
-      "form:not([data-mailto-form])",
+      "form:not([data-server-action])",
     );
 
     const preventFormSubmit = (event: SubmitEvent) => event.preventDefault();
@@ -25,35 +25,44 @@ export default function PageInteractions({
     );
     revealTargets.forEach((target) => target.classList.add("scroll-reveal"));
 
-    let framePending = false;
-    const revealVisibleTargets = () => {
-      revealTargets.forEach((target) => {
-        const bounds = target.getBoundingClientRect();
-        if (bounds.top < window.innerHeight * 0.9 && bounds.bottom > 0) {
-          target.classList.add("is-visible");
-        }
-      });
-      framePending = false;
-    };
-    const scheduleReveal = () => {
-      if (framePending) return;
-      framePending = true;
-      window.requestAnimationFrame(revealVisibleTargets);
-    };
-    revealVisibleTargets();
-    window.addEventListener("scroll", scheduleReveal, { passive: true });
-    window.addEventListener("resize", scheduleReveal);
+    const revealObserver =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: "0px 0px 10% 0px" },
+          )
+        : null;
+    if (revealObserver) {
+      revealTargets.forEach((target) => revealObserver.observe(target));
+    } else {
+      revealTargets.forEach((target) => target.classList.add("is-visible"));
+    }
 
     const counters = root.querySelectorAll<HTMLElement>(".counter-number");
     let countersStarted = false;
     const startCounting = () => {
       if (countersStarted) return;
       countersStarted = true;
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       counters.forEach((counter) => {
         const target = Number.parseInt(counter.dataset.target ?? "", 10);
+        if (!Number.isFinite(target)) return;
+        if (reducedMotion) {
+          counter.textContent = String(target);
+          return;
+        }
         const startTime = performance.now();
         const updateCount = (currentTime: number) => {
-          const progress = Math.min((currentTime - startTime) / 1800, 1);
+          const progress = Math.min((currentTime - startTime) / 1400, 1);
           counter.textContent = String(
             progress < 1
               ? Math.floor((1 - Math.pow(1 - progress, 3)) * target)
@@ -88,8 +97,7 @@ export default function PageInteractions({
       formsToPrevent.forEach((form) =>
         form.removeEventListener("submit", preventFormSubmit),
       );
-      window.removeEventListener("scroll", scheduleReveal);
-      window.removeEventListener("resize", scheduleReveal);
+      revealObserver?.disconnect();
       counterObserver?.disconnect();
     };
   }, []);

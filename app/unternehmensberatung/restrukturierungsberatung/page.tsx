@@ -3,12 +3,13 @@ import Image from "next/image";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
 import PageInteractions from "@/app/page-interactions";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Restrukturierungsberatung | Schultz & Partner",
-  description:
-    "Restrukturierungsberatung für Unternehmen: frühzeitige Neuausrichtung, Liquiditätssicherung, Sanierung und operative Umsetzung in Hamburg und Bremen.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata(
+    "/unternehmensberatung/restrukturierungsberatung",
+  );
+}
 
 const caseStudies = [
   {
@@ -28,7 +29,7 @@ const caseStudies = [
     ],
     result:
       "Nach drei Jahren der Stagnation wächst das Unternehmen wieder organisch im zweistelligen Bereich. Die Gewinnsituation wird gestärkt; Umsatzwachstum und Produktivitätssteigerung kompensieren die gestiegenen Personalkosten.",
-    image: "/img/Creative%20Collaboration%20at%20the%20Idea%20Board.png",
+    image: "/img/creative-collaboration-at-the-idea-board.png",
     imageAlt: "Team entwickelt gemeinsam eine Restrukturierungsstrategie",
   },
   {
@@ -48,7 +49,7 @@ const caseStudies = [
     ],
     result:
       "Das Unternehmen kehrt in die Gewinnzone zurück. Die Restrukturierung der Kosten, Standorte und Logistik stärkt die Basisertragskraft. Die flexiblere Produktion ermöglicht zudem ein erweitertes Sortiment.",
-    image: "/img/Executive%20Boardroom%20Discussion.png",
+    image: "/img/executive-boardroom-discussion.png",
     imageAlt: "Geschäftsleitung bespricht Maßnahmen für den Turnaround",
   },
 ];
@@ -193,7 +194,7 @@ export default function RestrukturierungsberatungPage() {
               fill
               priority
               sizes="100vw"
-              src="/img/Executive%20Boardroom%20Discussion.png"
+              src="/img/executive-boardroom-discussion.png"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b192c]/75 via-[#0b192c]/45 to-[#0b192c]/25" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071321]/45 via-transparent to-[#071321]/5" />
@@ -249,7 +250,9 @@ export default function RestrukturierungsberatungPage() {
                     Unternehmens-, Markt- und Situationsanalyse. Gemeinsam
                     entwickeln wir maßgeschneiderte Lösungen – von der
                     strategischen und operativen Ausrichtung über
-                    Personalmaßnahmen bis zur professionellen Umsetzung.
+                    Personalmaßnahmen bis zur professionellen Umsetzung zur
+                    Sicherung Ihres Unternehmenserfolgs. Ihr Erfolg ist unser
+                    Auftrag!
                   </p>
                 </div>
                 <a
@@ -268,7 +271,7 @@ export default function RestrukturierungsberatungPage() {
                   className="object-cover"
                   fill
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Collaborative%20Office%20Document%20Review.png"
+                  src="/img/collaborative-office-document-review.png"
                 />
                 <div className="absolute inset-x-4 bottom-4 bg-white/95 p-4 shadow-lg backdrop-blur sm:inset-x-6 sm:bottom-6 sm:p-5">
                   <Eyebrow>Krisenfestigkeit &amp; Wertschöpfung</Eyebrow>
@@ -297,7 +300,7 @@ export default function RestrukturierungsberatungPage() {
                   className="object-cover"
                   fill
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Waterfront%20Office%20Meeting%20Dialogue.png"
+                  src="/img/waterfront-office-meeting-dialogue.png"
                 />
                 <div className="absolute inset-x-4 bottom-4 bg-white/95 p-4 text-brand-slate shadow-lg sm:inset-x-6 sm:bottom-6 sm:p-5">
                   <Eyebrow>Kultur &amp; Strategie</Eyebrow>
@@ -387,6 +390,11 @@ export default function RestrukturierungsberatungPage() {
                     oder temporär als Interimmanager als Teil Ihres
                     Unternehmens.
                   </p>
+                  <p>
+                    Auch bei weiteren Fragestellungen stehen Ihnen unsere
+                    Partner und Mitarbeitenden als Interimmanager zur
+                    Verfügung.
+                  </p>
                 </div>
                 <div className="mt-7 flex flex-col gap-4 bg-[#f3f1eb] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                   <div className="flex items-center gap-4">
@@ -425,7 +433,7 @@ export default function RestrukturierungsberatungPage() {
                   className="object-cover"
                   fill
                   sizes="(max-width: 1023px) 100vw, 42vw"
-                  src="/img/Warm%20Minimalist%20Consultation%20Around%20Table.png"
+                  src="/img/warm-minimalist-consultation-around-table.png"
                 />
                 <div className="absolute inset-x-4 bottom-4 bg-white/95 p-4 shadow-lg backdrop-blur sm:inset-x-6 sm:bottom-6 sm:p-5">
                   <Eyebrow>Führung auf Zeit</Eyebrow>

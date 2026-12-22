@@ -107,7 +107,7 @@ export default function BelohnungsmatrixExplorer() {
               {level.intro}
             </p>
             <div className="mt-5 space-y-2">
-              {level.factors.slice(0, 5).map((factor) => (
+              {level.factors.map((factor) => (
                 <button
                   className="flex w-full items-center justify-between gap-3 rounded bg-[#f2f4f6] px-3 py-2.5 text-left text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-border"
                   key={factor.name}
@@ -121,16 +121,6 @@ export default function BelohnungsmatrixExplorer() {
                 </button>
               ))}
             </div>
-            <button
-              className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded border border-brand-border bg-[#f2f4f6] px-4 py-2 text-xs font-bold uppercase tracking-wider text-brand-navy transition-colors hover:bg-brand-navy hover:text-white"
-              onClick={() => setSelected({ level, factor: level.factors[0] })}
-              type="button"
-            >
-              Alle {level.factors.length} Faktoren
-              <span aria-hidden="true" className="material-symbols-outlined text-base">
-                open_in_new
-              </span>
-            </button>
           </article>
         ))}
       </div>

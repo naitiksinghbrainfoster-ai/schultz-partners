@@ -2,49 +2,76 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { homeCopy, homeImage } from "@/lib/home-copy";
 
 const workAreas = [
   {
-    title: "Corporate Strategy & Governance",
+    title: "Strategische Neuausrichtung",
     description:
-      "We help you position, prioritise, and commit to a direction, one that holds up when the pressure comes. Pragmatische Neuausrichtung ohne akademische Umwege.",
-    image: "/img/Creative Collaboration at the Idea Board.png",
-    imageAlt: "Colleagues working together at an idea board",
+      "Wir unterstützen Unternehmen dabei, Strategien und Organisation regelmäßig zu überprüfen, weiterzuentwickeln und Veränderungen operativ umzusetzen.",
+    image: "/img/creative-collaboration-at-the-idea-board.webp",
+    imageAlt: "Berater und Führungskräfte entwickeln eine Unternehmensstrategie",
+    href: "/unternehmensberatung/strategieberatung-operative-umsetzung",
   },
   {
-    title: "Corporate Finance",
+    title: "Restrukturierung",
     description:
-      "We bring clarity to capital structure, transactions, and valuation, so the numbers behind your next move add up.",
-    image: "/img/Collaborative Office Document Review.png",
-    imageAlt: "Colleagues reviewing business documents together",
+      "Wir begleiten Unternehmen bei der Analyse und Umsetzung von Restrukturierungsmaßnahmen – von Organisation und Prozessen bis zu Kosten und Veränderung.",
+    image: "/img/collaborative-office-document-review.webp",
+    imageAlt: "Team bespricht Maßnahmen für die Restrukturierung",
+    href: "/unternehmensberatung/restrukturierungsberatung/",
   },
   {
-    title: "Governance & Boards",
+    title: "Post Merger Integration",
     description:
-      "We sharpen the conversations and structures behind important decisions, making governance a source of strength.",
-    image: "/img/Executive Boardroom Discussion.png",
-    imageAlt: "Executives discussing a decision around a boardroom table",
+      "Wir unterstützen Unternehmen bei Unternehmenskauf und -verkauf sowie bei der anschließenden Integration und Umsetzung.",
+    image: "/img/executive-boardroom-discussion.webp",
+    imageAlt: "Führungskräfte besprechen eine Unternehmensentscheidung",
+    href: "/unternehmensberatung/post-merger-integration",
   },
   {
-    title: "Growth",
+    title: "Executive Search und Headhunting",
     description:
-      "We help you spot the next growth curve and commit to it before the current one flattens out.",
-    image: "/img/Modern Office Presentation Around the Table (1).png",
-    imageAlt: "A team discussing a presentation around a table",
+      "Wir unterstützen Unternehmen mit maßgeschneiderten Suchverfahren bei der Besetzung von Fach- und Führungspositionen.",
+    image: "/img/modern-office-presentation-around-the-table-1.webp",
+    imageAlt: "Führungskräfte besprechen eine Personalentscheidung",
+    href: "/personalberatung/executive-search",
   },
 ];
 
-export default function SharpestWorkSection() {
+export default function SharpestWorkSection({
+  content,
+}: {
+  content: Record<string, string>;
+}) {
+  const text = (key: string, fallback: string) => homeCopy(content, `home.disciplines.${key}`, fallback);
+  const imageText = (key: string, fallback: string) =>
+    homeCopy(content, `home.sharpest.${key}`, fallback);
+  const cards = workAreas.map((workArea, index) => {
+    const prefix = `area.${index}`;
+    const image = homeImage(
+      content,
+      `home.sharpest.${prefix}.image`,
+      workArea.image,
+    );
+    return {
+      ...workArea,
+      title: text(`${prefix}.title`, workArea.title),
+      description: text(`${prefix}.description`, workArea.description),
+      image,
+      imageAlt: imageText(`${prefix}.image_alt`, workArea.imageAlt),
+    };
+  });
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeWork = workAreas[activeIndex];
-  const nextWork = workAreas[(activeIndex + 1) % workAreas.length];
+  const activeWork = cards[activeIndex];
+  const nextWork = cards[(activeIndex + 1) % cards.length];
 
   function showPreviousWork() {
-    setActiveIndex((index) => (index - 1 + workAreas.length) % workAreas.length);
+    setActiveIndex((index) => (index - 1 + cards.length) % cards.length);
   }
 
   function showNextWork() {
-    setActiveIndex((index) => (index + 1) % workAreas.length);
+    setActiveIndex((index) => (index + 1) % cards.length);
   }
 
   return (
@@ -52,19 +79,17 @@ export default function SharpestWorkSection() {
       <div className="mx-auto max-w-[1600px]">
         <header className="mx-auto mb-12 max-w-[760px] text-center sm:mb-16">
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9a7434] sm:text-xs">
-            Ganzheitliche Begleitung
+            {text("eyebrow", "Ganzheitliche Begleitung")}
           </p>
           <h2 className="font-serif text-3xl font-normal leading-tight tracking-[-0.035em] text-[#0b1b2b] sm:text-5xl lg:text-[56px]">
-            Where we do our <em className="font-normal">sharpest work.</em>
+            {text("title", "Ganzheitliche")} <em className="font-normal">{text("title_highlight", "Betreuung")}</em>
           </h2>
           <span
             aria-hidden="true"
             className="mx-auto mt-4 block h-px w-12 bg-[#c6a253]"
           />
           <p className="mx-auto mt-5 max-w-[680px] text-sm leading-6 text-[#5b6671] sm:text-base sm:leading-7">
-            Veränderungen verlangen simultane Antworten: strategisch,
-            organisatorisch und personell. Wir verknüpfen exekutive Beratung mit
-            gezielter Headhunting-Kompetenz.
+            {text("description", "Schultz & Partner verbindet Unternehmensberatung und Personalberatung. Wir begleiten strategische Neuausrichtung, Restrukturierung und Post Merger Integration ebenso wie die Suche und Auswahl von Fach- und Führungskräften. Unsere Beratung richtet sich nach Ihrer konkreten Aufgabenstellung und umfasst bei Bedarf auch die operative Umsetzung.")}
           </p>
         </header>
 
@@ -73,9 +98,9 @@ export default function SharpestWorkSection() {
             <div className="flex min-h-[250px] flex-col justify-between gap-8 lg:col-span-5 lg:min-h-[240px]">
               <div aria-live="polite">
                 <span className="mb-5 inline-block bg-white/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#d3ae61]">
-                  Fokus Disziplin
+                  {text("focus_label", "Unsere Leistungen")}
                 </span>
-                <h3 className="max-w-[440px] font-serif text-[28px] font-normal leading-[1.14] tracking-[-0.02em] sm:text-[32px]">
+                <h3 className="max-w-[440px] break-words font-serif text-[28px] font-normal leading-[1.14] tracking-[-0.02em] sm:text-[32px]">
                   {activeWork.title}
                 </h3>
                 <p className="mt-4 max-w-[460px] text-sm leading-[1.65] text-[#e2e7ec] sm:text-[15px]">
@@ -83,18 +108,18 @@ export default function SharpestWorkSection() {
                 </p>
                 <a
                   className="mt-5 inline-flex min-h-11 items-center justify-center bg-[#c6a253] px-6 text-[10px] font-semibold uppercase tracking-[0.11em] text-[#081321] transition-colors hover:bg-[#d7b86f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d7b86f]"
-                  href="#kontakt"
+                  href={activeWork.href}
                 >
-                  Book a Consultation
+                  {text("cta_label", "Mehr zum Leistungsbereich")}
                 </a>
               </div>
 
               <div
-                aria-label="Work area carousel controls"
+                aria-label="Leistungsbereiche durchblättern"
                 className="flex items-center gap-3"
               >
                 <button
-                  aria-label="Show previous work area"
+                  aria-label="Vorherigen Leistungsbereich anzeigen"
                   className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-[#c6a253] hover:text-[#c6a253] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6a253]"
                   onClick={showPreviousWork}
                   type="button"
@@ -116,9 +141,9 @@ export default function SharpestWorkSection() {
                   </svg>
                 </button>
                 <div className="flex items-center gap-1.5">
-                  {workAreas.map((workArea, index) => (
+                  {cards.map((workArea, index) => (
                     <button
-                      aria-label={`Show ${workArea.title}`}
+                      aria-label={`${workArea.title} anzeigen`}
                       aria-pressed={index === activeIndex}
                       className={`h-[3px] transition-all ${
                         index === activeIndex
@@ -132,7 +157,7 @@ export default function SharpestWorkSection() {
                   ))}
                 </div>
                 <button
-                  aria-label="Show next work area"
+                  aria-label="Nächsten Leistungsbereich anzeigen"
                   className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-[#c6a253] hover:text-[#c6a253] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6a253]"
                   onClick={showNextWork}
                   type="button"
@@ -157,7 +182,7 @@ export default function SharpestWorkSection() {
             </div>
 
             <div
-              aria-label="Images from our work"
+              aria-label="Bilder zu unseren Leistungsbereichen"
               className="grid min-w-0 grid-cols-1 items-center gap-4 sm:grid-cols-2 lg:col-span-7"
               id="work-area-images"
             >

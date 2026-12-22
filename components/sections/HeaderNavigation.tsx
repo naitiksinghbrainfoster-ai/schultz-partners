@@ -1,6 +1,7 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import GoogleTranslateSwitch from "./GoogleTranslateSwitch";
 
 type MenuLink = {
   label: string;
@@ -27,6 +28,10 @@ const menuGroups: MenuGroup[] = [
         href: "/unternehmensberatung/strategieberatung-operative-umsetzung",
       },
       {
+        label: "Restrukturierungsberatung",
+        href: "/unternehmensberatung/restrukturierungsberatung/",
+      },
+      {
         label: "Post Merger Integration",
         href: "/unternehmensberatung/post-merger-integration",
         children: [
@@ -35,10 +40,6 @@ const menuGroups: MenuGroup[] = [
             href: "/unternehmensberatung/post-merger-integration/post-merger-integration-phasenmodell-nach-schultz-partner",
           },
         ],
-      },
-      {
-        label: "Restrukturierungsberatung",
-        href: "/unternehmensberatung/restrukturierungsberatung/",
       },
     ],
   },
@@ -69,22 +70,24 @@ const menuGroups: MenuGroup[] = [
         label: "HR-Management",
         href: "/personalberatung/hr-management",
       },
+    ],
+  },
+  {
+    id: "karriereberatung",
+    label: "Karriereberatung",
+    href: "/personalberatung/karriereberatung",
+    overviewLabel: "Karriereberatung / Coaching",
+    links: [
       {
-        label: "Karriereberatung / Coaching",
-        href: "/personalberatung/karriereberatung",
-        children: [
-          {
-            label: "Belohnungsmatrix in der Karriereberatung nach Schultz & Partner",
-            href: "/personalberatung/karriereberatung/belohnungsmatrix-in-der-karriereberatung-nach-schultz-partner",
-          },
-        ],
+        label: "Belohnungsmatrix in der Karriereberatung nach Schultz & Partner",
+        href: "/personalberatung/karriereberatung/belohnungsmatrix-in-der-karriereberatung-nach-schultz-partner",
       },
     ],
   },
   {
     id: "ueber-uns",
     label: "Über uns",
-    href: "/#ueber-uns",
+    href: "/#12-unsere-haltung",
     overviewLabel: "Über Schultz & Partner",
     links: [
       {
@@ -259,7 +262,7 @@ export default function HeaderNavigation() {
         }
         aria-expanded={openDesktopMenu === menu.id}
         aria-haspopup="true"
-        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-xs font-semibold tracking-wide transition-colors 2xl:text-sm ${
+        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-1 py-2 text-xs font-semibold tracking-wide transition-colors 2xl:text-[13px] ${
           openDesktopMenu === menu.id
             ? "text-brand-navy"
             : "text-brand-slate hover:text-brand-navy"
@@ -323,34 +326,27 @@ export default function HeaderNavigation() {
 
   return (
     <div
-      className="flex shrink-0 items-center gap-2 sm:gap-3 xl:gap-4"
+      className="flex shrink-0 items-center gap-2 sm:gap-3 xl:gap-4 2xl:gap-2"
       ref={navigationRef}
     >
       <nav
         aria-label="Hauptnavigation"
-        className="hidden items-center gap-3 xl:flex 2xl:gap-5"
+        className="hidden items-center gap-1 2xl:flex 2xl:gap-2"
       >
-        {menuGroups.slice(0, 2).map(renderDesktopMenuGroup)}
+        {menuGroups.slice(0, 3).map(renderDesktopMenuGroup)}
         <a
-          className="whitespace-nowrap px-2 py-2 text-xs font-semibold tracking-wide text-brand-slate transition-colors hover:text-brand-navy 2xl:text-sm"
+          className="whitespace-nowrap px-1 py-2 text-xs font-semibold tracking-wide text-brand-slate transition-colors hover:text-brand-navy 2xl:text-[13px]"
           href="/referenzen"
         >
           Referenzen
         </a>
-        {menuGroups.slice(2).map(renderDesktopMenuGroup)}
+        {menuGroups.slice(3).map(renderDesktopMenuGroup)}
       </nav>
 
-      <div className="hidden items-center rounded-lg border border-brand-border bg-brand-offwhite p-1 text-xs font-semibold sm:flex">
-        <span className="rounded bg-white px-2.5 py-1 text-brand-navy shadow-sm">
-          DE
-        </span>
-        <span className="cursor-pointer px-2.5 py-1 text-brand-muted hover:text-brand-navy">
-          EN
-        </span>
-      </div>
+      <GoogleTranslateSwitch />
       <a
-        className="relative hidden items-center justify-center gap-2 rounded-xl bg-brand-navy px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:bg-brand-slate hover:shadow-lg group sm:inline-flex sm:px-5 sm:py-2.5 sm:text-xs xl:px-7 xl:py-3 xl:text-sm"
-        href="/kontakt"
+        className="relative hidden items-center justify-center gap-2 rounded-xl bg-brand-navy px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:bg-brand-slate hover:shadow-lg group sm:inline-flex sm:px-5 sm:py-2.5 sm:text-xs xl:px-4 xl:py-3 xl:text-sm"
+        href="/kontakt/#anfrageformular"
       >
         <span>Kontakt</span>
         <span
@@ -364,7 +360,7 @@ export default function HeaderNavigation() {
         aria-controls="mobileDrawer"
         aria-expanded={mobileMenuOpen}
         aria-label={mobileMenuOpen ? "Menü schließen" : "Menü öffnen"}
-        className="rounded-xl border border-brand-border bg-brand-offwhite p-2 text-brand-navy transition-colors hover:bg-white xl:hidden"
+        className="rounded-xl border border-brand-border bg-brand-offwhite p-2 text-brand-navy transition-colors hover:bg-white 2xl:hidden"
         onClick={() => {
           setMobileMenuOpen((isOpen) => !isOpen);
           setOpenMobileMenu(null);
@@ -377,7 +373,7 @@ export default function HeaderNavigation() {
       </button>
 
       <div
-        className={`absolute left-0 right-0 top-full z-[60] mx-auto mt-2 max-w-[84rem] px-2 sm:px-4 md:px-6 xl:hidden ${
+        className={`absolute left-0 right-0 top-full z-[60] mx-auto mt-2 max-w-[84rem] px-2 sm:px-4 md:px-6 2xl:hidden ${
           mobileMenuOpen ? "block" : "hidden"
         }`}
         id="mobileDrawer"
@@ -386,7 +382,7 @@ export default function HeaderNavigation() {
           aria-label="Mobiles Hauptmenü"
           className="max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-brand-border bg-white p-3 shadow-2xl backdrop-blur-2xl sm:p-5"
         >
-          {menuGroups.slice(0, 2).map(renderMobileMenuGroup)}
+          {menuGroups.slice(0, 3).map(renderMobileMenuGroup)}
           <a
             className="block border-b border-brand-border/70 py-3 text-sm font-bold text-brand-navy"
             href="/referenzen"
@@ -394,10 +390,10 @@ export default function HeaderNavigation() {
           >
             Referenzen
           </a>
-          {menuGroups.slice(2).map(renderMobileMenuGroup)}
+          {menuGroups.slice(3).map(renderMobileMenuGroup)}
           <a
             className="block border-b border-brand-border/70 py-3 text-sm font-bold text-brand-navy"
-            href="/kontakt"
+            href="/kontakt/#anfrageformular"
             onClick={closeMenus}
           >
             Kontakt

@@ -5,22 +5,28 @@ import Header from "@/components/sections/Header";
 import PageInteractions from "@/app/page-interactions";
 import StrategicCallbackForm from "./StrategicCallbackForm";
 import StrategicCaseStudies from "./StrategicCaseStudies";
+import { contactFormHref } from "@/lib/contact";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Strategieberatung & operative Umsetzung | Schultz & Partner",
-  description:
-    "Strategische Neuausrichtung und operative Umsetzungsbegleitung für nachhaltigen Geschäftserfolg. Partnergeführt, verbindlich und diskret.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata(
+    "/unternehmensberatung/strategieberatung-operative-umsetzung",
+  );
+}
 
 const pillars = [
   {
     number: "01",
     icon: "explore",
-    image: "/img/Strategische%20Neuausrichtung%20im%20Konferenzraum%20(1).png",
+    image: "/img/strategische-neuausrichtung-im-konferenzraum-1.png",
     imageAlt: "Strategische Planung im Konferenzraum",
     title: "Strategische Neuausrichtung & Weiterentwicklung",
-    description:
-      "Wollen Sie und Ihr Unternehmen den nächsten Schritt gehen – dann sprechen Sie mit uns. Aufgrund unserer langjährigen Erfahrung in der industriellen und kaufmännischen Praxis im Konzernverbund und Einzelunternehmen sind wir Ihr kompetenter Ansprechpartner für strategische Zukunftsfragen.",
+    introduction: [
+      "Wollen Sie und Ihr Unternehmen den nächsten Schritt gehen – dann sprechen Sie mit uns. Aufgrund unserer langjährigen Erfahrung in der industriellen und kaufmännischen Praxis in Konzernverbünden und Einzelunternehmen sind wir Ihr Ansprechpartner, um Sie bei der Entwicklung Ihres Unternehmens weiterzubringen.",
+      "Anhand strategischer Analysemethoden, gesunden Menschenverstands und eines Gespürs für pragmatische, realistische und umsetzbare Strategien können wir einen entscheidenden Beitrag zu Ihrem zukünftigen Erfolg leisten. Sei es im Bereich der Unternehmensstrukturierung, der Segmentauswahl, des Personalmanagements, der allgemeinen Strategieberatung oder der Wahl der Wachstumsstrategie – wir können Ihnen weiterhelfen.",
+      "Wir unterstützen Sie bei der Evaluierung und Strukturierung Ihrer Organisation, bei der Entwicklung neuer Geschäftsfelder und Geschäftsmodelle für Ihr Unternehmen oder für Teilbereiche (Business Model Generation) sowie beim Management von Umsatzsteigerungsprogrammen.",
+      "Wir nutzen moderne Analyseansätze der Strategieberatung und kombinieren diese mit 15-jähriger Industrie- und Top-Management-Erfahrung, um den nachhaltigen Erfolg Ihres Unternehmens zu gewährleisten.",
+    ],
     focusAreas: [
       "Strategische Analysemethoden & praxiserprobte Konzepte",
       "Segmentauswahl, Personalmanagement & allgemeine Strategieberatung",
@@ -34,11 +40,15 @@ const pillars = [
     number: "02",
     icon: "precision_manufacturing",
     image:
-      "/img/Corporate%20Strategy%20Meeting%20and%20Action%20Plan%20(1).png",
+      "/img/corporate-strategy-meeting-and-action-plan-1.png",
     imageAlt: "Berater begleiten die operative Umsetzung im Unternehmen",
     title: "Operative Beratung & Umsetzungsbegleitung",
-    description:
-      "Wir sind die Experten für die Beratung in operativen Managementfragen bzw. in der operativen Umsetzung von strategischen Entscheidungen. Die Entwicklung von neuen Strategien endet nicht mit der Entscheidung darüber – wir begleiten Sie aktiv im Tagesgeschäft.",
+    introduction: [
+      "Wir sind Experten für die Beratung in operativen Managementfragen und für die Umsetzung strategischer Entscheidungen. Die Entwicklung neuer Strategien, Organisationsstrukturen, Prozesse oder Geschäftsmodelle endet nicht mit der Entscheidung darüber – die professionelle operative Umsetzung im Unternehmen liefert den tatsächlichen Mehrwert.",
+      "Ob Prozessberatung und -analyse in administrativen, vertrieblichen und logistischen Abteilungen, Projektmanagement bei Veränderungsprogrammen oder die zeitweise Übernahme operativer Funktionen als Interim-Manager – wir haben die langjährige Erfahrung, um Ihrem Unternehmen weiterzuhelfen.",
+      "Wir beraten und unterstützen Sie in allen Fragen des Wandels. Wir entwickeln individuelle Change-Management-Programme mit Bezug zum Umfeld Ihres Unternehmens und setzen Projekte aus der Strategieberatung operativ um. In Organisationsentwicklung, Kommunikation, Mitarbeiterentwicklung und Coaching sind wir Ihr Ansprechpartner für ganzheitliche Lösungen.",
+      "Die Partner und Berater der Schultz & Partner Unternehmensberatung arbeiten bei Ihnen vor Ort, als Teil Ihres Managementteams, als Unterstützer und Dienstleister für Sie und Ihre Mitarbeiter.",
+    ],
     focusAreas: [
       "Prozessberatung & -analyse in administrativen und vertrieblichen Einheiten",
       "Umsetzungsbegleitung, Change-Management und transparente Projektsteuerung",
@@ -63,7 +73,7 @@ export default function StrategicAdvisoryPage() {
               fill
               priority
               sizes="100vw"
-              src="/img/Corporate%20Strategy%20Meeting%20and%20Action%20Plan%20(1).png"
+              src="/img/corporate-strategy-meeting-and-action-plan-1.png"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b192c]/75 via-[#0b192c]/45 to-[#0b192c]/25" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071321]/45 via-transparent to-[#071321]/5" />
@@ -80,10 +90,18 @@ export default function StrategicAdvisoryPage() {
                   <br className="hidden sm:block" /> &amp; operative Umsetzung
                 </h1>
                 <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg sm:leading-8">
-                  Wir denken vor und erarbeiten belastbare Lösungen für Ihren
-                  nachhaltigen Geschäftserfolg. Verbindlich, partnergeführt und
-                  direkt am operativen Herz Ihres Unternehmens.
+                  Wir denken vor und erarbeiten Lösungen für Ihren
+                  Geschäftserfolg.
                 </p>
+                <a
+                  className="mt-7 inline-flex items-center gap-2 rounded bg-[#ffdea5] px-5 py-3 text-sm font-semibold text-[#0e1c2f] transition-colors hover:bg-white"
+                  href="#kontakt-rueckruf"
+                >
+                  Strategieberatung anfragen
+                  <span aria-hidden="true" className="material-symbols-outlined text-lg">
+                    arrow_forward
+                  </span>
+                </a>
               </div>
             </div>
           </section>
@@ -105,7 +123,7 @@ export default function StrategicAdvisoryPage() {
               </div>
 
               <div className="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-7">
-                {pillars.map((pillar, index) => (
+                {pillars.map((pillar) => (
                   <article
                     className="group flex min-w-0 flex-col rounded-xl bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-xl sm:p-7"
                     key={pillar.number}
@@ -135,9 +153,11 @@ export default function StrategicAdvisoryPage() {
                     <h3 className="font-serif text-xl font-semibold tracking-tight text-[#191c1e] sm:text-2xl">
                       {pillar.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#44474c]">
-                      {pillar.description}
-                    </p>
+                    <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#44474c]">
+                      {pillar.introduction.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
                     <div className="mt-5 rounded-lg bg-[#f2f4f6] p-4 sm:p-5">
                       <span className="mb-3 block text-[10px] font-bold uppercase tracking-wider text-[#191c1e]">
                         Leistungsschwerpunkte
@@ -157,11 +177,7 @@ export default function StrategicAdvisoryPage() {
                       </ul>
                     </div>
                     <a
-                      className={`mt-auto flex items-center justify-between gap-3 rounded px-4 py-3 text-sm font-semibold transition-colors ${
-                        index === 1
-                          ? "mt-5 bg-[#775a19] text-white hover:bg-[#5d4201]"
-                          : "mt-5 bg-[#e6e8ea] text-[#191c1e] hover:bg-[#0e1c2f] hover:text-white"
-                      }`}
+                      className="mt-auto flex items-center justify-between gap-3 rounded bg-[#775a19] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5d4201]"
                       href="#kontakt-rueckruf"
                     >
                       <span>{pillar.action}</span>
@@ -219,7 +235,7 @@ export default function StrategicAdvisoryPage() {
                   </a>
                   <a
                     className="flex items-center gap-3 text-sm font-medium text-[#191c1e] transition-colors hover:text-[#775a19]"
-                    href="mailto:hamburg@schultz-partners.de"
+                    href={contactFormHref("hamburg@schultz-partners.de")}
                   >
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2f4f6] text-[#775a19]">
                       <span aria-hidden="true" className="material-symbols-outlined">

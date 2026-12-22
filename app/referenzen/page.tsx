@@ -3,17 +3,23 @@ import PageInteractions from "../page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
 import ReferencePortfolio, { type ReferenceGroup } from "./ReferencePortfolio";
+import { withHreflang } from "@/lib/hreflang";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
+const fallbackMetadata: Metadata = withHreflang("/referenzen", {
   title: "Referenzen | Schultz & Partner",
   description:
     "Ein Auszug der Klienten und Referenzen von Schultz & Partner aus verschiedenen Branchen und Bereichen.",
-};
+});
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/referenzen", fallbackMetadata);
+}
 
 const referenceGroups: ReferenceGroup[] = [
   {
     id: "konsum",
-    title: "Konsumgüter / Luxusgüter",
+    title: "Konsumgüter / Luxusgüter / Groß- und Einzelhandel",
     icon: "diamond",
     description:
       "Executive Search für Divisionsleitung, E-Commerce-Transformation und strategische Supply-Chain-Restrukturierung globaler Konsumgütermarken.",
@@ -27,31 +33,8 @@ const referenceGroups: ReferenceGroup[] = [
       { name: "Montblanc", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/5/csm_montblanc_26bf33e139.png" },
       { name: "Citizen", src: "https://www.schultz-partners.de/fileadmin/_processed_/2/5/csm_citizen_9c1ffac4da.png" },
       { name: "EDEKA", src: "https://www.schultz-partners.de/fileadmin/_processed_/a/1/csm_edeka-logo_fea91adf0f.jpg" },
+      { name: "JYSK", src: "https://jysk.de/themes/custom/jysk_bootstrap/icons/static/jysk-logo.svg" },
       { name: "Forellen Abel", src: "https://www.schultz-partners.de/fileadmin/_processed_/d/5/csm_forellen_abel_2876603cb7.jpg" },
-    ],
-  },
-  {
-    id: "sozial",
-    title: "Soziale Dienstleistungen, Kommunales & Verbände",
-    icon: "account_balance",
-    description:
-      "Nachhaltige Führungskräfteauswahl, Compliance-Beratung und Organisationsentwicklung im Non-Profit-, Klinik- und Kommunalbereich.",
-    clients: [
-      { name: "Diakonie", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/9/csm_diakonie-logo_51fab8dd73.jpg" },
-      { name: "Deutsches Rotes Kreuz", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/8/csm_drk2_d9b9258dcd.png" },
-      { name: "Studentenwerk Rostock", src: "https://www.schultz-partners.de/fileadmin/_processed_/a/a/csm_Studentenwerk_Rostock_db58895cd0.jpg" },
-      { name: "Stadt Neukloster", src: "https://www.schultz-partners.de/fileadmin/_processed_/5/e/csm_Stadt_Neukloster_c679292d67.jpg" },
-      { name: "Zweckverband Wismar", src: "https://www.schultz-partners.de/fileadmin/_processed_/1/1/csm_Zweckverband_Wismar_10cb5236a0.jpg" },
-      { name: "Universität Göttingen", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/e/csm_uni_goettingen_a0554a7af7.jpg" },
-      { name: "HNE Eberswalde", src: "https://www.schultz-partners.de/fileadmin/_processed_/b/a/csm_hne_eberswalde_281ab7a2d3.jpg" },
-      { name: "Verband Deutscher Reeder", src: "https://www.schultz-partners.de/fileadmin/_processed_/8/0/csm_verband_deutscher_reeder_ffcf1b90de.jpg" },
-      { name: "BVL", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/0/csm_bvl_261627b8d4.png" },
-      { name: "Zahnärzte EFK", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/d/csm_zahnaerzte-efk_322ef67079.png" },
-      { name: "UKSH", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/f/csm_uksh_5d4aa57f73.png" },
-      { name: "Studierendenwerk", src: "https://www.schultz-partners.de/fileadmin/_processed_/a/4/csm_studierendenwerk_6ec19eb6f0.png" },
-      { name: "Hamburger Friedhöfe", src: "https://www.schultz-partners.de/fileadmin/_processed_/b/1/csm_logo-hamburger-friedhoefe_3be5862228.jpg" },
-      { name: "ADAC", src: "https://www.schultz-partners.de/fileadmin/_processed_/e/d/csm_adac_3151171c30.png" },
-      { name: "Cuxhaven", src: "https://www.schultz-partners.de/fileadmin/_processed_/7/4/csm_cuxhaven-logo_4849f8cf3c.png" },
     ],
   },
   {
@@ -120,6 +103,30 @@ const referenceGroups: ReferenceGroup[] = [
     ],
   },
   {
+    id: "sozial",
+    title: "Soziale Dienstleistungen, Kommunales & Verbände",
+    icon: "account_balance",
+    description:
+      "Nachhaltige Führungskräfteauswahl, Compliance-Beratung und Organisationsentwicklung im Non-Profit-, Klinik- und Kommunalbereich.",
+    clients: [
+      { name: "Diakonie", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/9/csm_diakonie-logo_51fab8dd73.jpg" },
+      { name: "Deutsches Rotes Kreuz", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/8/csm_drk2_d9b9258dcd.png" },
+      { name: "Studentenwerk Rostock", src: "https://www.schultz-partners.de/fileadmin/_processed_/a/a/csm_Studentenwerk_Rostock_db58895cd0.jpg" },
+      { name: "Stadt Neukloster", src: "https://www.schultz-partners.de/fileadmin/_processed_/5/e/csm_Stadt_Neukloster_c679292d67.jpg" },
+      { name: "Zweckverband Wismar", src: "https://www.schultz-partners.de/fileadmin/_processed_/1/1/csm_Zweckverband_Wismar_10cb5236a0.jpg" },
+      { name: "Universität Göttingen", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/e/csm_uni_goettingen_a0554a7af7.jpg" },
+      { name: "HNE Eberswalde", src: "https://www.schultz-partners.de/fileadmin/_processed_/b/a/csm_hne_eberswalde_281ab7a2d3.jpg" },
+      { name: "Verband Deutscher Reeder", src: "https://www.schultz-partners.de/fileadmin/_processed_/8/0/csm_verband_deutscher_reeder_ffcf1b90de.jpg" },
+      { name: "BVL", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/0/csm_bvl_261627b8d4.png" },
+      { name: "Zahnärzte EFK", src: "https://www.schultz-partners.de/fileadmin/_processed_/9/d/csm_zahnaerzte-efk_322ef67079.png" },
+      { name: "UKSH", src: "https://www.schultz-partners.de/fileadmin/_processed_/0/f/csm_uksh_5d4aa57f73.png" },
+      { name: "Studierendenwerk", src: "https://www.schultz-partners.de/fileadmin/_processed_/a/4/csm_studierendenwerk_6ec19eb6f0.png" },
+      { name: "Hamburger Friedhöfe", src: "https://www.schultz-partners.de/fileadmin/_processed_/b/1/csm_logo-hamburger-friedhoefe_3be5862228.jpg" },
+      { name: "ADAC", src: "https://www.schultz-partners.de/fileadmin/_processed_/e/d/csm_adac_3151171c30.png" },
+      { name: "Cuxhaven", src: "https://www.schultz-partners.de/fileadmin/_processed_/7/4/csm_cuxhaven-logo_4849f8cf3c.png" },
+    ],
+  },
+  {
     id: "weitere",
     title: "Weitere Referenzen",
     icon: "stars",
@@ -140,7 +147,7 @@ const referenceGroups: ReferenceGroup[] = [
 
 const caseStudies = [
   {
-    category: "Restrukturierung IDW S6",
+    category: "Restrukturierung",
     title:
       "Sanierung & strategische Neuausrichtung eines mittelständischen Zulieferers",
     description:
@@ -317,64 +324,6 @@ export default function ReferenzenPage() {
                   </div>
                 </article>
               ))}
-            </div>
-          </section>
-
-          <section className="mx-auto w-full max-w-7xl px-6 py-6 lg:px-12">
-            <div className="relative overflow-hidden rounded-2xl bg-[#0e1c2f] p-8 text-white shadow-2xl lg:p-12">
-              <div className="pointer-events-none absolute -bottom-10 -right-10 h-72 w-72 rounded-full bg-[#775a19]/15 blur-2xl" />
-              <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-                <div className="lg:col-span-8">
-                  <div className="mb-3 flex items-center gap-2">
-                    <span aria-hidden="true" className="material-symbols-outlined text-2xl text-[#ffdea5]">
-                      lock
-                    </span>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ffdea5]">
-                      Souveräner Mandantenschutz
-                    </span>
-                  </div>
-                  <h2 className="mb-4 font-serif text-2xl font-semibold leading-snug sm:text-3xl">
-                    Vertraulichkeit als oberstes Gebot hanseatischer Beratung
-                  </h2>
-                  <blockquote className="mb-4 max-w-2xl font-serif text-lg italic leading-relaxed text-[#eff1f3]/90">
-                    „Viele unserer anspruchsvollsten Mandate unterliegen
-                    strengsten Geheimhaltungsvereinbarungen. Diskretion schützt
-                    den Marktwert und den operativen Handlungsspielraum unserer
-                    Mandanten.“
-                  </blockquote>
-                  <span className="text-sm font-semibold tracking-wide text-[#ffdea5]">
-                    — Geschäftsführung Schultz &amp; Partner
-                  </span>
-                </div>
-                <div className="flex flex-col gap-4 lg:col-span-4">
-                  <div className="flex items-center gap-4 rounded-xl bg-white/10 p-5 backdrop-blur-md">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/15">
-                      <span aria-hidden="true" className="material-symbols-outlined text-[28px] text-[#ffdea5]">
-                        verified
-                      </span>
-                    </span>
-                    <span>
-                      <strong className="block text-sm">BVMW Mitglied</strong>
-                      <span className="text-xs text-[#eff1f3]/75">
-                        Bundesverband mittelständische Wirtschaft
-                      </span>
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-4 rounded-xl bg-white/10 p-5 backdrop-blur-md">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/15">
-                      <span aria-hidden="true" className="material-symbols-outlined text-[28px] text-[#ffdea5]">
-                        workspace_premium
-                      </span>
-                    </span>
-                    <span>
-                      <strong className="block text-sm">Persönlicher Partnerdialog</strong>
-                      <span className="text-xs text-[#eff1f3]/75">
-                        Verbindliche Begleitung auf Geschäftsführungsebene
-                      </span>
-                    </span>
-                  </div>
-                </div>
-              </div>
             </div>
           </section>
 

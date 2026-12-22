@@ -4,12 +4,13 @@ import PageInteractions from "@/app/page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
 import BelohnungsmatrixExplorer from "./BelohnungsmatrixExplorer";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Belohnungsmatrix in der Karriereberatung | Schultz & Partner",
-  description:
-    "Die Belohnungsmatrix macht individuelle Motivationsfaktoren für Karriere und Personalentwicklung sichtbar.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata(
+    "/personalberatung/karriereberatung/belohnungsmatrix-in-der-karriereberatung-nach-schultz-partner",
+  );
+}
 
 export default function BelohnungsmatrixPage() {
   return (
@@ -46,7 +47,7 @@ export default function BelohnungsmatrixPage() {
                 <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
                   <a
                     className="inline-flex min-h-12 items-center justify-center rounded bg-brand-navy px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-slate"
-                    href="#kontakt"
+                    href="/kontakt/#anfrageformular"
                   >
                     Erstgespräch zur Karriereberatung
                   </a>
@@ -61,15 +62,15 @@ export default function BelohnungsmatrixPage() {
               <div className="relative lg:col-span-5">
                 <div className="relative h-[380px] overflow-hidden rounded shadow-xl lg:h-[440px]">
                   <Image
-                    alt="Beratung mit haptischer Belohnungsmatrix"
+                    alt="Beratung zur persönlichen Karriere- und Motivationsplanung"
                     className="object-cover"
                     fill
                     priority
                     sizes="(max-width: 1023px) 100vw, 42vw"
-                    src="/img/Warm%20Minimalist%20Consultation%20Around%20Table.png"
+                    src="/img/warm-minimalist-consultation-around-table.png"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-brand-navy/90 p-4 text-sm leading-snug text-slate-100 backdrop-blur-sm">
-                    Haptische Strukturierung persönlicher Karriere- und Motivationsachsen im diskreten Beratungsdialog.
+                    Strukturierung persönlicher Karriere- und Motivationsachsen im diskreten Beratungsdialog.
                   </div>
                 </div>
               </div>

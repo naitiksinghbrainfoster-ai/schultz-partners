@@ -3,31 +3,39 @@ import Image from "next/image";
 import PageInteractions from "@/app/page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
+import HeadhunterSectors from "./HeadhunterSectors";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Headhunter & Executive Search | Schultz & Partner",
-  description:
-    "Diskrete Headhunting- und Executive-Search-Prozesse für Führungskräfte und Spezialisten in Norddeutschland.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/personalberatung/headhunter");
+}
 
 const whyColumns = [
   {
     icon: "record_voice_over",
     title: "Diskrete Direktansprache von Top-Kandidaten",
-    text:
-      "Wir sprechen gezielt Fach- und Führungskräfte an, die nicht aktiv auf dem Stellenmarkt sichtbar sind. Weder Wettbewerber noch die Öffentlichkeit erfahren von Ihren Personalplänen.",
+    paragraphs: [
+      "Als Headhunter sprechen wir gezielt Fach- und Führungskräfte an, die nicht aktiv auf dem Stellenmarkt sichtbar sind.",
+      "Unsere Netzwerke in unterschiedlichen Branchen ermöglichen es uns, auch für hochspezialisierte oder schwer zu besetzende Positionen die richtigen Talente zu identifizieren.",
+      "Diskretion ist dabei oberstes Gebot. Weder Ihre Wettbewerber noch die Öffentlichkeit erfahren von Ihren Personalplänen. Die Ansprache erfolgt vertraulich und professionell – im Interesse aller Beteiligten.",
+    ],
   },
   {
     icon: "psychology_alt",
     title: "Ganzheitliche Bewertung der Kandidaten",
-    text:
-      "Wir bewerten fachliche Kompetenz, Führungsqualitäten, kulturelle Passung, Motivationsstruktur und Persönlichkeitsprofil durch strukturierte Interviews und Referenzprüfungen.",
+    paragraphs: [
+      "Ein überzeugender Lebenslauf ist nur der Anfang. Wir bewerten Kandidaten ganzheitlich: fachliche Kompetenz, Führungsqualitäten, kulturelle Passung, Motivationsstruktur und Persönlichkeitsprofil.",
+      "Durch strukturierte Interviews, Assessment-Verfahren und Referenzprüfungen stellen wir sicher, dass Sie Kandidaten kennenlernen, die nicht nur auf dem Papier passen, sondern auch langfristig erfolgreich in Ihrem Unternehmen agieren.",
+      "Soft Skills wie Kommunikationsfähigkeit, strategisches Denken und Change-Management-Kompetenz sind dabei ebenso wichtig wie fachliche Expertise. Nur die Kombination aus beidem führt zu nachhaltigen Besetzungen.",
+    ],
   },
   {
     icon: "domain",
     title: "Marktkenntnis und regionale Expertise",
-    text:
-      "Seit über 15 Jahren sind wir in Hamburg, Bremen und ganz Norddeutschland verankert. Wir kennen regionale Arbeitsmärkte, Branchenstrukturen und Unternehmenskulturen.",
+    paragraphs: [
+      "Schultz & Partner verfügt über tiefgreifende Marktkenntnis in Norddeutschland. Besonders in den Wirtschaftsregionen Hamburg und Bremen sind wir seit über 15 Jahren fest verankert.",
+      "Wir kennen die regionalen Arbeitsmärkte, Branchenstrukturen und Unternehmenskulturen. Diese lokale Expertise ermöglicht es uns, Kandidaten zu identifizieren, die nicht nur fachlich passen, sondern auch regional verwurzelt oder bereit zur Relocation sind.",
+    ],
   },
 ];
 
@@ -39,7 +47,7 @@ const processSteps = [
       "Gemeinsam definieren wir fachliche Qualifikationen, Führungserfahrung, Branchenkenntnisse, Persönlichkeitsprofil und kulturelle Passung.",
     icon: "verified",
     label: "Präzise Kalibrierung des Suchmandats",
-    image: "/img/Collaborative%20Office%20Document%20Review.png",
+    image: "/img/collaborative-office-document-review.png",
     imageAlt: "Berater stimmt das Suchprofil mit der Geschäftsführung ab",
   },
   {
@@ -49,7 +57,7 @@ const processSteps = [
       "Wir nutzen exklusive Netzwerke, Branchenkontakte und Datenbanken für systematisches Talent Mapping. Passive Kandidaten sprechen wir gezielt und vertraulich an.",
     icon: "hub",
     label: "Diskrete Direktansprache via Exklusiv-Netzwerk",
-    image: "/img/Executive%20Boardroom%20Discussion.png",
+    image: "/img/executive-boardroom-discussion.png",
     imageAlt: "Headhunter analysieren verfügbare Führungstalente",
   },
   {
@@ -59,7 +67,7 @@ const processSteps = [
       "Wir führen Erstgespräche, prüfen Referenzen und bewerten die Passung. Typischerweise erhalten Sie drei bis fünf finale Profile mit Stärken-Schwächen-Analyse.",
     icon: "rate_review",
     label: "Dossiers mit Stärken-Schwächen-Profilen",
-    image: "/img/Corporate%20Strategy%20Meeting%20and%20Action%20Plan%20(1).png",
+    image: "/img/corporate-strategy-meeting-and-action-plan-1.png",
     imageAlt: "Gespräch über Kandidatenprofile und Besetzungsoptionen",
   },
   {
@@ -69,16 +77,17 @@ const processSteps = [
       "Wir organisieren Interviews, begleiten Verhandlungen und Vertragsgestaltung und unterstützen das Onboarding. Auch nach der Vertragsunterzeichnung bleiben wir Ihr Ansprechpartner.",
     icon: "handshake",
     label: "Onboarding-Begleitung und Besetzungsgarantie",
-    image: "/img/Warm%20Minimalist%20Consultation%20Around%20Table.png",
+    image: "/img/warm-minimalist-consultation-around-table.png",
     imageAlt: "Vertrauliche Begleitung bis zum Vertragsabschluss",
   },
 ];
 
 const positions = [
-  ["C-Level-Positionen", "Geschäftsführer, CEO, CFO, CTO und CHRO – Positionen mit strategischer Verantwortung und hohem Impact."],
-  ["Führungskräfte der zweiten Ebene", "Abteilungsleiter, Bereichsleiter und Prokuristen – Schlüsselpositionen im mittleren Management."],
-  ["Hochspezialisierte Fachkräfte", "IT-Architekten, Compliance-Experten und M&A-Spezialisten – Talente mit seltenen Qualifikationen."],
+  ["Führungspositionen", "Geschäftsführer, CEO, CFO, CTO und CHRO sowie Bereichsleiter, Abteilungsleiter und Prokuristen – vom C-Level bis zum mittleren Management."],
+  ["IT-Positionen / Führungspositionen und Fachkräfte", "CIOs, CTOs, IT-Leiter, IT-Architekten und Spezialisten in Softwareentwicklung, Daten und IT-Sicherheit."],
+  ["Fachkräfte und Spezialisten", "Kaufmännische und technische Fachkräfte – etwa in Buchhaltung, Steuern, Finanzen, Marketing, Vertrieb, Legal und IT – sowie Compliance-Experten und M&A-Spezialisten."],
   ["Vertriebsleiter und Key Account Manager", "Positionen mit direkter Umsatzverantwortung und anspruchsvollen Kundenbeziehungen."],
+  ["Marketing", "Marketingleiter, Head of Marketing, CMO und Head of Digital Marketing."],
   ["Technische Direktoren und Werksleiter", "Führungsrollen in Produktion, Entwicklung und Engineering."],
 ];
 
@@ -145,7 +154,7 @@ export default function HeadhunterPage() {
               fill
               priority
               sizes="100vw"
-              src="/img/Dusk%20Waterfront%20Executive%20Meeting.png"
+              src="/img/dusk-waterfront-executive-meeting.png"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b192c]/75 via-[#0b192c]/45 to-[#0b192c]/25" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071321]/45 via-transparent to-[#071321]/5" />
@@ -206,7 +215,11 @@ export default function HeadhunterPage() {
                       <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
                     </span>
                     <h3 className="font-serif text-xl font-semibold text-brand-navy">{item.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-brand-muted">{item.text}</p>
+                    <div className="mt-3 space-y-3 text-sm leading-relaxed text-brand-muted">
+                      {item.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
                   </article>
                 ))}
               </div>
@@ -288,11 +301,12 @@ export default function HeadhunterPage() {
               <p className="mt-5 text-sm leading-relaxed text-brand-muted">
                 Gemeinsam ist diesen Positionen: Sie sind geschäftskritisch,
                 schwer zu besetzen und erfordern Kandidaten, die mehr mitbringen
-                als einen guten Lebenslauf. Unser Branchenfokus umfasst Industrie,
-                Logistik, Handel, Dienstleistungen, IT und Beratung.
+                als einen guten Lebenslauf.
               </p>
             </div>
           </section>
+
+          <HeadhunterSectors />
 
           <section className="bg-[#0e1c2f] px-4 py-16 text-center text-white sm:px-6 lg:px-8" id="kontakt-form">
             <div className="mx-auto max-w-4xl">

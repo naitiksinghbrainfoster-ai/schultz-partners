@@ -3,12 +3,11 @@ import PageInteractions from "../page-interactions";
 import Footer from "@/components/sections/Footer";
 import Header from "@/components/sections/Header";
 import Image from "next/image";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title: "Unternehmensberatung | Schultz & Partner",
-  description:
-    "Maßgeschneiderte Unternehmensberatung in Strategie, Neuausrichtung, Restrukturierung sowie Unternehmenskauf und -verkauf. Schultz & Partner in Hamburg und Bremen.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata("/unternehmensberatung");
+}
 
 const services = [
   {
@@ -19,7 +18,7 @@ const services = [
     paragraphs: [
       "Ein dauerhaft erfolgreiches Unternehmen zeichnet sich dadurch aus, dass es seine Strategien und seine Organisation regelmäßig hinterfragt und gegebenenfalls überarbeitet und anpasst. Sei es die umfassende strategische Neuausrichtung, die Anpassung von Teilstrategien oder die Aufnahme neuer Strategien und Partner in das Portfolio – unsere industrieerfahrenen Berater bringen die Erfahrung und Kompetenz mit, um Sie bei der Analyse und der erfolgreichen Weiterentwicklung Ihres Unternehmens zu unterstützen.",
     ],
-    image: "/img/Strategische Neuausrichtung im Konferenzraum (1).png",
+    image: "/img/strategische-neuausrichtung-im-konferenzraum-1.png",
     imageAlt: "Führungskräfte entwickeln eine strategische Neuausrichtung",
     points: [
       "Strategische Unternehmensentwicklung",
@@ -44,7 +43,7 @@ const services = [
     paragraphs: [
       "Wir haben unsere Wurzeln in der betrieblichen Praxis. Unsere Erfahrung basiert auf langjähriger strategischer und operativer Führungsarbeit in produzierenden und dienstleistenden Unternehmen verschiedener Branchen sowie auf langjähriger Erfahrung in der Unternehmensberatung. Restrukturierung und Wandel sind eng verbunden: Einen statischen Markt und eine über Jahrzehnte funktionierende Strategie gibt es in der heutigen Geschäftslandschaft nicht mehr. Umso bedeutender sind aktiv begleitete, frühzeitige und vorausschauende Richtungswechsel. Je früher eine Restrukturierung eingeleitet wird, desto schneller und reibungsloser kann sie durchgeführt werden.",
     ],
-    image: "/img/Corporate Strategy Meeting and Action Plan (1).png",
+    image: "/img/corporate-strategy-meeting-and-action-plan-1.png",
     imageAlt: "Team bespricht Maßnahmen für die Restrukturierung",
     points: [
       "Prozessanalyse",
@@ -70,7 +69,7 @@ const services = [
     paragraphs: [
       "Wir bieten unsere Beratungsleistungen auf Käufer- und Verkäuferseite an – bei Unternehmenskauf und -verkauf, Teilunternehmenskauf und -verkauf sowie Marken- und Lizenzkauf und -verkauf. Unser Leistungsspektrum umfasst die integrierte Abwicklung des Prozesses in allen Phasen und in enger Zusammenarbeit mit Ihnen.",
     ],
-    image: "/img/Modern Office Presentation Around the Table (1).png",
+    image: "/img/modern-office-presentation-around-the-table-1.png",
     imageAlt: "Unternehmer und Berater besprechen eine Transaktion",
     points: [
       "Strategische Entscheidungsfindung",
@@ -158,7 +157,7 @@ export default function UnternehmensberatungPage() {
                   fill
                   priority
                   sizes="(max-width: 1023px) 100vw, 50vw"
-                  src="/img/Modern Office Presentation Around the Table (1).png"
+                  src="/img/modern-office-presentation-around-the-table-1.png"
                 />
               </div>
             </div>

@@ -1,20 +1,29 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useActionState } from "react";
+import { sendContactEmail } from "@/app/kontakt/actions";
+import {
+  defaultContactRecipient,
+  initialContactActionState,
+} from "@/lib/contact";
 
 export default function KarriereInquiry() {
-  const [sent, setSent] = useState(false);
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSent(true);
-  }
+  const [state, formAction, pending] = useActionState(
+    sendContactEmail,
+    initialContactActionState,
+  );
 
   return (
     <form
+      action={formAction}
       className="space-y-4 rounded bg-white p-5 text-brand-slate shadow-md md:p-6"
-      onSubmit={submit}
     >
+      <input name="recipient" type="hidden" value={defaultContactRecipient} />
+      <input name="formType" type="hidden" value="career_inquiry" />
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor="career-website">Website</label>
+        <input autoComplete="off" id="career-website" name="website" tabIndex={-1} />
+      </div>
       <h3 className="font-serif text-xl font-semibold text-brand-navy">
         Direktanfrage
       </h3>
@@ -23,7 +32,7 @@ export default function KarriereInquiry() {
         <input
           className="mt-2 h-11 w-full rounded border-0 bg-[#f2f4f6] px-3 text-sm text-brand-slate"
           id="career-name"
-          name="name"
+          name="Name"
           placeholder="z. B. Dr. Michael Weber"
           required
         />
@@ -34,7 +43,7 @@ export default function KarriereInquiry() {
           <input
             className="mt-2 h-11 w-full rounded border-0 bg-[#f2f4f6] px-3 text-sm text-brand-slate"
             id="career-email"
-            name="email"
+            name="E-Mail"
             placeholder="name@beispiel.de"
             required
             type="email"
@@ -45,7 +54,7 @@ export default function KarriereInquiry() {
           <input
             className="mt-2 h-11 w-full rounded border-0 bg-[#f2f4f6] px-3 text-sm text-brand-slate"
             id="career-phone"
-            name="phone"
+            name="Telefonnummer"
             placeholder="0170 1234567"
             required
             type="tel"
@@ -57,26 +66,47 @@ export default function KarriereInquiry() {
         <select
           className="mt-2 h-11 w-full rounded border-0 bg-[#f2f4f6] px-3 text-sm text-brand-slate"
           id="career-topic"
-          name="topic"
+          name="Gewünschter Schwerpunkt"
         >
           <option>Karrierecoaching on the Job</option>
-          <option>Berufliche Neuorientierung</option>
+          <option>Karriereberatung – Berufliche Neuorientierung</option>
           <option>Bewerbungsberatung & Interview Training</option>
           <option>LINC Personality Profiler</option>
           <option>Outplacement-Beratung</option>
         </select>
       </label>
-      <button
-        className="min-h-12 w-full rounded bg-brand-navy px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-slate"
-        type="submit"
-      >
-        Gespräch anfragen
-      </button>
-      {sent && (
-        <p className="rounded bg-[#ffdea5] px-4 py-3 text-center text-xs text-[#261900]">
-          Vielen Dank. Ihre Anfrage wurde diskret übermittelt. Wir melden uns zeitnah.
+      <label className="flex items-start gap-2 text-xs leading-relaxed text-brand-muted">
+        <input
+          className="mt-0.5 rounded border-slate-300 text-brand-navy"
+          name="Einwilligung Datenschutz"
+          required
+          type="checkbox"
+          value="Ja"
+        />
+        Ich akzeptiere die{" "}
+        <a className="underline" href="/kontakt/datenschutz/">
+          Datenschutzerklärung
+        </a>
+        .
+      </label>
+      {state.message && (
+        <p
+          aria-live="polite"
+          className={`text-sm ${
+            state.status === "error" ? "text-red-700" : "text-emerald-700"
+          }`}
+          role={state.status === "error" ? "alert" : "status"}
+        >
+          {state.message}
         </p>
       )}
+      <button
+        className="min-h-12 w-full rounded bg-brand-navy px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-slate disabled:cursor-not-allowed disabled:opacity-60"
+        disabled={pending}
+        type="submit"
+      >
+        {pending ? "Wird gesendet ..." : "Gespräch anfragen"}
+      </button>
     </form>
   );
 }

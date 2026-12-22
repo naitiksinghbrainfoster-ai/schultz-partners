@@ -5,13 +5,14 @@ import Header from "@/components/sections/Header";
 import PageInteractions from "@/app/page-interactions";
 import PmiContactForm from "../PmiContactForm";
 import PmiPhaseExplorer from "./PmiPhaseExplorer";
+import { contactFormHref } from "@/lib/contact";
+import { getPageSeoMetadata } from "@/lib/seo-settings";
 
-export const metadata: Metadata = {
-  title:
-    "Post-Merger-Integration Phasenmodell | Schultz & Partner",
-  description:
-    "Das Schultz & Partner PMI-Phasenmodell: strukturierte Planung, operative Integration, Synergierealisierung und nachhaltige Optimierung in sechs Phasen.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return getPageSeoMetadata(
+    "/unternehmensberatung/post-merger-integration/post-merger-integration-phasenmodell-nach-schultz-partner",
+  );
+}
 
 const valueAnchors = [
   {
@@ -188,7 +189,7 @@ export default function PmiPhaseModelPage() {
               fill
               priority
               sizes="100vw"
-              src="/img/Dusk%20Waterfront%20Executive%20Meeting.png"
+              src="/img/dusk-waterfront-executive-meeting.png"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b192c]/75 via-[#0b192c]/45 to-[#0b192c]/25" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071321]/45 via-transparent to-[#071321]/5" />
@@ -306,7 +307,7 @@ export default function PmiPhaseModelPage() {
                       className="object-cover"
                       fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      src="/img/Collaborative%20Office%20Document%20Review.png"
+                      src="/img/collaborative-office-document-review.png"
                     />
                   </div>
                   <div className="flex flex-col justify-between gap-2 px-3 py-4 text-xs sm:flex-row sm:items-center">
@@ -375,7 +376,7 @@ export default function PmiPhaseModelPage() {
                     className="rounded-lg object-cover"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    src="/img/Executive%20Boardroom%20Discussion.png"
+                    src="/img/executive-boardroom-discussion.png"
                   />
                 </div>
               </div>
@@ -617,7 +618,7 @@ export default function PmiPhaseModelPage() {
                       E-Mail:{" "}
                       <a
                         className="hover:text-[#775a19]"
-                        href="mailto:hamburg@schultz-partners.de"
+                        href={contactFormHref("hamburg@schultz-partners.de")}
                       >
                         hamburg@schultz-partners.de
                       </a>
@@ -640,7 +641,7 @@ export default function PmiPhaseModelPage() {
                       E-Mail:{" "}
                       <a
                         className="hover:text-[#775a19]"
-                        href="mailto:bremen@schultz-partners.de"
+                        href={contactFormHref("bremen@schultz-partners.de")}
                       >
                         bremen@schultz-partners.de
                       </a>
