@@ -310,22 +310,31 @@ export default function DatenschutzPage() {
                   Websitebetreiber bereitgestellten Information bei folgendem
                   Anbieter:
                 </p>
-                <Subheading>Mittwald</Subheading>
+                <Subheading>IONOS</Subheading>
                 <p>
-                  Anbieter ist die Mittwald CM Service GmbH &amp; Co. KG,
-                  Königsberger Straße 4–6, 32339 Espelkamp (nachfolgend
-                  „Mittwald“). Details entnehmen Sie der{" "}
+                  Anbieter ist die IONOS SE, Elgendorfer Straße 57, 56410
+                  Montabaur, Deutschland (nachfolgend „IONOS“). Informationen
+                  zum Datenschutz finden Sie in der{" "}
                   <a
                     className="font-semibold text-brand-navy underline underline-offset-4"
-                    href="https://www.mittwald.de/datenschutz"
+                    href="https://www.ionos.de/datenschutzerklaerung"
                     rel="noreferrer"
                     target="_blank"
                   >
-                    https://www.mittwald.de/datenschutz
+                    Datenschutzerklärung von IONOS
                   </a>
+                  . Den Datenschutzbeauftragten von IONOS erreichen Sie unter{" "}
+                  <a
+                    className="font-semibold text-brand-navy underline underline-offset-4"
+                    href="mailto:datenschutz@ionos.de"
+                  >
+                    datenschutz@ionos.de
+                  </a>
+                  .
                 </p>
                 <p>
-                  Die Verwendung von Mittwald erfolgt auf Grundlage von Art. 6
+                  Die Verwendung des Hosting-Dienstes von IONOS erfolgt auf
+                  Grundlage von Art. 6
                   Abs. 1 lit. f DSGVO. Wir haben ein berechtigtes Interesse an
                   einer zuverlässigen Darstellung unserer Website. Soweit eine
                   Einwilligung abgefragt wird, erfolgt die Verarbeitung
