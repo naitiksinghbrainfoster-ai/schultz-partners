@@ -15,7 +15,7 @@ export default function HomeCareerServicesSection() {
             className="mt-2 font-serif text-3xl font-semibold text-brand-navy sm:text-4xl"
             id="home-career-services-title"
           >
-            Unsere Leistungen in der Karriereberatung
+            Unser Leistungen in der Karriereberatung
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-brand-muted">
             Alle Beratungen finden persönlich in unseren Büros in Hamburg oder
