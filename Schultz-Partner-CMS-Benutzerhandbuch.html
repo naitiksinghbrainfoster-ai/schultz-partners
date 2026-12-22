@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Schultz &amp; Partner – CMS-Benutzerhandbuch</title>
+  <style>
+    @page { size: A4; margin: 20mm 18mm 19mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #26323d; font: 10.5pt/1.48 Arial, sans-serif; }
+    h1, h2, h3 { color: #0e1c2f; font-family: Georgia, "Times New Roman", serif; }
+    h1 { margin: 0 0 12pt; font-size: 26pt; line-height: 1.15; }
+    h2 { margin: 20pt 0 8pt; font-size: 17pt; }
+    h3 { margin: 14pt 0 5pt; font-size: 12.5pt; }
+    p { margin: 0 0 8pt; }
+    ul, ol { margin: 4pt 0 10pt 18pt; padding: 0; }
+    li { margin: 0 0 4pt; }
+    a { color: #775a19; text-decoration: none; }
+    .cover { min-height: 245mm; padding: 22mm 12mm 18mm; page-break-after: always; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #0e1c2f; font-size: 14pt; font-weight: bold; }
+    .brand img { width: 48px; height: 48px; object-fit: cover; border-radius: 3px; }
+    .gold-line { width: 58px; height: 4px; margin: 35mm 0 13mm; background: #c5a869; }
+    .cover-kicker { color: #775a19; font-size: 9pt; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
+    .cover h1 { max-width: 150mm; margin-top: 9mm; font-size: 34pt; }
+    .cover-subtitle { max-width: 125mm; color: #56616b; font-size: 15pt; line-height: 1.45; }
+    .cover-note { margin-top: 52mm; padding-top: 8mm; border-top: 1px solid #d5d6d8; color: #59636d; font-size: 9pt; }
+    .toc { page-break-after: always; }
+    .toc li { margin-bottom: 8pt; padding-bottom: 5pt; border-bottom: 1px solid #e6e8ea; }
+    .chapter { page-break-before: always; }
+    .eyebrow { margin-bottom: 5pt; color: #775a19; font-size: 8.5pt; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; }
+    .lead { color: #56616b; font-size: 12pt; }
+    .callout { margin: 10pt 0; padding: 9pt 11pt; border-left: 3px solid #c5a869; background: #f4f1e9; }
+    .callout strong { color: #0e1c2f; }
+    .note { margin: 8pt 0; padding: 8pt 10pt; border: 1px solid #e3e5e7; background: #f7f9fb; }
+    .not-available { padding: 2pt 6pt; color: #6b4d12; background: #f4f1e9; font-weight: bold; }
+    .steps { counter-reset: step; list-style: none; margin-left: 0; }
+    .steps li { position: relative; min-height: 23pt; margin: 0 0 8pt; padding-left: 28pt; }
+    .steps li:before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 19pt; height: 19pt; border-radius: 50%; background: #0e1c2f; color: #fff; font-size: 9pt; font-weight: bold; line-height: 19pt; text-align: center; }
+    .screen { position: relative; width: 100%; margin: 9pt 0 4pt; border: 1px solid #d5d6d8; }
+    .screen img { display: block; width: 100%; height: auto; }
+    .legend { margin: 4pt 0 12pt 17pt; font-size: 9pt; }
+    .caption { margin: 0 0 5pt; color: #69747d; font-size: 8pt; font-style: italic; }
+    .grid { width: 100%; border-collapse: collapse; margin: 7pt 0 11pt; }
+    .grid th, .grid td { padding: 6pt 7pt; border: 1px solid #d9dcdf; vertical-align: top; text-align: left; }
+    .grid th { color: #fff; background: #0e1c2f; }
+    .grid td:first-child { width: 30%; font-weight: bold; }
+    .faq h3 { margin-top: 12pt; }
+    .small { color: #65717a; font-size: 9pt; }
+    .endmark { margin-top: 20pt; padding-top: 8pt; border-top: 2px solid #c5a869; color: #0e1c2f; font-weight: bold; }
+    .keep { page-break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="brand">
+      <img src="public/img/White Serif S on Navy Blue.png" alt="Schultz &amp; Partner – S-Markenmotiv">
+      <span>Schultz &amp; Partner</span>
+    </div>
+    <div class="gold-line"></div>
+    <p class="cover-kicker">Website · Inhaltsverwaltung</p>
+    <h1>CMS-Benutzerhandbuch</h1>
+    <p class="cover-subtitle">Die Website-Inhalte selbstständig und sicher im Admin-Bereich verwalten</p>
+    <div class="cover-note">
+      <strong>Für autorisierte Website-Administratoren</strong><br>
+      Dieses Handbuch beschreibt die im Projekt vorhandenen CMS-Funktionen. Nicht vorhandene Funktionen sind ausdrücklich als „Nicht verfügbar“ gekennzeichnet.
+    </div>
+  </section>
+
+  <section class="toc">
+    <p class="eyebrow">Inhalt</p>
+    <h1>Inhaltsverzeichnis</h1>
+    <ol>
+      <li><a href="#einfuehrung">1. Einführung</a></li>
+      <li><a href="#dashboard">2. Dashboard</a></li>
+      <li><a href="#seiten">3. Seitenverwaltung</a></li>
+      <li><a href="#blog">4. Blogverwaltung</a></li>
+      <li><a href="#stellenanzeigen">5. Stellenanzeigen</a></li>
+      <li><a href="#seo">6. SEO-Einstellungen</a></li>
+      <li><a href="#medien">7. Bilder und Medien</a></li>
+      <li><a href="#konto">8. Benutzerkonto</a></li>
+      <li><a href="#faq">9. Häufige Fragen und Fehlerbehebung</a></li>
+      <li><a href="#referenzen">Zusätzliche Funktion: Karriere-Referenzen</a></li>
+    </ol>
+    <div class="callout"><strong>Wichtig:</strong> Das CMS bearbeitet die dafür eingerichteten Inhalte. Es ist kein allgemeiner visueller Seiten- oder Layout-Builder. Änderungen am Design, an nicht angebundenen Texten oder am Seitenaufbau können nicht allein über den Admin-Bereich vorgenommen werden.</div>
+    <p class="small">Die Bildschirmabbildungen in diesem Handbuch stammen aus dem tatsächlichen Admin-Bereich. Nummern in den Abbildungen verweisen auf die direkt darunter stehenden Erläuterungen.</p>
+  </section>
+
+  <section class="chapter" id="einfuehrung">
+    <p class="eyebrow">01 · Zugang und Grundlagen</p>
+    <h1>1. Einführung</h1>
+    <p class="lead">Über den Admin-Bereich können autorisierte Mitarbeitende ausgewählte Website-Texte und Medien sowie Blogartikel und Stellenanzeigen verwalten.</p>
+    <h2>Was das CMS kann</h2>
+    <ul>
+      <li>Vorhandene Website-Seiten und ihre eingerichteten Inhaltsfelder öffnen und bearbeiten.</li>
+      <li>Blogartikel erstellen, als Entwurf speichern, terminieren, veröffentlichen und verwalten.</li>
+      <li>Stellenanzeigen pflegen und ihre öffentliche Sichtbarkeit steuern.</li>
+      <li>SEO-Titel, Beschreibungen, Keywords und Indexierungsoptionen bearbeiten.</li>
+      <li>Karriere-Referenzen verwalten.</li>
+    </ul>
+    <div class="callout"><strong>Inhaltsfelder:</strong> Eine Seite zeigt nur die Felder, die im CMS für sie eingerichtet und mit dem Website-Abschnitt verbunden wurden. Das Bearbeiten eines Feldes ändert nicht automatisch Layout oder Gestaltung der Seite.</div>
+    <h2>Anmelden</h2>
+    <ol class="steps">
+      <li>Öffnen Sie die Admin-Anmeldeseite unter <strong>/admin/login/</strong> auf der Website.</li>
+      <li>Wählen Sie bei Bedarf oben die Sprache <strong>DE</strong> oder <strong>EN</strong>.</li>
+      <li>Geben Sie die E-Mail-Adresse und das Passwort Ihres autorisierten Admin-Kontos ein.</li>
+      <li>Klicken Sie auf <strong>„Sicher anmelden“</strong>. Der Zugriff setzt ein gültiges Anmeldekonto und eine Admin-Berechtigung voraus.</li>
+    </ol>
+    <div class="note"><strong>Datenschutz:</strong> Zugangsdaten nicht weitergeben und nicht in dieses Handbuch eintragen. Im CMS gibt es keine öffentliche Selbstregistrierung.</div>
+    <h2>Abmelden</h2>
+    <p>Wählen Sie im oberen Verwaltungsbalken das Abmelde-Symbol beziehungsweise <strong>„Abmelden“</strong>. Melden Sie sich insbesondere an gemeinsam genutzten Geräten nach jeder Sitzung ab.</p>
+  </section>
+
+  <section class="chapter" id="dashboard">
+    <p class="eyebrow">02 · Überblick</p>
+    <h1>2. Dashboard</h1>
+    <p>Nach der Anmeldung öffnet sich die <strong>„Übersicht“</strong>. Sie zeigt den Status und die Anzahl der verwalteten Website-Seiten, Blogartikel und Stellenanzeigen sowie das angemeldete Admin-Konto.</p>
+    <div class="callout"><strong>Keine Besucherstatistik:</strong> Die angezeigten Zahlen sind CMS-Inhaltsstatistiken. Besucherzahlen, Seitenaufrufe und Marketing-Analysen sind hier nicht verfügbar. Die Werte im Screenshot sind eine Momentaufnahme und können sich ändern.</div>
+    <h2>Navigation im Admin-Bereich</h2>
+    <table class="grid">
+      <tr><th>Menüpunkt</th><th>Wofür er verwendet wird</th></tr>
+      <tr><td>Übersicht</td><td>Inhaltsstatus und Admin-Konto auf einen Blick.</td></tr>
+      <tr><td>Seiten</td><td>Website-Seiten finden, Status ansehen und Seiteneditor öffnen.</td></tr>
+      <tr><td>SEO</td><td>SEO-Metadaten und – für unterstützte Website-Seiten – URL-Einstellungen pflegen.</td></tr>
+      <tr><td>Blogartikel</td><td>Blogbeiträge erstellen und verwalten.</td></tr>
+      <tr><td>Stellenanzeigen</td><td>Offene Stellen erstellen und verwalten.</td></tr>
+      <tr><td>Karriere-Referenzen</td><td>Referenzen für das Karriereberatungs-Karussell verwalten.</td></tr>
+      <tr><td>Live-Website ansehen</td><td>Die öffentliche Website in einem separaten Browser-Tab öffnen.</td></tr>
+    </table>
+    <p>Die Seiten-Navigation ist nach Bereichen wie <strong>Unternehmen</strong>, <strong>Unternehmensberatung</strong> und <strong>Personalberatung</strong> gruppiert. Auf schmalen Bildschirmen öffnen Sie zunächst <strong>„Website-Seiten durchsuchen“</strong>.</p>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/dashboard-mobile-final-annotated.png" alt="Echte Admin-Übersicht mit nummerierten Hinweisen"></div>
+      <figcaption class="caption">Tatsächliche Admin-Übersicht; nummerierte Markierungen erläutert.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>Website-Navigation; auf schmalen Bildschirmen über „Website-Seiten durchsuchen“ öffnen.</li>
+      <li>CMS-Inhaltszahlen und Status; die Werte sind eine Momentaufnahme, keine Reichweitenanalyse.</li>
+      <li>Sprache und Abmelden im oberen Verwaltungsbalken.</li>
+    </ol>
+  </section>
+
+  <section class="chapter" id="seiten">
+    <p class="eyebrow">03 · Website-Inhalte</p>
+    <h1>3. Seitenverwaltung</h1>
+    <h2>Seite finden und öffnen</h2>
+    <ol class="steps">
+      <li>Klicken Sie links auf <strong>„Seiten“</strong>.</li>
+      <li>Suchen Sie die gewünschte Seite in der Liste. Die Seiten können nach Status gefiltert werden.</li>
+      <li>Klicken Sie auf den gewünschten Seiteneintrag, um den Editor zu öffnen. Die Schaltfläche <strong>„Vorschau“</strong> öffnet die Seitenvorschau. Die Startseite ist zusätzlich unter <strong>„Startseite“</strong> erreichbar.</li>
+      <li>Der Editor gruppiert die verfügbaren Felder nach Website-Abschnitten. Prüfen Sie die Feldbezeichnung und Vorschau, bevor Sie einen Inhalt ändern.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/pages-filter-final-annotated.png" alt="Echte Seitenliste mit Statusfilter und nummerierten Hinweisen"></div>
+      <figcaption class="caption">Tatsächliche Seitenliste mit Statusfilter und Seitenaktionen.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>Statusfilter öffnen und „Alle Status“, „Veröffentlicht“ oder „Entwurf“ wählen.</li>
+      <li>Auswahl mit „Filter anwenden“ bestätigen.</li>
+      <li>Seiteneintrag öffnen; „Vorschau“ zeigt die Seite.</li>
+    </ol>
+    <h2>Überschrift, Text oder Bild ändern</h2>
+    <ol class="steps">
+      <li>Öffnen Sie den gewünschten Seiteneditor und suchen Sie das passende Feld in der Abschnittsgruppe.</li>
+      <li>Ändern Sie den <strong>Inhaltswert</strong>. Je nach Feldtyp wird Text, ein Bildpfad/eine Bild-URL oder ein Link erwartet.</li>
+      <li>Für ein Bild können Sie einen vorhandenen Bildpfad eintragen oder im dafür vorgesehenen Upload-Feld eine Datei auswählen.</li>
+      <li>Prüfen Sie die Einstellung <strong>„Veröffentlicht“</strong> des Inhaltsfeldes. Nicht veröffentlichte Felder bleiben im CMS gespeichert, werden aber nicht als veröffentlichter Seiteninhalt ausgespielt.</li>
+      <li>Klicken Sie auf <strong>„Änderungen speichern“</strong> beziehungsweise auf die Speichern-Schaltfläche des jeweiligen Abschnitts.</li>
+      <li>Öffnen Sie anschließend <strong>„Vorschau“</strong> beziehungsweise die Seitenvorschau und kontrollieren Sie Darstellung und Text.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/page-content-field-viewport-final-annotated.png" alt="Echtes Inhaltsfeld im Seiteneditor mit nummerierten Hinweisen"></div>
+      <figcaption class="caption">Tatsächlicher Seiteneditor. Verfügbare Felder hängen von der jeweiligen Seite ab.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>Beschriftung, Schlüssel und Typ des ausgewählten Inhaltsfeldes.</li>
+      <li>Hier bearbeiten Sie den Feldwert. Weitere Optionen wie Bild-Upload und Veröffentlichung hängen vom Feldtyp ab.</li>
+    </ol>
+    <h2>Entwurf und Veröffentlichung richtig verstehen</h2>
+    <div class="callout"><strong>Achtung – Seitenstatus:</strong> „Entwurf“ oder „Veröffentlicht“ auf der Seitenübersicht ist eine interne Admin-Kennzeichnung. Sie nimmt die öffentliche Seite nicht offline und ändert ihre URL nicht. Die Startseite bleibt immer veröffentlicht.</div>
+    <p>Für die tatsächliche Veröffentlichung eines Inhaltsfeldes ist dessen eigene Veröffentlichungsoption maßgeblich. Eine Vorschau für einen Entwurf ist geschützt und nur für angemeldete Admin-Nutzer vorgesehen. Bei Blogbeiträgen und Stellenanzeigen gelten die separaten Veröffentlichungsregeln der jeweiligen Bereiche.</p>
+    <div class="note"><strong>Vorschau nach dem Speichern:</strong> Speichern Sie Änderungen zuerst. Bei weiterhin alten Inhalten prüfen Sie, ob das Feld veröffentlicht ist und ob Sie die richtige Seite beziehungsweise den richtigen Inhaltsabschnitt bearbeitet haben.</div>
+  </section>
+
+  <section class="chapter" id="blog">
+    <p class="eyebrow">04 · Redaktion</p>
+    <h1>4. Blogverwaltung</h1>
+    <h2>Artikel ansehen und erstellen</h2>
+    <ol class="steps">
+      <li>Öffnen Sie <strong>„Blogartikel“</strong>. In der Liste sehen Sie vorhandene Beiträge und deren Status.</li>
+      <li>Wählen Sie <strong>„Neuen Artikel erstellen“</strong>.</li>
+      <li>Füllen Sie mindestens den <strong>Artikeltitel</strong> und den <strong>Artikelinhalt</strong> aus. Der URL-Kurzname wird aus dem Titel erstellt und kann angepasst werden.</li>
+      <li>Ergänzen Sie bei Bedarf Kategorie, Kurzbeschreibung, Veröffentlichungsdatum, Titelbild und Alternativtext.</li>
+      <li>Wählen Sie <strong>„Entwurf“</strong>, <strong>„Jetzt veröffentlichen“</strong> oder <strong>„Für ein späteres Datum planen“</strong>. Speichern Sie mit <strong>„Artikel hinzufügen“</strong> beziehungsweise <strong>„Artikel speichern“</strong>.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/blog-list-final-annotated.png" alt="Echte Blogartikelliste mit Entwurfsstatus und nummerierten Hinweisen"></div>
+      <figcaption class="caption">Tatsächliche Artikelliste mit Entwürfen; angezeigte Beiträge sind Beispiele aus der Momentaufnahme.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>„Neuen Artikel erstellen“ öffnet das Formular.</li>
+      <li>Ein vorhandener Beitrag wird durch Anklicken zur Bearbeitung geöffnet.</li>
+      <li>Der Status „Entwurf“ kennzeichnet nicht veröffentlichte Beiträge.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/blog-form-top-annotated.png" alt="Echtes Blogformular mit Titel, URL, Veröffentlichungszeit und Status"></div>
+      <figcaption class="caption">Tatsächliches Formular für Titel, URL und Veröffentlichungsplanung.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>Artikeltitel.</li>
+      <li>Bearbeitbarer URL-Kurzname.</li>
+      <li>Datum und Uhrzeit der Veröffentlichung.</li>
+      <li>Veröffentlichungsstatus.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/blog-form-bottom-annotated.png" alt="Echtes Blogformular mit Inhalt, Titelbild, Alternativtext und Speichern"></div>
+      <figcaption class="caption">Tatsächliche Felder im unteren Teil des Blogformulars.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>Rich-Text-Editor für den Artikelinhalt.</li>
+      <li>Titelbild per URL oder Upload.</li>
+      <li>Alternativtext des Titelbilds.</li>
+      <li>Artikel hinzufügen beziehungsweise speichern.</li>
+    </ol>
+    <h2>Inhalt und Status</h2>
+    <table class="grid">
+      <tr><th>Feld/Aktion</th><th>Hinweis</th></tr>
+      <tr><td>Artikeltitel / URL-Kurzname</td><td>Der Kurzname erzeugt den Artikelpfad. Änderungen an der URL nach dem Speichern kontrollieren.</td></tr>
+      <tr><td>Artikelinhalt</td><td>Rich-Text-Bereich. Überschriften, Absätze, Listen und grundlegende Formatierungen lassen sich auch aus Word einfügen.</td></tr>
+      <tr><td>Kurzbeschreibung / Kategorie</td><td>Zusatzangaben für die Artikelübersicht; Kategorie ist optional.</td></tr>
+      <tr><td>Titelbild / Alternativtext</td><td>Bild-URL oder Upload verwenden; den Alternativtext kurz und aussagekräftig ausfüllen.</td></tr>
+      <tr><td>Entwurf</td><td>Speichert den Beitrag, ohne ihn regulär zu veröffentlichen.</td></tr>
+      <tr><td>Jetzt veröffentlichen</td><td>Stellt den Beitrag öffentlich bereit.</td></tr>
+      <tr><td>Für ein späteres Datum planen</td><td>Geplante Artikel werden zum ausgewählten Datum und zur ausgewählten Uhrzeit (Europe/Berlin) veröffentlicht.</td></tr>
+    </table>
+    <p>Zum Bearbeiten öffnen Sie den vorhandenen Beitrag, passen die Felder an und wählen <strong>„Artikel speichern“</strong>. Öffnen Sie einen neu gespeicherten Beitrag erneut aus der Liste, um über <strong>„Vorschau“</strong> die öffentliche Darstellung zu prüfen. <strong>„Löschen“</strong> entfernt einen Artikel dauerhaft aus der verwalteten Liste; prüfen Sie vor dem Löschen, ob Sie ihn wirklich nicht mehr benötigen.</p>
+  </section>
+
+  <section class="chapter" id="stellenanzeigen">
+    <p class="eyebrow">05 · Karriere</p>
+    <h1>5. Stellenanzeigen</h1>
+    <h2>Stellen verwalten</h2>
+    <ol class="steps">
+      <li>Öffnen Sie <strong>„Stellenanzeigen“</strong> und wählen Sie eine bestehende Anzeige oder <strong>„Neue Stellenanzeige erstellen“</strong>.</li>
+      <li>Geben Sie den <strong>Stellentitel</strong> und die <strong>Stellenbeschreibung</strong> ein. Der URL-Kurzname wird aus dem Titel erzeugt und ist bearbeitbar.</li>
+      <li>Ergänzen Sie bei Bedarf Arbeitsort, Postleitzahl, Bundesland/Region, Ländercode, Beschäftigungsart und eine direkte Bewerbungs-URL.</li>
+      <li>Prüfen Sie das ursprüngliche Veröffentlichungsdatum und tragen Sie gegebenenfalls eine Bewerbungsfrist ein.</li>
+      <li>Fügen Sie bei Bedarf ein Bild per URL oder Upload hinzu.</li>
+      <li>Bei einer neuen Anzeige ist <strong>„Auf der Website veröffentlicht“</strong> standardmäßig aktiviert. Deaktivieren Sie die Option, wenn die Anzeige zunächst nur im Admin-Bereich gespeichert werden soll. Bei bestehenden Anzeigen prüfen Sie den aktuellen Status.</li>
+      <li>Klicken Sie auf <strong>„Stellenanzeige hinzufügen“</strong> oder <strong>„Stellenanzeige speichern“</strong>. Öffnen Sie eine neu gespeicherte Anzeige erneut aus der Liste, um dort die <strong>„Vorschau“</strong> aufzurufen.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/jobs-list-final-annotated.png" alt="Echte Liste der Stellenanzeigen mit Status und nummerierten Hinweisen"></div>
+      <figcaption class="caption">Tatsächliche Stellenanzeigenliste; Titel und Status sind Beispiele aus der Momentaufnahme.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>Neue Stellenanzeige anlegen.</li>
+      <li>Vorhandene Anzeige zur Bearbeitung öffnen.</li>
+      <li>Veröffentlichungsstatus der Anzeige.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/jobs-form-top-annotated.png" alt="Echtes Formular für Stellentitel, URL und Beschreibung"></div>
+      <figcaption class="caption">Tatsächliches Formular für die wichtigsten Stellenangaben.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>Stellentitel.</li>
+      <li>Bearbeitbarer URL-Kurzname.</li>
+      <li>Stellenbeschreibung mit Formatierungswerkzeugen.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/jobs-form-details-annotated.png" alt="Echtes Formular mit Bild-Upload, Veröffentlichungsoption und Speichern"></div>
+      <figcaption class="caption">Tatsächlicher unterer Formularbereich mit Bild und Veröffentlichungsstatus.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>Bild-URL beziehungsweise Bild-Upload.</li>
+      <li>Checkbox „Auf der Website veröffentlicht“; bei neuen Anzeigen zunächst aktiviert.</li>
+      <li>Stellenanzeige hinzufügen beziehungsweise speichern.</li>
+    </ol>
+    <div class="callout"><strong>Veröffentlichung:</strong> Die Checkbox steuert, ob die Anzeige auf der Website erscheint. Bewerbungsfrist und Veröffentlichungsdatum können ebenfalls beeinflussen, ob eine Anzeige noch öffentlich sichtbar ist. Prüfen Sie diese Datumsfelder bei einer vermeintlich fehlenden Anzeige.</div>
+    <p>Vorhandene Stellenanzeigen können bearbeitet oder gelöscht werden. Nach jeder Änderung speichern und die öffentliche Vorschau prüfen. Das CMS bietet für Stellenanzeigen eine Veröffentlichungsoption, aber keinen separaten Zeitplan wie im Blog.</p>
+  </section>
+
+  <section class="chapter" id="seo">
+    <p class="eyebrow">06 · Auffindbarkeit</p>
+    <h1>6. SEO-Einstellungen</h1>
+    <h2>Metadaten bearbeiten</h2>
+    <ol class="steps">
+      <li>Öffnen Sie <strong>„SEO“</strong> in der Admin-Navigation.</li>
+      <li>Wählen Sie eine registrierte Website-Seite, einen Blogartikel oder eine Stellenanzeige aus.</li>
+      <li>Bearbeiten Sie <strong>SEO-Titel</strong>, <strong>SEO-Beschreibung</strong> und – wenn gewünscht – <strong>SEO-Keywords</strong>. Trennen Sie Keywords durch Kommas.</li>
+      <li>Wählen Sie, ob Suchmaschinen die Seite indexieren dürfen. Die Einstellung <strong>„Diese Seite nicht indexieren“</strong> wirkt auf Suchergebnisse, nicht auf den öffentlichen Zugriff.</li>
+      <li>Klicken Sie auf <strong>„SEO-Einstellungen speichern“</strong>.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/seo-fields-final-annotated.png" alt="Echte SEO-Felder für Titel und Beschreibung mit nummerierten Hinweisen"></div>
+      <figcaption class="caption">Tatsächliche SEO-Metadaten einer ausgewählten Website-Seite.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>SEO-Titel.</li>
+      <li>SEO-Beschreibung (Meta Description).</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/seo-keywords-final-annotated.png" alt="Echte SEO-Keywords und Indexierungsoption mit nummerierten Hinweisen"></div>
+      <figcaption class="caption">Tatsächliche Keyword-, Indexierungs- und Speichereinstellungen.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>SEO-Keywords.</li>
+      <li>Indexierungsoption.</li>
+      <li>SEO-Einstellungen speichern.</li>
+    </ol>
+    <figure class="keep">
+      <div class="screen"><img src="Schultz-Partner-CMS-Benutzerhandbuch-Screenshots/seo-url-final-annotated.png" alt="Echter URL-Editor für eine Website-Seite mit nummerierten Hinweisen"></div>
+      <figcaption class="caption">Tatsächlicher URL-Editor für unterstützte Website-Seiten.</figcaption>
+    </figure>
+    <ol class="legend">
+      <li>Seiten-URL bearbeiten.</li>
+      <li>URL speichern; vorherige URLs werden weitergeleitet.</li>
+    </ol>
+    <table class="grid">
+      <tr><th>Einstellung</th><th>Verfügbarkeit und Umfang</th></tr>
+      <tr><td>SEO-Titel</td><td>Verfügbar; 1 bis 200 Zeichen.</td></tr>
+      <tr><td>Meta Description</td><td>Verfügbar als SEO-Beschreibung; 1 bis 500 Zeichen.</td></tr>
+      <tr><td>Keywords</td><td>Verfügbar; durch Kommas getrennt, je Keyword höchstens 100 Zeichen.</td></tr>
+      <tr><td>URL / Slug</td><td>Website-Seiten: im SEO-Bereich für unterstützte Seiten bearbeitbar. Startseiten-URL ist fest. Blog-Slugs im Blogformular, Stellenanzeigen-Slugs im Stellenanzeigenformular bearbeiten.</td></tr>
+      <tr><td>Canonical URL</td><td><span class="not-available">Nicht verfügbar</span> als manuelles Eingabefeld. Die Website erzeugt Canonical-URLs automatisch.</td></tr>
+      <tr><td>Open-Graph-Einstellungen</td><td><span class="not-available">Nicht verfügbar</span> als bearbeitbare CMS-Felder.</td></tr>
+    </table>
+    <div class="callout"><strong>Noindex ist kein Verstecken:</strong> Eine auf „nicht indexieren“ gesetzte Seite bleibt über ihre öffentliche URL erreichbar. Die Option ist kein Ersatz für einen Entwurf oder eine Zugriffssperre.</div>
+    <p>Beim Ändern der URL einer unterstützten Website-Seite werden vorherige URLs automatisch dauerhaft weitergeleitet. Die Startseiten-URL bleibt unverändert. Blog- und Stellenanzeigen-URLs verwalten Sie direkt in den jeweiligen Formularen.</p>
+  </section>
+
+  <section class="chapter" id="medien">
+    <p class="eyebrow">07 · Bilder</p>
+    <h1>7. Bilder und Medien</h1>
+    <h2>Bilder hochladen oder ersetzen</h2>
+    <p>Es gibt im Admin-Bereich <strong>keine zentrale Medienbibliothek</strong>. Ein Upload ist direkt bei den unterstützten Bildfeldern möglich:</p>
+    <ul>
+      <li>Website-Seiten: Bild-Inhaltsfeld im jeweiligen Seiteneditor.</li>
+      <li>Blog: Titelbild des Artikels.</li>
+      <li>Stellenanzeigen: Bild der Anzeige.</li>
+    </ul>
+    <ol class="steps">
+      <li>Öffnen Sie das betreffende Formular.</li>
+      <li>Wählen Sie im Bild-Upload-Feld eine Datei von Ihrem Gerät. Unterstützt werden JPG/JPEG, PNG, WebP und GIF; die Datei darf höchstens 5 MB groß sein.</li>
+      <li>Speichern Sie die Seite, den Artikel oder die Stellenanzeige. Prüfen Sie anschließend die Vorschau.</li>
+      <li>Bei Blog-Titelbildern tragen Sie zusätzlich einen passenden <strong>Alternativtext</strong> ein.</li>
+    </ol>
+    <div class="note"><strong>Bildmaße:</strong> Das CMS schreibt keine bestimmten Pixelmaße vor und bietet keine verbindliche Größenempfehlung. Verwenden Sie ein zum jeweiligen Website-Bereich passendes Seitenverhältnis und eine ausreichend optimierte Datei. Prüfen Sie den Bildausschnitt nach dem Speichern in der Vorschau.</div>
+    <p>Wenn ein Bild nicht angenommen wird, prüfen Sie zuerst Dateiformat und Dateigröße. Für einen Austausch laden Sie ein neues Bild im selben Bildfeld hoch und speichern den zugehörigen Inhalt.</p>
+  </section>
+
+  <section class="chapter" id="konto">
+    <p class="eyebrow">08 · Zugangsschutz</p>
+    <h1>8. Benutzerkonto</h1>
+    <h2>Im Admin-Bereich verfügbar</h2>
+    <ul>
+      <li>Die E-Mail-Adresse des angemeldeten Kontos wird im Verwaltungsbalken angezeigt.</li>
+      <li>Die Sprache der Admin-Oberfläche lässt sich zwischen Deutsch und Englisch umschalten.</li>
+      <li>Sie können sich jederzeit über <strong>„Abmelden“</strong> ausloggen.</li>
+    </ul>
+    <h2>Nicht verfügbare Kontofunktionen</h2>
+    <ul>
+      <li>Kontoeinstellungen oder Profilbearbeitung: <span class="not-available">Nicht verfügbar</span>.</li>
+      <li>Passwortänderung oder Passwort-Zurücksetzen im Admin-Panel: <span class="not-available">Nicht verfügbar</span>.</li>
+      <li>Selbstständige Anlage weiterer Admin-Konten: <span class="not-available">Nicht verfügbar</span>.</li>
+    </ul>
+    <p>Wenden Sie sich bei verlorenen Zugangsdaten, einem gesperrten Zugang oder dem Bedarf an einem weiteren Admin-Konto an die zuständige Website-Administration. Senden Sie Ihr Passwort nicht per E-Mail oder Chat.</p>
+    <div class="callout"><strong>Sicher abmelden:</strong> Besonders auf gemeinsam genutzten Geräten immer den Abmelde-Button verwenden und anschließend kontrollieren, dass wieder die Anmeldeseite angezeigt wird.</div>
+  </section>
+
+  <section class="chapter faq" id="faq">
+    <p class="eyebrow">09 · Hilfe</p>
+    <h1>9. Häufige Fragen und Fehlerbehebung</h1>
+    <h3>Meine Änderung ist auf der Website nicht sichtbar.</h3>
+    <ol>
+      <li>Öffnen Sie den Datensatz erneut und prüfen Sie, ob die Änderung gespeichert wurde.</li>
+      <li>Bei Website-Seiten: prüfen Sie die Veröffentlichungsoption des konkreten Inhaltsfeldes. Der Seitenstatus „Entwurf“ ist nur eine interne Kennzeichnung und schaltet die öffentliche Seite nicht aus.</li>
+      <li>Bei Blog und Stellenanzeigen: kontrollieren Sie den Veröffentlichungsstatus sowie Veröffentlichungsdatum oder Bewerbungsfrist.</li>
+      <li>Prüfen Sie, ob Sie tatsächlich den richtigen Datensatz und das richtige Feld bearbeitet haben. Laden Sie die öffentliche Seite anschließend neu.</li>
+    </ol>
+    <h3>Der Bild-Upload funktioniert nicht.</h3>
+    <p>Prüfen Sie, ob es sich um JPG/JPEG, PNG, WebP oder GIF handelt und ob die Datei höchstens 5 MB groß ist. Verwenden Sie ausschließlich die Upload-Felder innerhalb der jeweiligen Seite, des Blogartikels oder der Stellenanzeige. Eine separate Medienbibliothek gibt es nicht.</p>
+    <h3>Ein Blogartikel wird nicht veröffentlicht.</h3>
+    <p>Kontrollieren Sie den Status: „Entwurf“ bleibt unveröffentlicht. Für eine spätere Veröffentlichung wählen Sie ein zukünftiges Datum und die gewünschte Uhrzeit. Der Artikel wird zum ausgewählten Zeitpunkt (Europe/Berlin) freigeschaltet. Speichern Sie die Änderungen und prüfen Sie die Vorschau.</p>
+    <h3>Eine Stellenanzeige wird nicht angezeigt.</h3>
+    <p>Prüfen Sie „Auf der Website veröffentlicht“, das Veröffentlichungsdatum und die Bewerbungsfrist. Kontrollieren Sie danach die Vorschau und den öffentlichen Stellenanzeigenbereich.</p>
+    <h3>Ich finde ein SEO-Feld nicht.</h3>
+    <p>Wählen Sie im SEO-Bereich zuerst den passenden Seitentyp beziehungsweise Datensatz. URL-Slugs für Blogbeiträge und Stellenanzeigen befinden sich in deren eigenen Formularen. Canonical- und Open-Graph-Felder sind nicht verfügbar.</p>
+    <h3>Ich kann mich nicht anmelden.</h3>
+    <p>Kontrollieren Sie die E-Mail-Adresse und das Passwort. Der Zugang erfordert ein autorisiertes Admin-Konto. Selbstständiger Passwort-Reset ist im Panel nicht verfügbar; wenden Sie sich an die zuständige Website-Administration. Teilen Sie Ihr Passwort nicht.</p>
+    <h3>Es erscheint eine Meldung zu einer fehlenden Datenbank-Migration.</h3>
+    <p>Diese Meldung betrifft die technische Einrichtung der Website. Sie können sie nicht über das CMS beheben. Bitte wenden Sie sich an die zuständige technische Administration und versuchen Sie nicht, Datenbankeinstellungen selbst zu ändern.</p>
+  </section>
+
+  <section class="chapter" id="referenzen">
+    <p class="eyebrow">Zusatzfunktion</p>
+    <h1>Karriere-Referenzen</h1>
+    <p>Der Menüpunkt <strong>„Karriere-Referenzen“</strong> verwaltet Testimonials, die im Karussell der Karriereberatung angezeigt werden können.</p>
+    <ol class="steps">
+      <li>Öffnen Sie <strong>„Karriere-Referenzen“</strong>.</li>
+      <li>Erstellen Sie eine Referenz mit Zitat und Name/Quelle; die Leistungsbezeichnung ist optional.</li>
+      <li>Wählen Sie, ob die Referenz auf der Website erscheinen soll, und speichern Sie sie.</li>
+    </ol>
+    <p class="small">Diese Funktion ist im Admin-Bereich vorhanden; sie gehört nicht zu den detailliert angefragten Verwaltungsabläufen dieses Handbuchs.</p>
+    <p class="endmark">Schultz &amp; Partner · CMS-Benutzerhandbuch</p>
+  </section>
+</body>
+</html>

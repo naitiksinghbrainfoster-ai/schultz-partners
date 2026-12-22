@@ -5,6 +5,7 @@ out.zip
 
 .env*
 !.env.example
+/SSH.txt
 
 *.tsbuildinfo
 .DS_Store

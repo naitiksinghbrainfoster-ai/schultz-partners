@@ -1,0 +1,216 @@
+<style>
+.aes-wrap{background:#fff;padding:20px 0;font-family:Arial,Helvetica,sans-serif;}
+.aes-wrap *{box-sizing:border-box;}
+.aes-container{max-width:1200px;margin:0 auto;padding:0 16px;}
+.aes-header{text-align:center;margin-bottom:56px;padding:0 8px;}
+.aes-eyebrow{text-transform:uppercase;letter-spacing:4px;color:#dc2626;font-size:13px;font-weight:600;}
+.aes-title{font-size:34px;font-weight:800;color:#111;margin:14px 0 0;}
+.aes-sub{color:#9ca3af;max-width:820px;margin:22px auto 0;font-size:16px;line-height:1.8;}
+.aes-grid{display:grid;grid-template-columns:1fr;gap:24px;}
+@media(min-width:1024px){.aes-grid{grid-template-columns:1fr 1fr;}}
+.aes-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.35);display:flex;flex-direction:column;height:100%;}
+.aes-card-top{display:flex;flex-direction:column;}
+@media(min-width:1024px){.aes-card-top{flex-direction:row;align-items:stretch;}}
+.aes-card-img{width:100%;height:208px;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;}
+@media(min-width:1024px){.aes-card-img{width:36%;height:auto;align-self:stretch;}}
+.aes-card-img img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;}
+.aes-card-body{flex:1;padding:16px;}
+.aes-brand{color:#dc2626;font-weight:700;font-size:15px;margin:0;}
+.aes-title2{font-weight:700;font-size:22px;line-height:1.2;margin:2px 0 4px;color:#111;}
+.aes-price-row{display:flex;align-items:flex-end;gap:8px;margin-bottom:4px;}
+.aes-price{font-size:34px;font-weight:600;color:#111;}
+.aes-suffix{font-size:13px;font-weight:600;margin-bottom:6px;color:#111;}
+.aes-save{color:#dc2626;font-weight:700;font-size:14px;margin-bottom:4px;}
+.aes-points{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:5px 12px;font-size:13px;line-height:1.3;margin-top:8px;}
+.aes-point{display:flex;gap:6px;color:#222;}
+.aes-point .dot{color:#dc2626;}
+.aes-card-footer{border-top:1px solid #e5e7eb;padding:14px 16px;margin-top:auto;}
+.aes-tags{display:flex;flex-wrap:wrap;gap:20px 8px;margin-bottom:10px;}
+.aes-tag{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#374151;}
+.aes-ic{display:inline-flex;}
+.aes-ic svg{width:16px;height:16px;flex-shrink:0;}
+.aes-tag .aes-ic{color:#111;}
+.aes-expiry{font-size:12px;font-weight:700;color:#dc2626;margin-bottom:8px;}
+.aes-foot-text{font-size:12px;color:#6b7280;line-height:1.4;margin-bottom:12px;}
+.aes-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.aes-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-radius:6px;border:1px solid #d1d5db;cursor:pointer;background:#fff;color:#111;}
+.aes-btn.redeem{background:#dc2626;border-color:#dc2626;color:#fff;}
+.aes-btn.redeem:hover{background:#b91c1c;}
+.aes-btn.print:hover{background:#f3f4f6;}
+.aes-benefits{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:80px;border-top:1px solid #e5e7eb;padding-top:48px;}
+@media(min-width:768px){.aes-benefits{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:1024px){.aes-benefits{grid-template-columns:repeat(5,1fr);}}
+.aes-benefit{text-align:center;color:#111;}
+.aes-benefit .aes-ic{display:block;color:#dc2626;}
+.aes-benefit .aes-ic svg{width:34px;height:34px;display:block;margin:0 auto 14px;}
+.aes-benefit h3{font-size:17px;font-weight:700;margin:0 0 8px;}
+.aes-benefit p{font-size:14px;color:#9ca3af;line-height:1.7;margin:0;}
+.aes-contact{border-top:1px solid #dc2626;margin-top:48px;padding-top:32px;}
+.aes-contact-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 48px;color:#111;font-size:14px;text-align:center;}
+.aes-contact-item{display:flex;align-items:center;gap:8px;}
+.aes-contact-item .aes-ic{color:#dc2626;}
+#aes-print-area{display:none;}
+@media print{
+body.aes-printing > *:not(#aes-print-area){display:none !important;}
+body.aes-printing #aes-print-area{display:block !important;padding:24px;font-family:Arial,sans-serif;}
+#aes-print-area img{width:100%;max-width:500px;display:block;margin-bottom:16px;}
+#aes-print-area h1{font-size:22px;color:#dc2626;margin:0;}
+#aes-print-area h2{font-size:26px;margin:0 0 6px;}
+#aes-print-area .pp{font-size:34px;font-weight:700;}
+#aes-print-area ul{margin:14px 0;padding-left:18px;}
+#aes-print-area li{margin-bottom:4px;}
+#aes-print-area .pe{font-size:13px;font-weight:700;color:#dc2626;margin-top:10px;}
+#aes-print-area .pf{font-size:12px;color:#555;margin-top:6px;}
+}
+</style>
+
+<section class="aes-wrap">
+<div class="aes-container">
+<div class="aes-header"><span class="aes-eyebrow">Exclusive Service Specials</span>
+<h2 class="aes-title">Current Offers</h2>
+<p class="aes-sub">Factory-level maintenance and repair specials designed specifically for European vehicles. Genuine OEM parts, certified technicians and dealer-quality service without dealer pricing.</p>
+</div>
+<div id="aes-cards" class="aes-grid"></div>
+<div id="aes-benefits" class="aes-benefits"></div>
+<div class="aes-contact">
+<div id="aes-contact-inner" class="aes-contact-inner"></div>
+</div>
+</div>
+</section>
+
+<script>
+(function(){
+var PHONE_TEL='tel:+19255527990';
+var ICONS={
+cog:[0,1.8,'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M21 12h-2.2M5.2 12H3M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6"/>'],
+cogs:[0,1.6,'<circle cx="9" cy="9" r="3"/><circle cx="16" cy="16" r="3"/><path d="M9 3v2M9 13v2M3 9h2M13 9h2M16 10v2M16 20v2M10 16h2M20 16h2"/>'],
+userCog:[0,1.8,'<circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6"/><circle cx="17" cy="15" r="2.6"/><path d="M17 11v1.4M17 17.6V19M20.6 15h-1.4M15.8 15h-1.4M19.6 12.4l-1 1M15.4 16.6l-1 1M19.6 17.6l-1-1M15.4 13.4l-1-1"/>'],
+search:[0,1.8,'<circle cx="10.5" cy="10.5" r="6"/><path d="M20 20l-4.8-4.8"/>'],
+clipboard:[0,1.6,'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 011-1h4a1 1 0 011 1v1M8.5 13l2 2 4-4"/>'],
+shield:[0,1.6,'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>'],
+checkCircle:[0,1.8,'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/>'],
+star:[1,0,'<path d="M12 2.5l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.7 6 20l1.5-6.5-5-4.4 6.6-.6z"/>'],
+tools:[0,1.6,'<path d="M3 21l6-6M14 4l6 6-8 8-3-3-3 3-3-3 3-3 8-8z"/>'],
+users:[0,1.6,'<circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M2.5 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.6 1.9-4.7 4.4-5.2"/>'],
+phone:[1,0,'<path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.5 21.1 3 13.6 3 4.1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.3 0 .7-.2 1L6.6 10.8z"/>'],
+globe:[0,1.6,'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"/>'],
+pin:[1,0,'<path d="M12 2c-4 0-7 3-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>'],
+printer:[0,1.6,'<path d="M6 9V3.5h12V9M6 18H4.5A1.5 1.5 0 013 16.5v-5A1.5 1.5 0 014.5 10h15a1.5 1.5 0 011.5 1.5v5a1.5 1.5 0 01-1.5 1.5H18M6 14h12v6.5H6z"/>'],
+tag:[0,1.6,'<path d="M11.5 3.5H5A1.5 1.5 0 003.5 5v6.5c0 .4.15.78.44 1.06l8 8c.6.6 1.55.6 2.14 0l6.5-6.5c.6-.6.6-1.55 0-2.14l-8-8a1.5 1.5 0 00-1.06-.44z"/><circle cx="8" cy="8" r="1.4"/>']
+};
+function el(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=cls;}if(text!==undefined){e.textContent=text;}return e;}
+function icon(name){var d=ICONS[name];var s=el('span','aes-ic');var fill=d[0]?'currentColor':'none';var stroke=d[0]?'none':'currentColor';s.innerHTML='<svg viewBox="0 0 24 24" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+d[1]+'">'+d[2]+'<\/svg>';return s;}
+function placeholder(brand){
+var t=brand.replace(/&/g,'and');
+var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#f3f4f6"/><path d="M60 170l30-50c6-10 16-16 28-16h164c12 0 22 6 28 16l30 50v30H60z" fill="#d1d5db"/><circle cx="130" cy="205" r="22" fill="#6b7280"/><circle cx="290" cy="205" r="22" fill="#6b7280"/><text x="200" y="60" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#dc2626">'+t+'<\/text><\/svg>';
+return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function imgFor(item){return item.image?item.image:placeholder(item.brand);}
+var d=new Date();d.setMonth(d.getMonth()+2);
+var EXPIRY=d.toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});
+
+/* IMAGE FOLDER: apni uploaded images ka folder yahan daalo (trailing slash zaroor) */
+var BASE='/wp-content/uploads/2026/12/';
+
+var specials=[
+{image:BASE+'Silver-Porsche-in-a-Modern-Garage_9_11zon.png',brand:'PORSCHE',title:'MINOR SERVICE',price:'$389',suffix:'+ TAX',points:['Synthetic Oil (up to 7 qts)','OEM Oil Filter','Multi-Point Inspection','Tire Pressure Check','Top Off All Fluids','Reset Service Reminder'],tags:[['cog','Genuine Parts'],['userCog','Factory-Trained Technicians']],footer:'Excludes GT models. Cannot be combined with other offers.'},
+{image:BASE+'Dark-Blue-BMW-M-in-Workshop_2_11zon.png',brand:'BMW',title:'OIL SERVICE',price:'$229',suffix:'+ TAX',points:['Synthetic Oil (up to 8 qts)','OEM Oil Filter','Vehicle Check (25+ Points)','Tire Pressure Check','Top Off All Fluids','Reset Service Reminder'],tags:[['search','Digital Inspection'],['cog','Factory Diagnostics']],footer:'Excludes M models. Cannot be combined with other offers.'},
+{image:BASE+'Glossy-Black-Mercedes-in-Workshop_10_11zon.png',brand:'MERCEDES-BENZ',title:'SERVICE A',price:'$229',suffix:'+ TAX',points:['Synthetic Oil (up to 8 qts)','OEM Oil Filter','Multi-Point Inspection','Tire Pressure Check','Top Off All Fluids','Reset Service Reminder'],tags:[['cog','Genuine Parts'],['clipboard','Factory Diagnostics']],footer:'Excludes AMG models. Cannot be combined with other offers.'},
+{image:BASE+'Black-Mercedes-SUV-in-workshop_4_11zon.png',brand:'MERCEDES-BENZ',title:'SERVICE B',price:'$699',suffix:'+ TAX',points:['Synthetic Oil (up to 9 qts)','OEM Oil Filter','Air Filter Replacement','Cabin Filter Replacement','Brake Fluid Check','Multi-Point Inspection'],tags:[['cog','Genuine Parts'],['clipboard','Factory Diagnostics']],footer:'Excludes AMG models. Cannot be combined with other offers.'},
+{image:BASE+'Audi-S4-in-a-Professional-Workshop-1_11_11zon.png',brand:'AUDI',title:'FACTORY SCHEDULED',price:'$449',suffix:'+ TAX',save:'SAVE UP TO $100',points:['Synthetic Oil (up to 8 qts)','OEM Oil Filter','Factory Scheduled Service','Digital Vehicle Inspection','Top Off All Fluids','Reset Service Reminder'],tags:[['search','Digital Inspection'],['cog','Genuine Parts']],footer:'Excludes S, RS and R8 models. Cannot be combined with other offers.'},
+{image:BASE+'Silver-Land-Rover-in-Modern-Garage-1_8_11zon.png',brand:'LAND ROVER',title:'OIL SERVICE',price:'$279',suffix:'+ TAX',points:['Synthetic Oil (up to 8 qts)','OEM Oil Filter','Multi-Point Inspection','Top Off All Fluids','Tire Pressure Check','Reset Service Reminder'],tags:[['cog','Genuine Parts'],['clipboard','Factory Diagnostics']],footer:'Excludes SVR models. Cannot be combined with other offers.'},
+{image:BASE+'Alfa-Romeo-Stelvio-Alignment-Workshop_12_11zon.png',brand:'HUNTER ELITE',title:'4-WHEEL ALIGNMENT',price:'$250',suffix:'',points:['Computerized 4-Wheel Alignment','Set to Factory Specifications','Inspect Suspension','Includes Test Drive'],tags:[['cogs','Hunter Elite Equipment'],['checkCircle','Precision Results']],footer:'Most vehicles. Cannot be combined with other offers.'},
+{image:BASE+'Drilled-Rotor-and-Red-Brembo-Caliper_1_11zon.png',brand:'BRAKE FLUID',title:'EXCHANGE',price:'$229',suffix:'+ TAX',points:['Complete Brake Fluid Exchange','Factory Approved DOT 4 Fluid','Pressure Bleed System','Inspect Brakes and Rotors','Check For Leaks','Road Test'],tags:[['shield','Safety First'],['checkCircle','Factory Approved']],footer:'Most European vehicles. Cannot be combined with other offers.'},
+{image:BASE+'Black-Mercedes-E-Class-in-Workshop_13_11zon.png',brand:'NEW CUSTOMER SPECIAL',title:'ANY REPAIR OVER $1,500',price:'$100 OFF',suffix:'',points:['Factory-Level Service You Can Trust','Expert Technicians','Genuine or OEM Parts','Digital Inspection Included'],tags:[['star','Thank You For Choosing Us!']],footer:'Must present offer when service order is opened. Cannot be combined with other offers.'}
+];
+var benefits=[
+['tools','FACTORY-LEVEL DIAGNOSTICS','Advanced diagnostic equipment for accurate results.'],
+['clipboard','DIGITAL VEHICLE INSPECTIONS','Photos and reports sent directly to your phone or email.'],
+['cogs','GENUINE OR OEM QUALITY PARTS','We use only the highest quality parts for your vehicle.'],
+['shield','2 YEAR / 24,000 MILE WARRANTY','On most parts and labor for your peace of mind.'],
+['users','FAMILY OWNED SINCE 1997','Proudly serving the San Ramon community for over 27 years.']
+];
+function printCard(item){
+var old=document.getElementById('aes-print-area');
+if(old){old.parentNode.removeChild(old);}
+var a=el('div');a.id='aes-print-area';
+var im=el('img');im.src=imgFor(item);im.alt=item.brand;a.appendChild(im);
+a.appendChild(el('h1','',item.brand));
+a.appendChild(el('h2','',item.title));
+a.appendChild(el('div','pp',item.price+(item.suffix?' '+item.suffix:'')));
+var ul=el('ul');
+item.points.forEach(function(p){ul.appendChild(el('li','',p));});
+a.appendChild(ul);
+a.appendChild(el('p','pe','Offer Expires: '+EXPIRY));
+a.appendChild(el('p','pf',item.footer));
+document.body.appendChild(a);
+document.body.classList.add('aes-printing');
+var done=function(){document.body.classList.remove('aes-printing');if(a.parentNode){a.parentNode.removeChild(a);}window.removeEventListener('afterprint',done);};
+window.addEventListener('afterprint',done);
+setTimeout(function(){window.print();},150);
+}
+var grid=document.getElementById('aes-cards');
+specials.forEach(function(item){
+var card=el('div','aes-card');
+var top=el('div','aes-card-top');
+var imgBox=el('div','aes-card-img');
+var im=el('img');im.src=imgFor(item);im.alt=item.brand;
+im.onerror=function(){im.onerror=null;im.src=placeholder(item.brand);};
+imgBox.appendChild(im);
+var body=el('div','aes-card-body');
+body.appendChild(el('p','aes-brand',item.brand));
+body.appendChild(el('h3','aes-title2',item.title));
+var pr=el('div','aes-price-row');
+pr.appendChild(el('span','aes-price',item.price));
+if(item.suffix){pr.appendChild(el('span','aes-suffix',item.suffix));}
+body.appendChild(pr);
+if(item.save){body.appendChild(el('div','aes-save',item.save));}
+var pts=el('div','aes-points');
+item.points.forEach(function(p){
+var row=el('div','aes-point');
+row.appendChild(el('span','dot','\u2022'));
+row.appendChild(el('span','',p));
+pts.appendChild(row);
+});
+body.appendChild(pts);
+top.appendChild(imgBox);top.appendChild(body);
+var foot=el('div','aes-card-footer');
+var tags=el('div','aes-tags');
+item.tags.forEach(function(t){
+var tg=el('div','aes-tag');
+tg.appendChild(icon(t[0]));
+tg.appendChild(el('span','',t[1]));
+tags.appendChild(tg);
+});
+foot.appendChild(tags);
+foot.appendChild(el('div','aes-expiry','Offer Expires: '+EXPIRY));
+foot.appendChild(el('div','aes-foot-text',item.footer));
+var btns=el('div','aes-btn-row');
+var bp=el('button','aes-btn print');bp.type='button';
+bp.appendChild(icon('printer'));bp.appendChild(document.createTextNode(' Print Coupon'));
+bp.onclick=function(){printCard(item);};
+var br=el('button','aes-btn redeem');br.type='button';
+br.appendChild(icon('tag'));br.appendChild(document.createTextNode(' Redeem Now'));
+br.onclick=function(){window.location.href=PHONE_TEL;};
+btns.appendChild(bp);btns.appendChild(br);
+foot.appendChild(btns);
+card.appendChild(top);card.appendChild(foot);
+grid.appendChild(card);
+});
+var bw=document.getElementById('aes-benefits');
+benefits.forEach(function(b){
+var x=el('div','aes-benefit');
+x.appendChild(icon(b[0]));
+x.appendChild(el('h3','',b[1]));
+x.appendChild(el('p','',b[2]));
+bw.appendChild(x);
+});
+var cw=document.getElementById('aes-contact-inner');
+[['phone','(925) 552-7990'],['globe','autowerkseuropean.com'],['pin','2141 San Ramon Valley Blvd., San Ramon, CA 94583']].forEach(function(c){
+var x=el('div','aes-contact-item');
+x.appendChild(icon(c[0]));
+x.appendChild(el('span','',c[1]));
+cw.appendChild(x);
+});
+})();
+</script>
