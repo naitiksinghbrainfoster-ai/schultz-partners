@@ -25,74 +25,14 @@ import {
   translateAdminText,
 } from "@/lib/admin-language";
 
-function safeSpacing(value: string) {
-  const spacing = value.trim();
-  return /^-?\d+(?:\.\d+)?(?:px|pt|em|rem|%)$/i.test(spacing) ||
-    /^\d+(?:\.\d+)?$/.test(spacing) ||
-    spacing === "normal"
-    ? spacing
-    : null;
-}
-
-function spacingAttributes() {
-  return {
-    marginTop: {
-      default: null,
-      parseHTML: (element: HTMLElement) =>
-        safeSpacing(
-          element.style.marginTop ||
-            element.style.getPropertyValue("mso-para-margin-before"),
-        ),
-      renderHTML: (attributes: Record<string, unknown>) => {
-        const value = attributes.marginTop;
-        return typeof value === "string" ? { style: `margin-top: ${value}` } : {};
-      },
-    },
-    marginBottom: {
-      default: null,
-      parseHTML: (element: HTMLElement) =>
-        safeSpacing(
-          element.style.marginBottom ||
-            element.style.getPropertyValue("mso-para-margin-after"),
-        ),
-      renderHTML: (attributes: Record<string, unknown>) => {
-        const value = attributes.marginBottom;
-        return typeof value === "string"
-          ? { style: `margin-bottom: ${value}` }
-          : {};
-      },
-    },
-    lineHeight: {
-      default: null,
-      parseHTML: (element: HTMLElement) =>
-        safeSpacing(
-          element.style.lineHeight ||
-            element.style.getPropertyValue("mso-line-height-alt"),
-        ),
-      renderHTML: (attributes: Record<string, unknown>) => {
-        const value = attributes.lineHeight;
-        return typeof value === "string" ? { style: `line-height: ${value}` } : {};
-      },
-    },
-  };
-}
-
 const editorExtensions = [
   StarterKit.configure({
     heading: false,
     link: false,
     paragraph: false,
   }),
-  Paragraph.extend({
-    addAttributes() {
-      return { ...this.parent?.(), ...spacingAttributes() };
-    },
-  }),
-  Heading.extend({
-    addAttributes() {
-      return { ...this.parent?.(), ...spacingAttributes() };
-    },
-  }),
+  Paragraph,
+  Heading,
   Link.configure({
     openOnClick: false,
     isAllowedUri: (href) => isSafeBlogLink(href),
@@ -103,29 +43,6 @@ const editorExtensions = [
   TableHeader,
   TableCell,
 ];
-
-function copyWordStyles(source: HTMLElement, target: HTMLElement) {
-  const alignment = source.style.textAlign.toLowerCase();
-  if (["left", "center", "right", "justify"].includes(alignment)) {
-    target.style.textAlign = alignment;
-  }
-
-  const margins: Array<[string, string, string]> = [
-    ["margin-top", "margin-top", "mso-para-margin-before"],
-    ["margin-bottom", "margin-bottom", "mso-para-margin-after"],
-    ["line-height", "line-height", "mso-line-height-alt"],
-  ];
-
-  margins.forEach(([property, cssName, wordName]) => {
-    const value =
-      source.style.getPropertyValue(property) ||
-      source.style.getPropertyValue(wordName);
-    const safeValue = safeSpacing(value);
-    if (safeValue) {
-      target.style.setProperty(cssName, safeValue);
-    }
-  });
-}
 
 function wordHeadingLevel(paragraph: HTMLParagraphElement) {
   const source = `${paragraph.className} ${paragraph.getAttribute("style") ?? ""}`;
@@ -194,7 +111,6 @@ function convertWordLists(container: HTMLElement, parsed: Document) {
 
       const listItem = parsed.createElement("li");
       const listParagraph = parsed.createElement("p");
-      copyWordStyles(paragraph, listParagraph);
       while (paragraph.firstChild) {
         listParagraph.appendChild(paragraph.firstChild);
       }
@@ -252,13 +168,6 @@ function applyWordStyles(parsed: Document) {
   }
 
   const propertyMap: Record<string, string> = {
-    "text-align": "text-align",
-    "margin-top": "margin-top",
-    "mso-para-margin-before": "margin-top",
-    "margin-bottom": "margin-bottom",
-    "mso-para-margin-after": "margin-bottom",
-    "line-height": "line-height",
-    "mso-line-height-alt": "line-height",
     "font-weight": "font-weight",
     "mso-bidi-font-weight": "font-weight",
     "font-style": "font-style",
@@ -283,13 +192,6 @@ function applyWordStyles(parsed: Document) {
         return;
       }
 
-      if (targetProperty === "text-align") {
-        if (["left", "center", "right", "justify"].includes(value.toLowerCase())) {
-          element.style.setProperty(targetProperty, value.toLowerCase());
-        }
-        return;
-      }
-
       if (targetProperty === "font-weight") {
         if (/^(bold|[6-9]00)$/i.test(value)) {
           element.style.fontWeight = value;
@@ -302,11 +204,6 @@ function applyWordStyles(parsed: Document) {
           element.style.fontStyle = value;
         }
         return;
-      }
-
-      const safeValue = safeSpacing(value);
-      if (safeValue) {
-        element.style.setProperty(targetProperty, safeValue);
       }
     });
   });
@@ -355,7 +252,7 @@ function preserveWordInlineFormatting(parsed: Document) {
 }
 
 function transformWordPaste(html: string) {
-  if (!/(?:class\s*=\s*["']?[^>"']*\bmso|mso-list|xmlns:[ow]\s*=|<table\b|<a\b|<button\b|v:(?:shape|rect|roundrect))/i.test(html)) {
+  if (!/(?:class\s*=\s*["']?[^>"']*\bmso|mso-list|xmlns:[ow]\s*=|style\s*=|<table\b|<a\b|<button\b|v:(?:shape|rect|roundrect))/i.test(html)) {
     return html;
   }
 
@@ -466,13 +363,16 @@ function transformWordPaste(html: string) {
     const level = wordHeadingLevel(paragraph);
     if (level) {
       const heading = parsed.createElement(`h${level}`);
-      copyWordStyles(paragraph, heading);
       heading.innerHTML = paragraph.innerHTML;
       paragraph.replaceWith(heading);
     }
   });
 
   convertWordLists(parsed.body, parsed);
+  parsed.body.querySelectorAll<HTMLElement>("[style], [class]").forEach((element) => {
+    element.removeAttribute("style");
+    element.removeAttribute("class");
+  });
 
   return parsed.body.innerHTML;
 }

@@ -18,21 +18,17 @@ function nodeStyle(node: BlogNode): CSSProperties {
     style.textAlign = attrs.textAlign;
   }
 
-  if (typeof attrs.marginTop === "string") {
-    style.marginTop = attrs.marginTop;
-  }
-  if (typeof attrs.marginBottom === "string") {
-    style.marginBottom = attrs.marginBottom;
-  }
-  if (typeof attrs.lineHeight === "string") {
-    style.lineHeight = attrs.lineHeight;
-  }
-
   return style;
 }
 
+function hasText(node: BlogNode): boolean {
+  return Boolean(node.text?.trim()) || Boolean(node.content?.some(hasText));
+}
+
 function renderText(node: BlogNode): ReactNode {
-  let content: ReactNode = node.text ?? "";
+  let content: ReactNode = (node.text ?? "")
+    .replace(/\u00a0/g, " ")
+    .replace(/[ \t]{2,}/g, " ");
 
   for (const mark of node.marks ?? []) {
     if (mark.type === "bold") {
@@ -78,7 +74,7 @@ function renderNode(node: BlogNode, key: number): ReactNode {
 
   if (node.type === "paragraph") {
     return (
-      <p className="whitespace-pre-wrap" key={key} style={style}>
+      <p key={key} style={style}>
         {children}
       </p>
     );
@@ -190,9 +186,14 @@ export default function RichTextContent({
 }: {
   document: BlogDocument;
 }) {
+  const content = document.content.filter(
+    (node) =>
+      !["paragraph", "heading"].includes(node.type) || hasText(node),
+  );
+
   return (
     <div className="mt-8 space-y-5 text-base leading-8 text-brand-darkmuted">
-      {document.content.map((node, index) => renderNode(node, index))}
+      {content.map((node, index) => renderNode(node, index))}
     </div>
   );
 }

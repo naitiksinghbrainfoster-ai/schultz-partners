@@ -88,20 +88,6 @@ export function isSafeBlogLink(value: unknown): value is string {
   return true;
 }
 
-function safeSpacing(value: unknown, allowUnitless = false) {
-  if (typeof value !== "string") {
-    return null;
-  }
-
-  const spacing = value.trim();
-  const validLength = /^-?\d+(?:\.\d+)?(?:px|pt|em|rem|%)$/i.test(spacing);
-  const validLineHeight =
-    spacing === "normal" ||
-    (allowUnitless && /^\d+(?:\.\d+)?$/.test(spacing));
-
-  return validLength || validLineHeight ? spacing : null;
-}
-
 function normalizeMarks(value: unknown): BlogMark[] {
   if (!Array.isArray(value)) {
     return [];
@@ -132,6 +118,10 @@ function normalizeMarks(value: unknown): BlogMark[] {
   });
 }
 
+function hasNodeText(node: BlogNode): boolean {
+  return Boolean(node.text?.trim()) || Boolean(node.content?.some(hasNodeText));
+}
+
 function normalizeChildren(values: unknown[]): BlogNode[] {
   return values.flatMap((value): BlogNode[] => {
     const node = normalizeNode(value);
@@ -142,7 +132,10 @@ function normalizeChildren(values: unknown[]): BlogNode[] {
     return isRecord(value) && Array.isArray(value.content)
       ? normalizeChildren(value.content)
       : [];
-  });
+  }).filter(
+    (node) =>
+      !["paragraph", "heading"].includes(node.type) || hasNodeText(node),
+  );
 }
 
 function normalizeNode(value: unknown): BlogNode | null {
@@ -194,13 +187,6 @@ function normalizeNode(value: unknown): BlogNode | null {
       attrs.textAlign = alignment;
     }
 
-    const marginTop = safeSpacing(value.attrs.marginTop);
-    const marginBottom = safeSpacing(value.attrs.marginBottom);
-    const lineHeight = safeSpacing(value.attrs.lineHeight, true);
-    if (marginTop) attrs.marginTop = marginTop;
-    if (marginBottom) attrs.marginBottom = marginBottom;
-    if (lineHeight) attrs.lineHeight = lineHeight;
-
     if (type === "heading") {
       const level = value.attrs.level;
       attrs.level =
@@ -224,6 +210,38 @@ function normalizeNode(value: unknown): BlogNode | null {
   }
 
   return node;
+}
+
+function normalizeHeadingHierarchy(content: BlogNode[]) {
+  let firstLevel = Number.POSITIVE_INFINITY;
+
+  const findFirstLevel = (node: BlogNode) => {
+    if (node.type === "heading" && typeof node.attrs?.level === "number") {
+      firstLevel = Math.min(firstLevel, node.attrs.level);
+    }
+    node.content?.forEach(findFirstLevel);
+  };
+  content.forEach(findFirstLevel);
+
+  if (!Number.isFinite(firstLevel) || firstLevel <= 1) {
+    return content;
+  }
+
+  const levelOffset = firstLevel - 1;
+  const shiftLevels = (node: BlogNode): BlogNode => ({
+    ...node,
+    ...(node.type === "heading"
+      ? {
+          attrs: {
+            ...node.attrs,
+            level: Math.max(1, Number(node.attrs?.level ?? 1) - levelOffset),
+          },
+        }
+      : {}),
+    ...(node.content ? { content: node.content.map(shiftLevels) } : {}),
+  });
+
+  return content.map(shiftLevels);
 }
 
 function textContentNodes(text: string): BlogNode[] {
@@ -262,7 +280,9 @@ export function parseBlogContent(body: string): BlogDocument {
       parsed.type === "doc" &&
       Array.isArray(parsed.content)
     ) {
-      const content = normalizeChildren(parsed.content);
+      const content = normalizeHeadingHierarchy(
+        normalizeChildren(parsed.content),
+      );
 
       return {
         type: "doc",
