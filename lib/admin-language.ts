@@ -172,7 +172,7 @@ const germanTranslations: Record<string, string> = {
   "Short description": "Kurzbeschreibung",
   "Article content": "Artikelinhalt",
   "Cover image URL": "URL des Titelbilds",
-  "Upload cover image (optional, max 5 MB)": "Titelbild hochladen (optional, max. 5 MB)",
+  "Upload cover image (optional, max 10 MB)": "Titelbild hochladen (optional, max. 10 MB)",
   "Cover image alt text": "Alternativtext des Titelbilds",
   "Sort order": "Sortierung",
   "Saving...": "Wird gespeichert...",
@@ -218,7 +218,7 @@ const germanTranslations: Record<string, string> = {
   "Google for Jobs markup is added only when the work location, country, and original publication date are provided.":
     "Google-for-Jobs-Auszeichnungen werden nur ergänzt, wenn Arbeitsort, Land und ursprüngliches Veröffentlichungsdatum angegeben sind.",
   "Image URL or site image path": "Bild-URL oder Website-Bildpfad",
-  "Upload image (optional, max 5 MB)": "Bild hochladen (optional, max. 5 MB)",
+  "Upload image (optional, max 10 MB)": "Bild hochladen (optional, max. 10 MB)",
   "Published on the website": "Auf der Website veröffentlicht",
   "Uncheck to keep this role saved in admin without showing it publicly.":
     "Deaktivieren, um die Stelle im Admin zu speichern, ohne sie öffentlich anzuzeigen.",
@@ -358,7 +358,7 @@ const germanTranslations: Record<string, string> = {
   "Sort order must be a non-negative whole number.":
     "Die Sortierung muss eine nicht negative ganze Zahl sein.",
   "Use a JPG, PNG, WebP, or GIF image.": "Verwenden Sie ein JPG-, PNG-, WebP- oder GIF-Bild.",
-  "Images must be 5 MB or smaller.": "Bilder dürfen höchstens 5 MB groß sein.",
+  "Images must be 10 MB or smaller.": "Bilder dürfen höchstens 10 MB groß sein.",
   "Enter a value or upload an image.": "Geben Sie einen Wert ein oder laden Sie ein Bild hoch.",
   "Content saved.": "Inhalt gespeichert.",
   "Use a lowercase URL slug with letters, numbers, and hyphens.":

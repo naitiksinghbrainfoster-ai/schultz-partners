@@ -73,7 +73,7 @@ function checkUpload(file: File) {
     return "Upload a JPG, JPEG, PNG, WebP, GIF, or SVG image.";
   }
   if (file.size === 0 || file.size > MAX_MEDIA_FILE_SIZE) {
-    return "Images must be between 1 byte and 5 MB.";
+    return "Images must be between 1 byte and 10 MB.";
   }
   return null;
 }

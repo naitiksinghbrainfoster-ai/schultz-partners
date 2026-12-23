@@ -4,7 +4,7 @@ import {
   type Element as XmlElement,
 } from "@xmldom/xmldom";
 
-export const MAX_MEDIA_FILE_SIZE = 5 * 1024 * 1024;
+export const MAX_MEDIA_FILE_SIZE = 10 * 1024 * 1024;
 
 export const MEDIA_TYPES: Record<
   string,
@@ -164,7 +164,7 @@ function sanitizeSvg(source: string) {
 
 export async function validateMediaUpload(file: File) {
   if (file.size === 0 || file.size > MAX_MEDIA_FILE_SIZE) {
-    throw new Error("Images must be between 1 byte and 5 MB.");
+    throw new Error("Images must be between 1 byte and 10 MB.");
   }
 
   const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();

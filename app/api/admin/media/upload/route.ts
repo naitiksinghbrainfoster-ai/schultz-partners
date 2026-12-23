@@ -16,12 +16,12 @@ import {
   uploadMediaAsset,
   type UploadedMediaAsset,
 } from "@/lib/media-upload";
+import { MAX_MEDIA_FILE_SIZE } from "@/lib/media-validation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
-const MAX_REQUEST_SIZE = MAX_FILE_SIZE + 64 * 1024;
+const MAX_REQUEST_SIZE = MAX_MEDIA_FILE_SIZE + 64 * 1024;
 
 function getUploadErrorStatus(message: string) {
   return message.startsWith("Images must") ||
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
 
   if (Number(request.headers.get("content-length") ?? 0) > MAX_REQUEST_SIZE) {
     return NextResponse.json(
-      { error: "Images must be 5 MB or smaller." },
+      { error: "Images must be 10 MB or smaller." },
       { status: 413 },
     );
   }

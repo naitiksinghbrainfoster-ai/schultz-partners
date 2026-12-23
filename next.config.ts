@@ -8,8 +8,9 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
 const nextConfig: NextConfig = {
   devIndicators: false,
   experimental: {
+    proxyClientMaxBodySize: "11mb",
     serverActions: {
-      bodySizeLimit: "6mb",
+      bodySizeLimit: "11mb",
     },
   },
   trailingSlash: true,

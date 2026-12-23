@@ -440,9 +440,22 @@ export async function getMediaGalleryData(
   ].sort((a, b) => a.localeCompare(b));
 
   return {
-    assets: [...websiteAssets, ...storageAssets].sort((a, b) =>
-      a.fileName.localeCompare(b.fileName),
-    ),
+    assets: [...websiteAssets, ...storageAssets].sort((a, b) => {
+      if (a.source !== b.source) {
+        return a.source === "storage" ? -1 : 1;
+      }
+
+      if (a.source === "storage" && b.source === "storage") {
+        const aUploadedAt = Date.parse(a.updatedAt ?? "");
+        const bUploadedAt = Date.parse(b.updatedAt ?? "");
+        const uploadTimeDifference =
+          (Number.isFinite(bUploadedAt) ? bUploadedAt : 0) -
+          (Number.isFinite(aUploadedAt) ? aUploadedAt : 0);
+        if (uploadTimeDifference !== 0) return uploadTimeDifference;
+      }
+
+      return a.fileName.localeCompare(b.fileName);
+    }),
     folders,
     storageFolders,
   };

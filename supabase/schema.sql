@@ -729,7 +729,7 @@ values (
   'site-media',
   'site-media',
   true,
-  5242880,
+  10485760,
   array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml']
 )
 on conflict (id) do update
@@ -742,7 +742,7 @@ values (
   'website-media',
   'website-media',
   true,
-  5242880,
+  10485760,
   array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml']
 )
 on conflict (id) do update

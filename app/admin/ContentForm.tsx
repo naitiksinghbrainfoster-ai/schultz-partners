@@ -168,7 +168,7 @@ export default function ContentForm({
       {(!preset || contentType === "image") && (
         <div>
           <label className="mb-1.5 block text-xs font-semibold text-[#44474c]" htmlFor={`upload-${formId}`}>
-            {translateAdminText(language, "Upload image (optional, max 5 MB)")}
+            {translateAdminText(language, "Upload image (optional, max 10 MB)")}
           </label>
           <input
             accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"

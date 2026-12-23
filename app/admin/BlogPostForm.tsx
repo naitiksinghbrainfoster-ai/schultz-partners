@@ -182,7 +182,7 @@ export default function BlogPostForm({
       />
       <div>
         <label className="mb-1.5 block text-xs font-semibold text-[#44474c]" htmlFor={`blog-upload-${post?.id ?? "new"}`}>
-          {translateAdminText(language, "Upload cover image (optional, max 5 MB)")}
+          {translateAdminText(language, "Upload cover image (optional, max 10 MB)")}
         </label>
         <input
           accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
