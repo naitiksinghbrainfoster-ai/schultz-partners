@@ -24,6 +24,20 @@ body {
   top: 0 !important;
 }
 
+body {
+  -ms-overflow-style: scrollbar;
+}
+
+#pe_badge_fxmwwjmk {
+  z-index: 49 !important;
+}
+
+@media (max-width: 991.99px) {
+  #pe_badge_fxmwwjmk {
+    display: none !important;
+  }
+}
+
 #goog-gt-tt,
 .goog-te-balloon-frame {
   display: none !important;

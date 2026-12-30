@@ -2,113 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import GoogleTranslateSwitch from "./GoogleTranslateSwitch";
+import { headerMenuGroups, type MenuGroup, type MenuLink } from "@/lib/site-navigation";
 
-type MenuLink = {
-  label: string;
-  href: string;
-  children?: MenuLink[];
+type DynamicNavigationLink = {
+  pageId: string;
+  title: string;
+  path: string;
+  parent: string;
 };
-
-type MenuGroup = {
-  id: string;
-  label: string;
-  href: string;
-  overviewLabel?: string;
-  links: MenuLink[];
-};
-
-const menuGroups: MenuGroup[] = [
-  {
-    id: "unternehmensberatung",
-    label: "Unternehmensberatung",
-    href: "/unternehmensberatung",
-    links: [
-      {
-        label: "Strategieberatung & operative Umsetzung",
-        href: "/unternehmensberatung/strategieberatung-operative-umsetzung",
-      },
-      {
-        label: "Restrukturierungsberatung",
-        href: "/unternehmensberatung/restrukturierungsberatung/",
-      },
-      {
-        label: "Post Merger Integration",
-        href: "/unternehmensberatung/post-merger-integration",
-        children: [
-          {
-            label: "Post Merger Integration Phasenmodell nach Schultz & Partner",
-            href: "/unternehmensberatung/post-merger-integration/post-merger-integration-phasenmodell-nach-schultz-partner",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "personalberatung",
-    label: "Personalberatung",
-    href: "/personalberatung",
-    links: [
-      {
-        label: "Headhunter",
-        href: "/personalberatung/headhunter",
-        children: [
-          {
-            label: "Headhunter Bremen",
-            href: "/personalberatung/headhunter/headhunter-bremen",
-          },
-          {
-            label: "Headhunter Hamburg",
-            href: "/personalberatung/headhunter/headhunter-hamburg",
-          },
-        ],
-      },
-      {
-        label: "Executive Search",
-        href: "/personalberatung/executive-search",
-      },
-      {
-        label: "HR-Management",
-        href: "/personalberatung/hr-management",
-      },
-    ],
-  },
-  {
-    id: "karriereberatung",
-    label: "Karriereberatung",
-    href: "/personalberatung/karriereberatung",
-    overviewLabel: "Karriereberatung / Coaching",
-    links: [
-      {
-        label: "Belohnungsmatrix in der Karriereberatung nach Schultz & Partner",
-        href: "/personalberatung/karriereberatung/belohnungsmatrix-in-der-karriereberatung-nach-schultz-partner",
-      },
-    ],
-  },
-  {
-    id: "ueber-uns",
-    label: "Über uns",
-    href: "/#12-unsere-haltung",
-    overviewLabel: "Über Schultz & Partner",
-    links: [
-      {
-        label: "Blog",
-        href: "/ueber-uns/blog",
-      },
-      {
-        label: "Philosophie",
-        href: "/philosophie",
-      },
-      {
-        label: "Senior Partner",
-        href: "/senior-partner",
-      },
-      {
-        label: "Stellenanzeigen",
-        href: "/ueber-uns/stellenanzeigen",
-      },
-    ],
-  },
-];
 
 function MenuLinks({
   links,
@@ -148,12 +49,25 @@ function MenuLinks({
   );
 }
 
-export default function HeaderNavigation() {
+export default function HeaderNavigation({
+  dynamicLinks = [],
+}: {
+  dynamicLinks?: DynamicNavigationLink[];
+}) {
   const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMobileMenu, setOpenMobileMenu] = useState<string | null>(null);
   const navigationRef = useRef<HTMLDivElement>(null);
   const pointerOpenedMenuRef = useRef<string | null>(null);
+  const menuGroups = headerMenuGroups.map((menu) => {
+    const additions = dynamicLinks
+      .filter((link) => link.parent === menu.id)
+      .filter((link) => !menu.links.some((item) => item.href === link.path))
+      .map((link) => ({ label: link.title, href: link.path }));
+    return additions.length
+      ? { ...menu, links: [...menu.links, ...additions] }
+      : menu;
+  });
 
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
@@ -389,6 +303,13 @@ export default function HeaderNavigation() {
             onClick={closeMenus}
           >
             Referenzen
+          </a>
+          <a
+            className="block border-b border-brand-border/70 py-3 text-sm font-bold text-brand-navy"
+            href="/ebooks"
+            onClick={closeMenus}
+          >
+            E-Book
           </a>
           {menuGroups.slice(3).map(renderMobileMenuGroup)}
           <a

@@ -11,6 +11,7 @@ const germanTranslations: Record<string, string> = {
   Pages: "Seiten",
   "Website pages": "Website-Seiten",
   "Blog articles": "Blogartikel",
+  "E-Book Management": "E-Book-Verwaltung",
   "Media Gallery": "Mediengalerie",
   "Apply the media gallery migrations:": "Wenden Sie diese Mediengalerie-Migrationen an:",
   "Select from gallery": "Aus Galerie wählen",

@@ -1,23 +1,46 @@
 import HeaderNavigation from "./HeaderNavigation";
 import { homeCopy } from "@/lib/home-copy";
+import { getPublishedDynamicNavigation } from "@/lib/dynamic-page-navigation";
 
-export default function Header({ content = {} }: { content?: Record<string, string> }) {
+export default async function Header({
+  content = {},
+}: {
+  content?: Record<string, string>;
+}) {
   const text = (key: string, fallback: string) => homeCopy(content, `home.header.${key}`, fallback);
   const hamburgPhone = text("hamburg_phone", "040 - 85 37 22 26");
   const bremenPhone = text("bremen_phone", "0421 - 24 43 039");
   const phoneHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+  const dynamicLinks = await getPublishedDynamicNavigation("header");
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300">
       <div className="w-full bg-[#0A192F] backdrop-blur-md border-b border-white/10 text-slate-300 text-xs hidden sm:block py-1.5 transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end gap-6">
-          <a className="flex items-center gap-1.5 hover:text-white transition-colors" href={phoneHref(hamburgPhone)}>
-            <span className="material-symbols-outlined text-sm text-brand-gold">call</span>
-            <span>{text("hamburg_phone_label", "Hamburg")}: {hamburgPhone}</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end gap-3 sm:gap-4 xl:gap-6">
+          <a
+            className="flex items-center gap-1.5 font-semibold text-brand-gold transition-colors hover:text-white"
+            href="/ebooks/"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">
+              menu_book
+            </span>
+            <span>E-Book</span>
           </a>
-          <a className="flex items-center gap-1.5 hover:text-white transition-colors" href={phoneHref(bremenPhone)}>
+          <a
+            aria-label={`${text("hamburg_phone_label", "Hamburg")}: ${hamburgPhone}`}
+            className="flex items-center gap-1.5 hover:text-white transition-colors"
+            href={phoneHref(hamburgPhone)}
+          >
             <span className="material-symbols-outlined text-sm text-brand-gold">call</span>
-            <span>{text("bremen_phone_label", "Bremen")}: {bremenPhone}</span>
+            <span className="hidden md:inline">{text("hamburg_phone_label", "Hamburg")}: {hamburgPhone}</span>
+          </a>
+          <a
+            aria-label={`${text("bremen_phone_label", "Bremen")}: ${bremenPhone}`}
+            className="flex items-center gap-1.5 hover:text-white transition-colors"
+            href={phoneHref(bremenPhone)}
+          >
+            <span className="material-symbols-outlined text-sm text-brand-gold">call</span>
+            <span className="hidden md:inline">{text("bremen_phone_label", "Bremen")}: {bremenPhone}</span>
           </a>
         </div>
       </div>
@@ -33,7 +56,14 @@ export default function Header({ content = {} }: { content?: Record<string, stri
               </div>
             </div>
           </a>
-          <HeaderNavigation />
+          <HeaderNavigation
+            dynamicLinks={dynamicLinks.map((page) => ({
+              pageId: page.page_id,
+              title: page.title,
+              path: page.page_path,
+              parent: page.navigation_parent,
+            }))}
+          />
         </div>
       </div>
     </header>

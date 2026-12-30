@@ -40,6 +40,16 @@ export async function generateMetadata({
       seoMetadata ?? {
         title: `${post.title} | Schultz & Partner`,
         description: post.excerpt || post.title,
+        keywords: [
+          post.category,
+          post.title,
+          "Schultz & Partner",
+          "Unternehmensberatung",
+          "Personalberatung",
+          "Headhunting",
+        ].filter((keyword): keyword is string =>
+          Boolean(keyword?.trim()),
+        ),
       },
     ),
   );

@@ -28,6 +28,63 @@ create table if not exists public.site_pages (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.dynamic_pages (
+  page_id text primary key,
+  page_path text not null unique,
+  parent_path text not null,
+  title text not null,
+  is_published boolean not null default false,
+  navigation_placement text not null default 'none',
+  navigation_parent text,
+  published_sections jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  constraint dynamic_pages_page_id_format
+    check (page_id ~ '^dynamic_[a-f0-9-]{36}$'),
+  constraint dynamic_pages_path_format
+    check (
+      page_path ~ '^/[a-z0-9]+(-[a-z0-9]+)*(?:/[a-z0-9]+(-[a-z0-9]+)*)*$'
+    )
+);
+
+alter table public.dynamic_pages
+    add column if not exists navigation_placement text not null default 'none',
+    add column if not exists navigation_parent text;
+
+alter table public.dynamic_pages
+    drop constraint if exists dynamic_pages_navigation_placement_check;
+alter table public.dynamic_pages
+    add constraint dynamic_pages_navigation_placement_check
+    check (
+      (navigation_placement = 'none' and navigation_parent is null)
+      or (
+        navigation_placement = 'header'
+        and navigation_parent in (
+          'unternehmensberatung',
+          'personalberatung',
+          'karriereberatung',
+          'ueber-uns'
+        )
+      )
+      or (
+        navigation_placement = 'footer'
+        and navigation_parent in (
+          'service.0',
+          'service.1',
+          'service.2',
+          'service.3',
+          'service.4',
+          'service.5'
+        )
+      )
+    );
+
+create table if not exists public.dynamic_page_drafts (
+    page_id text primary key
+      references public.dynamic_pages (page_id) on delete cascade,
+    sections jsonb not null default '{}'::jsonb,
+    updated_at timestamptz not null default now()
+);
+
 create table if not exists public.site_seo_metadata (
   page_path text primary key,
   title text not null,
@@ -86,6 +143,46 @@ create table if not exists public.job_posts (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.ebooks (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique
+    check (length(slug) <= 100 and slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  title text not null check (length(trim(title)) between 1 and 200),
+  short_description text not null check (length(trim(short_description)) between 1 and 500),
+  full_description text not null check (length(full_description) <= 100000),
+  key_information text not null default '' check (length(key_information) <= 5000),
+  cover_image text not null check (length(cover_image) <= 2048),
+  button_text text not null default 'Jetzt kaufen'
+    check (length(trim(button_text)) between 1 and 100),
+  checkout_url text not null default '' check (length(checkout_url) <= 2048),
+  pdf_storage_path text,
+  price_cents integer not null default 0 check (price_cents >= 0),
+  currency text not null default 'EUR'
+    check (currency = 'EUR'),
+  is_published boolean not null default false,
+  sort_order integer not null default 0 check (sort_order >= 0),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.ebook_orders (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete restrict,
+  ebook_id uuid references public.ebooks (id) on delete set null,
+  customer_name text not null default '',
+  customer_email text not null default '',
+  amount_cents integer not null check (amount_cents >= 0),
+  currency text not null check (currency = 'EUR'),
+  payment_status text not null default 'pending'
+    check (payment_status in ('pending', 'successful', 'failed', 'refunded')),
+  payment_provider text,
+  provider_reference text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  paid_at timestamptz,
+  unique (payment_provider, provider_reference)
+);
+
 alter table public.job_posts
   add column if not exists job_location text not null default '',
   add column if not exists job_postal_code text not null default '',
@@ -104,6 +201,9 @@ create index if not exists blog_posts_published_order_idx
 
 create index if not exists job_posts_published_order_idx
   on public.job_posts (is_published, sort_order, title);
+
+create index if not exists ebooks_published_order_idx
+  on public.ebooks (is_published, sort_order, created_at desc);
 
 create or replace function public.set_site_content_updated_at()
 returns trigger
@@ -134,9 +234,31 @@ create trigger set_job_posts_updated_at
   for each row
   execute function public.set_site_content_updated_at();
 
+drop trigger if exists set_ebooks_updated_at on public.ebooks;
+create trigger set_ebooks_updated_at
+  before update on public.ebooks
+  for each row
+  execute function public.set_site_content_updated_at();
+
 drop trigger if exists set_site_pages_updated_at on public.site_pages;
 create trigger set_site_pages_updated_at
   before update on public.site_pages
+  for each row
+  execute function public.set_site_content_updated_at();
+
+create index if not exists dynamic_pages_published_path_idx
+  on public.dynamic_pages (page_path)
+  where is_published = true;
+
+drop trigger if exists set_dynamic_pages_updated_at on public.dynamic_pages;
+create trigger set_dynamic_pages_updated_at
+  before update on public.dynamic_pages
+  for each row
+  execute function public.set_site_content_updated_at();
+
+drop trigger if exists set_dynamic_page_drafts_updated_at on public.dynamic_page_drafts;
+create trigger set_dynamic_page_drafts_updated_at
+  before update on public.dynamic_page_drafts
   for each row
   execute function public.set_site_content_updated_at();
 
@@ -157,10 +279,14 @@ $$;
 alter table public.admin_users enable row level security;
 alter table public.site_content enable row level security;
 alter table public.site_pages enable row level security;
+alter table public.dynamic_pages enable row level security;
+alter table public.dynamic_page_drafts enable row level security;
 alter table public.site_seo_metadata enable row level security;
 alter table public.site_page_urls enable row level security;
 alter table public.blog_posts enable row level security;
 alter table public.job_posts enable row level security;
+alter table public.ebooks enable row level security;
+alter table public.ebook_orders enable row level security;
 
 drop policy if exists "Admins can view their own admin record"
   on public.admin_users;
@@ -184,6 +310,32 @@ create policy "Admins can insert site content"
   on public.site_content
   for insert
   to authenticated
+  with check ((select public.is_site_admin()));
+
+drop policy if exists "Admins can manage dynamic page drafts"
+  on public.dynamic_page_drafts;
+create policy "Admins can manage dynamic page drafts"
+  on public.dynamic_page_drafts
+  for all
+  to authenticated
+  using ((select public.is_site_admin()))
+  with check ((select public.is_site_admin()));
+
+drop policy if exists "Public can view published dynamic pages"
+  on public.dynamic_pages;
+create policy "Public can view published dynamic pages"
+  on public.dynamic_pages
+  for select
+  to anon, authenticated
+  using (is_published = true or (select public.is_site_admin()));
+
+drop policy if exists "Admins can manage dynamic pages"
+  on public.dynamic_pages;
+create policy "Admins can manage dynamic pages"
+  on public.dynamic_pages
+  for all
+  to authenticated
+  using ((select public.is_site_admin()))
   with check ((select public.is_site_admin()));
 
 drop policy if exists "Admins can update site content"
@@ -215,6 +367,9 @@ create policy "Admins can manage site pages"
 grant select on public.site_content to anon, authenticated;
 grant insert, update, delete on public.site_content to authenticated;
 grant select, insert, update, delete on public.site_pages to authenticated;
+grant select on public.dynamic_pages to anon, authenticated;
+grant insert, update, delete on public.dynamic_pages to authenticated;
+grant select, insert, update, delete on public.dynamic_page_drafts to authenticated;
 grant select on public.site_seo_metadata to anon, authenticated;
 grant insert, update, delete on public.site_seo_metadata to authenticated;
 grant select on public.site_page_urls to anon, authenticated;
@@ -378,6 +533,25 @@ create policy "Admins can delete job posts"
 
 grant select on public.job_posts to anon, authenticated;
 grant insert, update, delete on public.job_posts to authenticated;
+
+drop policy if exists "Published ebooks are readable" on public.ebooks;
+create policy "Published ebooks are readable"
+  on public.ebooks
+  for select
+  to anon, authenticated
+  using (is_published or (select public.is_site_admin()));
+
+drop policy if exists "Admins can manage ebooks" on public.ebooks;
+create policy "Admins can manage ebooks"
+  on public.ebooks
+  for all
+  to authenticated
+  using ((select public.is_site_admin()))
+  with check ((select public.is_site_admin()));
+
+grant select on public.ebooks to anon, authenticated;
+grant insert, update, delete on public.ebooks to authenticated;
+revoke all on public.ebook_orders from anon, authenticated;
 
 -- After creating the administrator in Supabase Auth, grant access with:
 -- insert into public.admin_users (user_id)
@@ -783,6 +957,19 @@ create policy "Admins can upload website media"
     bucket_id = 'website-media'
     and (select public.is_site_admin())
   );
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'ebook-pdfs',
+  'ebook-pdfs',
+  false,
+  10485760,
+  array['application/pdf']
+)
+on conflict (id) do update
+set public = false,
+    file_size_limit = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
 
 create table if not exists public.media_folders (
   path text primary key check (

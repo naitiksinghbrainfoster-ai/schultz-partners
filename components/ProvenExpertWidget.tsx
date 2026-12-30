@@ -4,30 +4,8 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-type ProvenExpertOptions = {
-  widgetId: string;
-  language: string;
-  usePageLanguage: boolean;
-  bannerColor: string;
-  textColor: string;
-  showReviews: boolean;
-  hideDate: boolean;
-  hideName: boolean;
-  hideOnMobile: boolean;
-  bottom: string;
-  stickyToSide: "right";
-  googleStars: boolean;
-  zIndex: string;
-  displayReviewerLastName: boolean;
-};
-
-declare global {
-  interface Window {
-    provenExpert?: {
-      proSeal: (options: ProvenExpertOptions) => void;
-    };
-  }
-}
+const BADGE_SCRIPT_URL =
+  "https://www.provenexpert.com/badge/topservice.js?id=2ZmomSUpmVUBkVGZhlmohAKpjLQZkS3A&w=180&key=fxmwwjmk&l=de-de";
 
 export default function ProvenExpertWidget() {
   const pathname = usePathname();
@@ -50,47 +28,24 @@ export default function ProvenExpertWidget() {
 
   return (
     <>
-      <noscript>
-        <a
-          href="https://www.provenexpert.com/schultz-partner/?utm_source=seals&utm_campaign=proseal&utm_medium=profile&utm_content=e4513ef8-32ca-40b9-a9b7-497a39a5ad8b"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Customer reviews & experiences for Schultz & Partner"
-          className="pe-pro-seal-more-infos"
-        >
-          More info
-        </a>
-      </noscript>
+      <a
+        id="pe_badge_fxmwwjmk"
+        aria-label="ProvenExpert Bewertungen für Schultz & Partner"
+        style={{
+          zIndex: 9999,
+          position: "fixed",
+          float: "left",
+          lineHeight: 0,
+          right: 0,
+          top: 100,
+        }}
+        target="_blank"
+        rel="noopener noreferrer"
+      />
       <Script
-        id="proSeal"
-        src="https://s.provenexpert.net/seals/proseal-v2.js"
+        id="provenexpert-badge-fxmwwjmk"
+        src={BADGE_SCRIPT_URL}
         strategy="afterInteractive"
-        onLoad={() => {
-          if (!window.provenExpert) {
-            console.error("ProvenExpert loaded without its widget API.");
-            return;
-          }
-
-          window.provenExpert.proSeal({
-            widgetId: "e4513ef8-32ca-40b9-a9b7-497a39a5ad8b",
-            language: "de-DE",
-            usePageLanguage: false,
-            bannerColor: "#097E92",
-            textColor: "#FFFFFF",
-            showReviews: true,
-            hideDate: true,
-            hideName: false,
-            hideOnMobile: false,
-            bottom: "30px",
-            stickyToSide: "right",
-            googleStars: true,
-            zIndex: "9999",
-            displayReviewerLastName: false,
-          });
-        }}
-        onError={(error) => {
-          console.error("Failed to load the ProvenExpert widget script.", error);
-        }}
       />
     </>
   );

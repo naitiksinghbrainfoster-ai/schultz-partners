@@ -16,8 +16,9 @@ export default async function AdminBlogPage() {
     .select(
       "id, slug, title, category, excerpt, body, cover_image, cover_image_alt, published_at, is_published, sort_order",
     )
-    .order("sort_order", { ascending: true })
-    .order("published_at", { ascending: false });
+    .order("published_at", { ascending: false })
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false });
 
   return (
     <AdminShell blogActive section="Blog articles" userEmail={user.email}>

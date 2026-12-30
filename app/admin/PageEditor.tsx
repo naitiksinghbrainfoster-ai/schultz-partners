@@ -12,6 +12,12 @@ import AdminShell from "./AdminShell";
 import ContentForm from "./ContentForm";
 import PageStatusForm from "./PageStatusForm";
 import { deleteContent } from "./actions";
+import DynamicPageEditor from "./DynamicPageEditor";
+import {
+  isSafeDynamicPageId,
+  validateDynamicPageSections,
+  type DynamicPageSections,
+} from "@/lib/dynamic-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +29,77 @@ export default async function AdminPageEditor({
   const page = allWebsitePageItems.find((item) => item.id === pageId);
 
   if (!page) {
-    notFound();
+    if (!isSafeDynamicPageId(pageId)) notFound();
+    const language = await getAdminLanguage();
+    const { supabase, user } = await requireAdminPage();
+    const [{ data: dynamicPage, error }, { data: draft, error: draftError }] =
+      await Promise.all([
+        supabase
+          .from("dynamic_pages")
+          .select(
+            "page_id, page_path, parent_path, title, is_published, navigation_placement, navigation_parent",
+          )
+          .eq("page_id", pageId)
+          .maybeSingle(),
+        supabase
+          .from("dynamic_page_drafts")
+          .select("sections")
+          .eq("page_id", pageId)
+          .maybeSingle(),
+      ]);
+
+    if (error) {
+      return (
+        <AdminShell pagesActive section="Dynamic page editor" userEmail={user.email}>
+          <p className="rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            Could not load the dynamic page. Apply{" "}
+            <code>supabase/migrations/20261230_add_dynamic_page_builder.sql</code>
+            : {error.message}
+          </p>
+        </AdminShell>
+      );
+    }
+    if (!dynamicPage) notFound();
+    if (draftError) {
+      throw new Error(`Could not load dynamic page draft: ${draftError.message}`);
+    }
+    if (!draft || !validateDynamicPageSections(draft.sections)) {
+      throw new Error(`Dynamic page draft is invalid for ${dynamicPage.page_path}.`);
+    }
+    const { data: dynamicParentPages, error: parentPagesError } = await supabase
+      .from("dynamic_pages")
+      .select("page_id, page_path, title")
+      .neq("page_id", pageId)
+      .order("title", { ascending: true });
+    if (parentPagesError) {
+      throw new Error(`Could not load parent pages: ${parentPagesError.message}`);
+    }
+    const parentOptions = [
+      ...allWebsitePageItems
+        .filter((item) => item.path !== "/" && item.path !== "/ueber-uns/blog")
+        .map((item) => ({ path: item.path, title: item.label })),
+      ...(dynamicParentPages ?? [])
+        .filter(
+          (item) => !item.page_path.startsWith(`${dynamicPage.page_path}/`),
+        )
+        .map((item) => ({ path: item.page_path, title: item.title })),
+    ];
+
+    return (
+      <AdminShell activePageId={pageId} section={dynamicPage.title} userEmail={user.email}>
+        <DynamicPageEditor
+          initialSections={draft.sections as DynamicPageSections}
+          initialParentPath={dynamicPage.parent_path}
+          isPublished={dynamicPage.is_published}
+          pageId={dynamicPage.page_id}
+          pagePath={dynamicPage.page_path}
+          parentOptions={parentOptions}
+          title={dynamicPage.title}
+          initialPlacement={dynamicPage.navigation_placement}
+          initialNavigationParent={dynamicPage.navigation_parent}
+        />
+      </AdminShell>
+    );
   }
 
   const language = await getAdminLanguage();

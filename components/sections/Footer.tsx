@@ -1,7 +1,9 @@
 import { homeCopy } from "@/lib/home-copy";
 import { contactFormHref } from "@/lib/contact";
+import { getPublishedDynamicNavigation } from "@/lib/dynamic-page-navigation";
+import { footerMenuItems } from "@/lib/site-navigation";
 
-export default function Footer({
+export default async function Footer({
   content = {},
   isHomepage = false,
 }: {
@@ -9,14 +11,7 @@ export default function Footer({
   isHomepage?: boolean;
 }) {
   const text = (key: string, fallback: string) => homeCopy(content, `home.footer.${key}`, fallback);
-  const services = [
-    ["service.0", "Personalberatung", "/personalberatung/hr-management"],
-    ["service.1", "Karriereberatung & Coaching", "/personalberatung/karriereberatung"],
-    ["service.2", "Executive Search / Headhunting", "/personalberatung#headhunting"],
-    ["service.3", "Strategische Neuausrichtung", "/unternehmensberatung/strategieberatung-operative-umsetzung"],
-    ["service.4", "Restrukturierung", "/unternehmensberatung/restrukturierungsberatung/"],
-    ["service.5", "Post Merger Integration (PMI)", "/unternehmensberatung/post-merger-integration"],
-  ] as const;
+  const dynamicLinks = await getPublishedDynamicNavigation("footer");
 
   return (
     <footer className="border-t border-white/10 bg-[#071321] text-white">
@@ -43,9 +38,30 @@ export default function Footer({
               {text("services_heading", "Dienstleistungen")}
             </h2>
             <ul className="space-y-2 text-xs text-slate-300 sm:text-[13px]">
-              {services.map(([key, label, href]) => (
-                <li key={key}><a className="transition-colors hover:text-white" href={text(`${key}.href`, href)}>{text(`${key}.label`, label)}</a></li>
-              ))}
+              {footerMenuItems.map((item) => {
+                const href = text(`${item.id}.href`, item.href);
+                const children = dynamicLinks
+                  .filter((page) => page.navigation_parent === item.id)
+                  .filter((page) => page.page_path !== href);
+                return (
+                  <li key={item.id}>
+                    <a className="transition-colors hover:text-white" href={href}>
+                      {text(`${item.id}.label`, item.label)}
+                    </a>
+                    {children.length > 0 && (
+                      <ul className="mt-2 space-y-2 border-l border-white/15 pl-3 text-[11px] text-slate-400">
+                        {children.map((page) => (
+                          <li key={page.page_id}>
+                            <a className="transition-colors hover:text-white" href={page.page_path}>
+                              {page.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

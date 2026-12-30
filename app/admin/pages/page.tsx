@@ -25,6 +25,10 @@ export default async function AdminPagesPage({
     supabase.from("site_pages").select("page_id, is_published"),
     supabase.from("site_content").select("page_path, section_name"),
   ]);
+  const dynamicPagesResult = await supabase
+    .from("dynamic_pages")
+    .select("page_id, page_path, title, is_published")
+    .order("updated_at", { ascending: false });
 
   if (statusesResult.error) {
     return (
@@ -83,11 +87,22 @@ export default async function AdminPagesPage({
     );
   }
 
-  const pages = allWebsitePageItems.map((page) => ({
-    ...page,
-    isPublished: page.id === "home" ? true : statusById.get(page.id) ?? false,
-    sectionCount: sectionCounts.get(page.path)?.size ?? 0,
-  }));
+  const pages = [
+    ...allWebsitePageItems.map((page) => ({
+      id: page.id,
+      label: page.label,
+      path: page.path,
+      isPublished: page.id === "home" ? true : statusById.get(page.id) ?? false,
+      sectionCount: sectionCounts.get(page.path)?.size ?? 0,
+    })),
+    ...(dynamicPagesResult.data ?? []).map((page) => ({
+      id: page.page_id,
+      label: page.title,
+      path: page.page_path,
+      isPublished: page.is_published,
+      sectionCount: 4,
+    })),
+  ];
   const visiblePages =
     statusFilter === "all"
       ? pages
@@ -100,7 +115,8 @@ export default async function AdminPagesPage({
   return (
     <AdminShell pagesActive section="Pages" userEmail={user.email}>
       <div className="space-y-8">
-        <header>
+        <header className="flex flex-wrap items-end justify-between gap-4">
+          <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gold">
             {translateAdminText(language, "Content management")}
           </p>
@@ -113,6 +129,14 @@ export default async function AdminPagesPage({
               "Browse website pages, manage their admin publication status, and open each page’s grouped content sections.",
             )}
           </p>
+          </div>
+          <Link
+            className="inline-flex items-center gap-2 rounded-sm bg-brand-navy px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-slate"
+            href="/admin/pages/new"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-base">add</span>
+            Create page
+          </Link>
         </header>
 
         <div className="grid gap-4 sm:grid-cols-3">
@@ -157,6 +181,13 @@ export default async function AdminPagesPage({
             "Page status is an internal admin label and does not change public URLs. Blog posts and job postings remain managed in their separate workspaces.",
           )}
         </aside>
+        {dynamicPagesResult.error && (
+          <p className="rounded-sm border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
+            Dynamic page builder is not available yet. Apply{" "}
+            <code>supabase/migrations/20261230_add_dynamic_page_builder.sql</code>
+            : {dynamicPagesResult.error.message}
+          </p>
+        )}
 
         <form
           className="flex flex-wrap items-end gap-3 rounded-sm border border-brand-border bg-white p-4"

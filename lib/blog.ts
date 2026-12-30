@@ -17,8 +17,9 @@ export async function getBlogPosts(page: number, pageSize: number) {
     .select(blogPostFields, { count: "exact" })
     .eq("is_published", true)
     .lte("published_at", new Date().toISOString())
-    .order("sort_order", { ascending: true })
     .order("published_at", { ascending: false })
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
     .range(from, from + pageSize - 1);
 
   if (error) {

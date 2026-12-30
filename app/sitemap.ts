@@ -25,7 +25,7 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!isSupabaseConfigured()) {
-    return allWebsitePageItems
+    const staticPages = allWebsitePageItems
       .filter((page) => {
         const robots = findSeoMetadata(page.path)?.robots;
         return !(
@@ -36,10 +36,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         );
       })
       .map((page) => ({ url: getAbsoluteSiteUrl(page.path) }));
+    staticPages.push({ url: getAbsoluteSiteUrl("/ebooks") });
+    return staticPages;
   }
 
   const supabase = await createSupabaseServerClient();
-  const [routesResult, seoResult, blogsResult, jobsResult] = await Promise.all([
+  const [
+    routesResult,
+    seoResult,
+    blogsResult,
+    jobsResult,
+    ebooksResult,
+    dynamicPagesResult,
+  ] = await Promise.all([
     supabase.from("site_page_urls").select("page_id, current_path"),
     supabase.from("site_seo_metadata").select("page_path, robots_index"),
     supabase
@@ -50,9 +59,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .from("job_posts")
       .select("slug")
       .eq("is_published", true),
+    supabase
+      .from("ebooks")
+      .select("slug")
+      .eq("is_published", true),
+    supabase
+      .from("dynamic_pages")
+      .select("page_path")
+      .eq("is_published", true),
   ]);
 
-  for (const result of [routesResult, seoResult, blogsResult, jobsResult]) {
+  for (const result of [
+    routesResult,
+    seoResult,
+    blogsResult,
+    jobsResult,
+    ebooksResult,
+    dynamicPagesResult,
+  ]) {
     if (result.error && !isMissingTable(result.error)) {
       throw new Error(`Could not generate sitemap: ${result.error.message}`);
     }
@@ -106,6 +130,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const path = getJobPostHref(job.slug).replace(/\/+$/, "");
     if (robotsIndexByPath.get(path) !== false) {
       urls.set(path, { url: getAbsoluteSiteUrl(path) });
+    }
+  }
+
+  const ebooksPath = "/ebooks";
+  if (robotsIndexByPath.get(ebooksPath) !== false) {
+    urls.set(ebooksPath, { url: getAbsoluteSiteUrl(ebooksPath) });
+  }
+  for (const ebook of ebooksResult.data ?? []) {
+    const path = `/ebooks/${ebook.slug}`;
+    if (robotsIndexByPath.get(path) !== false) {
+      urls.set(path, { url: getAbsoluteSiteUrl(path) });
+    }
+  }
+
+  for (const page of dynamicPagesResult.data ?? []) {
+    if (robotsIndexByPath.get(page.page_path) !== false) {
+      urls.set(page.page_path, {
+        url: getAbsoluteSiteUrl(page.page_path),
+      });
     }
   }
 

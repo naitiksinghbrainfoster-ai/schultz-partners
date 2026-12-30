@@ -70,6 +70,39 @@ article body, and URL slug. Articles can be scheduled by selecting a future
 publication date; they become public automatically at 00:00 Europe/Berlin on
 that date. The app must run on a Next.js server host; static export is disabled.
 
+Dynamic pages can be created from `/admin/pages`. For an existing Supabase
+project, run
+[`migrations/20261230_add_dynamic_page_builder.sql`](./migrations/20261230_add_dynamic_page_builder.sql)
+before creating pages. If the page-builder migration has already been applied,
+also run
+[`migrations/20261230_add_dynamic_page_navigation.sql`](./migrations/20261230_add_dynamic_page_navigation.sql)
+to enable Header Menu, Footer Menu, and None placement. Each dynamic page has editable Hero, Introduction,
+Services/Features, and Call to Action sections. Drafts are stored separately
+from published content and are only readable by administrators; publishing
+copies the saved sections into the public page record. Images use the existing
+website media upload endpoint and its 10 MB per-image limit.
+
+E-books use the existing `ebooks` table. For an existing Supabase project, run
+[`migrations/20261223_add_ebook_marketplace.sql`](./migrations/20261223_add_ebook_marketplace.sql)
+in the SQL Editor, followed by
+[`migrations/20261230_add_ebook_digistore_checkout.sql`](./migrations/20261230_add_ebook_digistore_checkout.sql)
+and
+[`migrations/20261230_simplify_ebook_sales.sql`](./migrations/20261230_simplify_ebook_sales.sql)
+to add the Digistore24 fields and remove the old customer-account, order, and
+PDF-download functionality. Existing e-book records and cover images are
+preserved. Historical order rows remain inaccessible to the website and are
+detached from a product if that product is deleted. Customer profile copies
+are removed; administrator authentication is unchanged.
+
+In `/admin/ebooks`, edit an e-book's title, short and optional full description,
+choose its cover from the existing Media Gallery, set the EUR price, button
+label (defaults to `Jetzt kaufen`), display order and publication status, and
+enter its Digistore24 product or checkout URL. A valid HTTPS URL on
+`digistore24.com` or `checkout-ds24.com` is required before publication. The
+public catalog loads published cards and prices dynamically; purchase buttons
+open Digistore24 in a new tab. The website does not collect payment details,
+process payments, or create order records.
+
 Job postings use their own `job_posts` table and are managed from
 `/admin/jobs`. Admins can add, edit, publish, unpublish, and delete multiple
 vacancies. The existing eight postings are seeded only when their slugs are

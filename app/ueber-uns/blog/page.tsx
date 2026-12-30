@@ -84,9 +84,15 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     posts = result.posts;
     totalPosts = result.total;
   } else {
-    const visiblePosts = fallbackPosts.filter(
-      (post) => new Date(post.published_at).getTime() <= Date.now(),
-    );
+    const visiblePosts = fallbackPosts
+      .filter(
+        (post) => new Date(post.published_at).getTime() <= Date.now(),
+      )
+      .sort(
+        (a, b) =>
+          new Date(b.published_at).getTime() -
+          new Date(a.published_at).getTime(),
+      );
     totalPosts = visiblePosts.length;
     const start = (requestedPage - 1) * postsPerPage;
     posts = visiblePosts.slice(start, start + postsPerPage);
