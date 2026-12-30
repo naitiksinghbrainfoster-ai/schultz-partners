@@ -8,6 +8,7 @@ import {
 export default function AdminSidebar({
   activePageId,
   blogActive = false,
+  ebookActive = false,
   jobsActive = false,
   mediaActive = false,
   pagesActive = false,
@@ -17,6 +18,7 @@ export default function AdminSidebar({
 }: {
   activePageId?: string;
   blogActive?: boolean;
+  ebookActive?: boolean;
   jobsActive?: boolean;
   mediaActive?: boolean;
   pagesActive?: boolean;
@@ -43,6 +45,7 @@ export default function AdminSidebar({
             className={`flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
               !activePageId &&
               !blogActive &&
+              !ebookActive &&
               !jobsActive &&
               !mediaActive &&
               !pagesActive &&
@@ -148,6 +151,20 @@ export default function AdminSidebar({
           >
             <span aria-hidden="true" className="material-symbols-outlined text-lg text-brand-gold">article</span>
             {translateAdminText(language, "Blog articles")}
+          </Link>
+          <Link
+            aria-current={ebookActive ? "page" : undefined}
+            className={`flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
+              ebookActive
+                ? "bg-white/10 text-white"
+                : "text-slate-300 hover:bg-white/10 hover:text-white"
+            }`}
+            href="/admin/ebooks/"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-lg text-brand-gold">
+              menu_book
+            </span>
+            E-Books
           </Link>
           <Link
             aria-current={jobsActive ? "page" : undefined}
@@ -260,6 +277,15 @@ export default function AdminSidebar({
             href="/admin/seo"
           >
             {translateAdminText(language, "SEO")}
+          </Link>
+          <Link
+            aria-current={ebookActive ? "page" : undefined}
+            className={`mt-1 block rounded-sm px-3 py-2 text-xs font-semibold hover:bg-brand-offwhite ${
+              ebookActive ? "text-brand-gold" : "text-brand-slate"
+            }`}
+            href="/admin/ebooks/"
+          >
+            E-Books
           </Link>
           <Link
             aria-current={jobsActive ? "page" : undefined}

@@ -10,6 +10,7 @@ export default async function AdminShell({
   children,
   activePageId,
   blogActive,
+  ebookActive,
   jobsActive,
   mediaActive,
   pagesActive,
@@ -21,6 +22,7 @@ export default async function AdminShell({
   children: React.ReactNode;
   activePageId?: string;
   blogActive?: boolean;
+  ebookActive?: boolean;
   jobsActive?: boolean;
   mediaActive?: boolean;
   pagesActive?: boolean;
@@ -36,6 +38,7 @@ export default async function AdminShell({
       <AdminSidebar
         activePageId={activePageId}
         blogActive={blogActive}
+        ebookActive={ebookActive}
         jobsActive={jobsActive}
         mediaActive={mediaActive}
         pagesActive={pagesActive || Boolean(activePageId)}
