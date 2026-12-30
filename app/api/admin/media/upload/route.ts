@@ -242,6 +242,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     success: true,
+    id: `storage:${uploaded.bucket}:${uploaded.path}`,
     bucket: uploaded.bucket,
     path: uploaded.path,
     url: uploaded.url,
